@@ -2128,7 +2128,7 @@ window.BANK_PREDB = [
     }
     if (scope.kind === "wrongOne") {
       const q = QMAP[scope.id];
-      return q && state.rec[q.id]?.inWrong ? [q] : (q ? [q] : []);
+      return q && state.rec[q.id]?.inWrong ? [q] : [];
     }
     const arr = QS.filter(q => matchFilter(q, st.filter) && (st.module === "all" || q.module === st.module) && (st.type === "all" || q.type === st.type));
     return sortFor(arr, "filter", st.filter);
@@ -2813,11 +2813,16 @@ window.BANK_PREDB = [
     if (action === "start-wrong-all") { startWrongAll(); return; }
     if (action === "start-wrong-one") { startWrongOne(el.dataset.id); return; }
     if (action === "remove-wrong") {
-      const id = el.dataset.id; if (state.rec[id]) state.rec[id].inWrong = false; save(); render(); showToast("已移出错题本"); return;
+      const id = el.dataset.id; if (state.rec[id]) state.rec[id].inWrong = false;
+      const left = QS.filter(q => state.rec[q.id]?.inWrong).length;
+      const sc = state.quiz.scope || { kind: "filter" };
+      if ((sc.kind === "wrongOne" && sc.id === id) || (sc.kind === "wrongAll" && left === 0)) state.quiz.scope = { kind: "filter" };
+      save(); render(); showToast("已移出错题本"); return;
     }
     if (action === "clear-wrong") { modal = { type: "clearWrong" }; renderModal(); return; }
     if (action === "confirm-clear-wrong") {
-      Object.keys(state.rec).forEach(id => { state.rec[id].inWrong = false; }); modal = null; save(); render({ top: true }); showToast("错题本已清空"); return;
+      Object.keys(state.rec).forEach(id => { state.rec[id].inWrong = false; }); state.quiz.scope = { kind: "filter" };
+      modal = null; save(); render({ top: true }); showToast("错题本已清空"); return;
     }
     if (action === "reset-all") { modal = { type: "resetAll" }; renderModal(); return; }
     if (action === "confirm-reset") {
