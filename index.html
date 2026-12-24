@@ -1,0 +1,2852 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#18232a">
+  <meta name="color-scheme" content="light">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="西南科技大学《软件基础A》2026—2027期末手机刷题网页：先背题后刷题、错题本、两套100分预测卷、按划重点筛选的网课最少必看清单。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>软件基础A · 2026 期末抢分</title>
+  <style>
+:root {
+  --bg: #f3ede1;
+  --bg-deep: #e4d9c6;
+  --surface: #fffdf7;
+  --surface-2: #f8f1e5;
+  --surface-3: #eee4d4;
+  --ink: #172128;
+  --ink-soft: #33434b;
+  --muted: #6f746e;
+  --line: #ddd2bf;
+  --line-strong: #c8b9a0;
+  --accent: #d84a32;
+  --accent-dark: #b53422;
+  --accent-soft: #fbe4dd;
+  --gold: #bf862e;
+  --gold-soft: #f8e9c8;
+  --green: #1f7a5a;
+  --green-soft: #dff0e7;
+  --red: #bf3d2b;
+  --red-soft: #f9e0da;
+  --blue: #2d6078;
+  --blue-soft: #e2edf2;
+  --paper: #fffaf0;
+  --font-sans: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --shadow: 0 12px 34px rgba(45, 34, 19, .08);
+  --shadow-strong: 0 18px 44px rgba(23, 33, 40, .18);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(23, 33, 40, .045) .7px, transparent .7px);
+  background-size: 6px 6px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body.modal-open { overflow: hidden; }
+button, textarea { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; padding: 0; }
+button:disabled { cursor: default; }
+a { color: var(--accent-dark); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+p { margin: 0; }
+h1, h2, h3, h4 { margin: 0; }
+svg { display: block; flex: none; }
+:focus-visible { outline: 3px solid rgba(216, 74, 50, .38); outline-offset: 2px; }
+::selection { background: var(--gold-soft); color: var(--ink); }
+
+#app {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--bg);
+}
+@media (min-width: 620px) {
+  body { background-color: #d9cdb9; }
+  #app { box-shadow: 0 0 0 1px rgba(23, 33, 40, .06), 0 24px 80px rgba(40, 31, 20, .18); }
+}
+#view { padding: 0 16px 118px; outline: none; }
+#view.has-dock { padding-bottom: 198px; }
+.page { padding-top: 18px; }
+
+/* ---------- shared ---------- */
+.eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
+.icon-btn {
+  width: 42px; height: 42px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  flex: none;
+}
+.icon-btn:active { transform: scale(.96); }
+.btn {
+  min-height: 46px;
+  border-radius: 15px;
+  padding: 0 16px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  font-weight: 700; font-size: 14px; line-height: 1.2;
+  transition: transform .12s ease, background-color .15s ease, border-color .15s ease;
+  user-select: none;
+}
+.btn:active { transform: scale(.975); }
+.btn-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 18px rgba(216, 74, 50, .22); }
+.btn-primary:hover { background: var(--accent-dark); }
+.btn-dark { background: var(--ink); color: var(--paper); }
+.btn-ghost { background: var(--surface); border: 1px solid var(--line); color: var(--ink); }
+.btn-soft { background: var(--surface-2); color: var(--ink); border: 1px solid transparent; }
+.btn-danger { background: var(--red-soft); color: var(--red); }
+.btn-sm { min-height: 38px; padding: 0 12px; font-size: 13px; border-radius: 12px; }
+.btn-block { width: 100%; }
+.btn[disabled] { opacity: .45; box-shadow: none; }
+.text-link { color: var(--accent-dark); font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; gap: 4px; }
+.divider { height: 1px; background: var(--line); margin: 14px 0; }
+
+.page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.page-head h1 { font-family: var(--font-serif); font-size: 32px; line-height: 1.15; letter-spacing: -.02em; margin-top: 4px; }
+.page-sub { margin-top: 7px; font-size: 12.5px; color: var(--muted); line-height: 1.65; max-width: 400px; }
+.page-head .icon-btn { margin-top: 0; }
+.head-actions { display: flex; align-items: center; gap: 6px; flex: none; margin-top: 4px; }
+.mini-pill { height: 42px; padding: 0 10px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft); display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.mini-pill:active { transform: scale(.96); }
+
+/* ---------- bottom nav ---------- */
+#nav {
+  position: fixed; left: 50%; bottom: 0; transform: translateX(-50%);
+  z-index: 50;
+  width: min(100%, 560px);
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  padding: 7px 6px calc(7px + env(safe-area-inset-bottom));
+  background: rgba(255, 252, 244, .94);
+  border-top: 1px solid rgba(200, 185, 160, .7);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+.nav-btn {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  min-height: 50px; justify-content: center;
+  color: #7e8078; font-size: 10.5px; font-weight: 650;
+  border-radius: 14px;
+}
+.nav-ico { width: 34px; height: 27px; display: grid; place-items: center; border-radius: 10px; transition: background-color .15s ease, color .15s ease; }
+.nav-btn.active { color: var(--accent-dark); }
+.nav-btn.active .nav-ico { background: var(--accent); color: #fff; }
+.nav-badge {
+  position: absolute; top: 2px; left: calc(50% + 8px);
+  min-width: 17px; height: 17px; padding: 0 4px;
+  display: grid; place-items: center;
+  border-radius: 999px; background: var(--accent); color: #fff;
+  font-size: 9.5px; font-weight: 800; line-height: 1;
+  border: 2px solid var(--surface);
+}
+
+/* ---------- home ---------- */
+.brand-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-mark {
+  width: 38px; height: 38px; border-radius: 12px;
+  background: var(--ink); color: var(--gold);
+  display: grid; place-items: center;
+  font-family: var(--font-serif); font-size: 20px; font-weight: 900;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12);
+}
+.brand-text strong { display: block; font-size: 14px; line-height: 1.25; letter-spacing: .01em; }
+.brand-text span { display: block; margin-top: 2px; font-size: 10.5px; color: var(--muted); letter-spacing: .08em; }
+.brand-year { font-family: var(--font-mono); font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; background: rgba(255, 253, 247, .5); }
+
+.hero {
+  position: relative; overflow: hidden;
+  background: #18232a;
+  color: var(--paper);
+  border-radius: 30px;
+  padding: 22px 20px 18px;
+  box-shadow: var(--shadow-strong);
+}
+.hero::before {
+  content: ""; position: absolute; width: 220px; height: 220px; right: -88px; top: -100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(216, 74, 50, .68) 0%, rgba(216, 74, 50, .16) 46%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: ""; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255, 250, 240, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 250, 240, .045) 1px, transparent 1px);
+  background-size: 34px 34px;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.8), transparent 72%);
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,.8), transparent 72%);
+  pointer-events: none;
+}
+.hero > * { position: relative; z-index: 1; }
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.hero-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: .15em; color: #efbd72; }
+.hero-badge { font-size: 10px; padding: 4px 9px; border-radius: 999px; border: 1px solid rgba(255, 250, 240, .22); color: rgba(255, 250, 240, .72); }
+.hero-main { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: 16px; }
+.hero-copy { min-width: 0; }
+.hero h1 {
+  font-family: var(--font-serif); font-weight: 900;
+  font-size: clamp(36px, 10.8vw, 46px);
+  line-height: 1.08; letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.hero h1 em { font-style: normal; color: #efbd72; }
+.hero-desc { margin-top: 11px; font-size: 12.5px; line-height: 1.65; color: rgba(255, 250, 240, .68); max-width: 220px; }
+.hero-ring {
+  --deg: 0deg;
+  width: 86px; height: 86px; flex: none; border-radius: 50%;
+  background: conic-gradient(#efbd72 var(--deg), rgba(255, 250, 240, .13) 0);
+  display: grid; place-items: center;
+  margin-bottom: 3px;
+}
+.hero-ring-inner {
+  width: 70px; height: 70px; border-radius: 50%; background: #18232a;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 1px solid rgba(255, 250, 240, .08);
+}
+.hero-ring-inner strong { font-family: var(--font-serif); font-size: 21px; line-height: 1; color: var(--paper); }
+.hero-ring-inner span { font-size: 9.5px; color: rgba(255, 250, 240, .58); margin-top: 4px; letter-spacing: .06em; }
+.hero-actions { display: flex; gap: 9px; margin-top: 19px; }
+.hero-actions .btn { flex: 1; min-height: 46px; border-radius: 15px; font-size: 13.5px; }
+.hero-actions .btn-hero-primary { background: var(--paper); color: var(--ink); box-shadow: none; }
+.hero-actions .btn-hero-ghost { background: rgba(255, 250, 240, .08); color: var(--paper); border: 1px solid rgba(255, 250, 240, .2); }
+
+.quick-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 11px; }
+.q-stat { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 11px 10px 10px; min-width: 0; }
+.q-stat strong { display: block; font-size: 19px; line-height: 1.15; letter-spacing: -.02em; white-space: nowrap; }
+.q-stat span { display: block; margin-top: 4px; font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.home-sec { margin-top: 27px; }
+.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 11px; }
+.sec-kicker { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; color: var(--accent-dark); font-weight: 700; }
+.sec-head h2 { font-family: var(--font-serif); font-size: 24px; line-height: 1.2; letter-spacing: -.015em; margin-top: 3px; }
+.sec-note { font-size: 11.5px; color: var(--muted); margin-top: 5px; line-height: 1.6; }
+
+.path-card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 3px 15px; box-shadow: 0 8px 24px rgba(45, 34, 19, .045); }
+.path-step { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); width: 100%; text-align: left; }
+.path-step:last-child { border-bottom: 0; }
+.path-num {
+  width: 34px; height: 34px; border-radius: 11px; flex: none;
+  background: var(--accent-soft); color: var(--accent-dark);
+  display: grid; place-items: center; font-weight: 800; font-size: 13px;
+}
+.path-step:nth-child(2) .path-num { background: var(--gold-soft); color: #7a551b; }
+.path-step:nth-child(3) .path-num { background: var(--blue-soft); color: var(--blue); }
+.path-copy { flex: 1; min-width: 0; }
+.path-copy strong { display: block; font-size: 14.5px; line-height: 1.35; }
+.path-copy span { display: block; margin-top: 3px; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+.path-arrow { width: 28px; height: 28px; display: grid; place-items: center; color: var(--muted); flex: none; }
+
+.pred-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.pred-mini {
+  position: relative; overflow: hidden;
+  text-align: left; border-radius: 22px; padding: 15px 14px 13px;
+  border: 1px solid var(--line); min-height: 174px;
+  display: flex; flex-direction: column;
+}
+.pred-mini.a { background: #f8e7dd; border-color: #e8c8b5; }
+.pred-mini.b { background: #e5edef; border-color: #c4d6da; }
+.pred-mini::after { content: ""; position: absolute; width: 88px; height: 88px; right: -24px; bottom: -30px; border: 1px solid rgba(23, 33, 40, .1); border-radius: 50%; }
+.pm-top { display: flex; align-items: flex-start; justify-content: space-between; }
+.pm-letter { font-family: var(--font-serif); font-weight: 900; font-size: 40px; line-height: .95; color: var(--accent-dark); }
+.pred-mini.b .pm-letter { color: var(--blue); }
+.pm-meta { font-size: 10.5px; color: var(--muted); text-align: right; line-height: 1.45; padding-top: 2px; }
+.pm-title { margin-top: 9px; font-size: 15px; font-weight: 750; line-height: 1.3; }
+.pm-desc { margin-top: 4px; font-size: 11px; line-height: 1.55; color: var(--ink-soft); }
+.pm-bottom { margin-top: auto; padding-top: 11px; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--accent-dark); }
+.pred-mini.b .pm-bottom { color: var(--blue); }
+.pm-prog { height: 4px; border-radius: 99px; background: rgba(23, 33, 40, .1); margin-top: 8px; overflow: hidden; }
+.pm-prog i { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.pred-mini.b .pm-prog i { background: var(--blue); }
+
+.course-card {
+  position: relative; overflow: hidden;
+  display: block; width: 100%; text-align: left;
+  border-radius: 26px; padding: 18px;
+  background: #1d2c2a; color: var(--paper);
+  box-shadow: 0 14px 34px rgba(23, 33, 40, .18);
+}
+.course-card::before { content: ""; position: absolute; width: 180px; height: 180px; right: -80px; top: -90px; border-radius: 50%; background: radial-gradient(circle, rgba(239, 189, 114, .32), transparent 68%); }
+.course-card > * { position: relative; z-index: 1; }
+.cc-top { display: flex; align-items: flex-start; gap: 12px; }
+.cc-play { width: 44px; height: 44px; border-radius: 50%; background: #efbd72; color: #1d2c2a; display: grid; place-items: center; flex: none; margin-top: 2px; }
+.cc-kicker { font-size: 10px; letter-spacing: .14em; color: #efbd72; font-weight: 800; }
+.cc-title { font-family: var(--font-serif); font-size: 23px; line-height: 1.25; margin-top: 4px; }
+.cc-desc { margin-top: 6px; font-size: 11.5px; line-height: 1.65; color: rgba(255, 250, 240, .66); }
+.cc-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 15px; padding-top: 13px; border-top: 1px solid rgba(255, 250, 240, .13); }
+.cc-metric strong { display: block; font-size: 15px; line-height: 1.25; color: var(--paper); }
+.cc-metric span { display: block; margin-top: 3px; font-size: 10px; color: rgba(255, 250, 240, .55); }
+.cc-cta { margin-top: 14px; min-height: 42px; border-radius: 13px; background: var(--paper); color: var(--ink); display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 750; }
+
+.source-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+.source-cell { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 12px 13px; }
+.source-cell strong { font-family: var(--font-serif); font-size: 24px; line-height: 1.1; display: block; }
+.source-cell span { display: block; margin-top: 4px; font-size: 11px; color: var(--muted); line-height: 1.5; }
+.source-cell em { font-style: normal; color: var(--accent-dark); font-size: 10.5px; font-weight: 700; display: block; margin-top: 5px; }
+.foot-note { margin-top: 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 18px; padding: 0 14px; }
+.foot-note summary { padding: 12px 0; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); display: flex; align-items: center; justify-content: space-between; gap: 8px; list-style: none; }
+.foot-note summary::-webkit-details-marker { display: none; }
+.foot-note summary::after { content: "+"; font-size: 18px; color: var(--muted); font-weight: 400; line-height: 1; }
+.foot-note[open] summary::after { content: "−"; }
+.foot-note-body { padding: 0 0 13px; font-size: 11.5px; line-height: 1.75; color: var(--muted); }
+.foot-note-body p + p { margin-top: 6px; }
+.foot-note-body b { color: var(--ink-soft); }
+.home-foot { margin-top: 24px; text-align: center; padding-bottom: 8px; }
+.home-foot p { font-size: 10.5px; color: #8a887f; line-height: 1.65; }
+.reset-link { margin-top: 10px; color: #8b8174; font-size: 11px; text-decoration: underline; text-underline-offset: 3px; padding: 8px 10px; }
+
+/* ---------- practice / filters ---------- */
+.practice-head h1 { font-size: 31px; }
+.filter-wrap { margin-top: 14px; }
+.chip-row { display: flex; gap: 7px; overflow-x: auto; padding: 2px 0 5px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.chip-row::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; height: 37px; padding: 0 13px;
+  display: inline-flex; align-items: center; gap: 5px;
+  border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink-soft);
+  font-size: 12.5px; font-weight: 650; white-space: nowrap;
+}
+.chip span { font-family: var(--font-mono); font-size: 10px; opacity: .58; font-weight: 500; }
+.chip.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chip.active span { opacity: .68; }
+.filter-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 5px; }
+.filter-current { font-size: 11.5px; color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.filter-current b { color: var(--ink-soft); font-weight: 650; }
+.filter-open { flex: none; height: 34px; padding: 0 11px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--line); display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: var(--ink-soft); }
+.filter-open.has-active { background: var(--accent-soft); border-color: #edc4b8; color: var(--accent-dark); }
+.paper-banner, .scope-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--ink); color: var(--paper);
+  border-radius: 18px; padding: 12px 13px; margin-top: 7px;
+}
+.paper-banner span { display: block; font-size: 10px; letter-spacing: .1em; color: #efbd72; font-weight: 700; }
+.paper-banner strong { display: block; font-size: 13.5px; margin-top: 2px; line-height: 1.35; }
+.paper-banner button, .scope-banner button { flex: none; height: 34px; padding: 0 11px; border-radius: 11px; background: rgba(255, 250, 240, .11); color: var(--paper); font-size: 11.5px; font-weight: 700; border: 1px solid rgba(255, 250, 240, .17); }
+.scope-banner { background: var(--red-soft); color: var(--red); border: 1px solid #eec2b9; }
+.scope-banner span { color: var(--red); opacity: .78; }
+.scope-banner button { background: #fff7f3; color: var(--red); border-color: #e7b7ab; }
+
+.progress-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 13px; font-size: 11.5px; color: var(--muted); }
+.progress-row b { color: var(--ink-soft); font-weight: 700; font-family: var(--font-mono); font-size: 11px; }
+.progress-track { height: 6px; border-radius: 99px; background: var(--surface-3); overflow: hidden; margin-top: 6px; }
+.progress-track i { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width .25s ease; }
+
+.q-card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 26px; padding: 17px 15px 18px; margin-top: 11px;
+  box-shadow: 0 10px 28px rgba(45, 34, 19, .055);
+}
+.q-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.badge { display: inline-flex; align-items: center; height: 23px; padding: 0 8px; border-radius: 999px; font-size: 10.5px; font-weight: 750; white-space: nowrap; }
+.badge.type { background: var(--ink); color: var(--paper); }
+.badge.must { background: var(--red-soft); color: var(--accent-dark); }
+.badge.high { background: var(--gold-soft); color: #76511a; }
+.badge.low { background: var(--blue-soft); color: var(--blue); }
+.q-source { margin-left: auto; font-size: 10.5px; color: #929087; white-space: nowrap; }
+.q-topic { margin-top: 11px; font-size: 10.5px; color: var(--accent-dark); font-weight: 750; letter-spacing: .04em; display: flex; align-items: center; gap: 5px; }
+.q-topic::before { content: ""; width: 12px; height: 2px; border-radius: 2px; background: var(--accent); }
+.paper-qno { margin-top: 11px; background: var(--surface-2); border: 1px dashed var(--line-strong); border-radius: 10px; padding: 6px 9px; font-size: 11px; color: var(--muted); display: inline-flex; gap: 5px; flex-wrap: wrap; }
+.paper-qno b { color: var(--ink-soft); }
+.q-stem { margin-top: 9px; font-size: 17px; line-height: 1.78; font-weight: 600; color: var(--ink); word-break: break-word; overflow-wrap: anywhere; }
+.q-stem code, .answer-body code, .explain code, .wrong-card code {
+  font-family: var(--font-mono); font-size: .88em; background: var(--surface-3); color: var(--ink);
+  padding: 1px 5px; border-radius: 6px; word-break: break-word;
+}
+.q-stem pre.code, .answer-body pre.code, .wrong-card pre.code, .summary-card pre.code {
+  margin: 10px 0 2px; padding: 12px 13px; border-radius: 15px;
+  background: #19242b; color: #f8f1e2; border: 1px solid #2b3940;
+  font-family: var(--font-mono); font-size: 12px; line-height: 1.68;
+  overflow-x: auto; white-space: pre; tab-size: 4;
+  -webkit-overflow-scrolling: touch;
+}
+.q-stem pre.code code, .answer-body pre.code code { background: none; padding: 0; color: inherit; font-size: inherit; }
+
+.options { display: grid; gap: 9px; margin-top: 15px; }
+.options.judge-grid { grid-template-columns: repeat(2, 1fr); }
+.option {
+  width: 100%; min-height: 52px; padding: 10px 11px;
+  display: flex; align-items: center; gap: 10px; text-align: left;
+  border: 1.5px solid var(--line); border-radius: 16px;
+  background: var(--surface); color: var(--ink);
+  font-size: 14.5px; line-height: 1.5;
+  transition: border-color .15s ease, background-color .15s ease, opacity .15s ease, transform .12s ease;
+}
+button.option:active { transform: scale(.985); }
+.opt-key {
+  width: 29px; height: 29px; flex: none; border-radius: 50%;
+  background: var(--surface-2); color: var(--ink-soft);
+  display: grid; place-items: center; font-weight: 800; font-size: 12.5px; font-family: var(--font-mono);
+}
+.opt-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.opt-flag { flex: none; font-size: 10px; font-weight: 750; padding: 3px 6px; border-radius: 7px; background: rgba(255, 255, 255, .55); }
+.option.is-answer { border-color: var(--green); background: var(--green-soft); color: #164b3a; }
+.option.is-answer .opt-key { background: var(--green); color: #fff; }
+.option.is-answer .opt-flag { color: var(--green); }
+.option.is-wrong { border-color: var(--red); background: var(--red-soft); color: #7e2a1d; }
+.option.is-wrong .opt-key { background: var(--red); color: #fff; }
+.option.is-wrong .opt-flag { color: var(--red); }
+.option.is-dim { opacity: .52; }
+.option.judge { justify-content: center; gap: 8px; min-height: 60px; font-size: 15px; font-weight: 700; }
+.option.judge .opt-key { width: 32px; height: 32px; font-size: 18px; font-family: var(--font-sans); }
+
+.feedback { display: flex; align-items: flex-start; gap: 9px; border-radius: 15px; padding: 11px 12px; margin-top: 13px; font-size: 12.5px; line-height: 1.6; }
+.feedback svg { margin-top: 2px; }
+.feedback.ok { background: var(--green-soft); color: #165039; border: 1px solid #b9ddcc; }
+.feedback.bad { background: var(--red-soft); color: #8a2e20; border: 1px solid #ecc0b7; }
+.feedback strong { display: block; font-size: 13px; font-weight: 750; }
+.feedback span { display: block; margin-top: 1px; opacity: .82; }
+
+.answer-box { margin-top: 13px; border-radius: 19px; background: var(--surface-2); border: 1px solid var(--line); padding: 13px 13px 14px; }
+.answer-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.answer-label { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--accent-dark); }
+.answer-toggle { font-size: 11px; color: var(--muted); font-weight: 650; padding: 4px 6px; border-radius: 8px; }
+.answer-main { margin-top: 8px; font-size: 14px; line-height: 1.72; color: var(--ink); }
+.answer-main .ans-lead { font-weight: 750; }
+.answer-body { margin-top: 8px; font-size: 14px; line-height: 1.78; color: var(--ink-soft); overflow-wrap: anywhere; }
+.answer-body b { color: var(--ink); }
+.answer-body + .answer-body { margin-top: 6px; }
+.explain { margin-top: 11px; padding-top: 10px; border-top: 1px dashed var(--line-strong); font-size: 12.5px; line-height: 1.72; color: var(--muted); }
+.explain b { display: block; font-size: 10.5px; letter-spacing: .08em; color: var(--ink-soft); margin-bottom: 3px; }
+.tip-box { margin-top: 10px; background: var(--gold-soft); color: #624718; border-left: 4px solid var(--gold); border-radius: 4px 12px 12px 4px; padding: 9px 11px; font-size: 12.5px; line-height: 1.65; }
+.tip-box b { font-size: 10.5px; letter-spacing: .06em; margin-right: 4px; }
+.mask-prompt { margin-top: 13px; border: 1.5px dashed var(--line-strong); border-radius: 18px; background: var(--surface-2); padding: 18px 14px; text-align: center; }
+.mask-prompt strong { display: block; font-size: 13.5px; color: var(--ink-soft); }
+.mask-prompt span { display: block; margin-top: 4px; font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+.marked-note { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: var(--muted); }
+.marked-note.known { color: var(--green); }
+.marked-note.unknown { color: var(--red); }
+
+.draft-wrap { margin-top: 13px; }
+.draft-wrap label { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+.draft-wrap label b { color: var(--ink-soft); font-weight: 700; }
+.draft-input {
+  width: 100%; min-height: 118px; resize: vertical;
+  border: 1.5px dashed var(--line-strong); border-radius: 16px; background: var(--surface);
+  padding: 11px 12px; font-size: 14.5px; line-height: 1.65; color: var(--ink);
+  outline: none;
+}
+.draft-input:focus { border-style: solid; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(216, 74, 50, .1); }
+.draft-input::placeholder { color: #9a968b; }
+.draft-details { margin-top: 10px; font-size: 12px; color: var(--muted); }
+.self-hint { margin-top: 10px; font-size: 11.5px; line-height: 1.65; color: var(--muted); text-align: center; }
+.draft-details summary { padding: 4px 0; color: var(--ink-soft); font-weight: 650; list-style: none; display: inline-flex; align-items: center; gap: 4px; }
+.draft-details summary::-webkit-details-marker { display: none; }
+.draft-details summary::before { content: "▸"; font-size: 10px; }
+.draft-details[open] summary::before { content: "▾"; }
+.draft-text { margin-top: 5px; white-space: pre-wrap; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 9px 10px; font-size: 12.5px; line-height: 1.65; color: var(--ink-soft); }
+
+.table-wrap { overflow-x: auto; margin: 8px 0 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); -webkit-overflow-scrolling: touch; }
+table.ans-table { border-collapse: collapse; width: 100%; min-width: 360px; font-size: 12px; line-height: 1.5; }
+table.ans-table th, table.ans-table td { padding: 6px 9px; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
+table.ans-table tr:last-child th, table.ans-table tr:last-child td { border-bottom: 0; }
+table.ans-table th { background: var(--surface-2); font-weight: 750; color: var(--ink-soft); }
+table.ans-table td { color: var(--ink-soft); }
+
+/* ---------- dock ---------- */
+#dock { position: fixed; left: 50%; bottom: calc(68px + env(safe-area-inset-bottom) + 8px); transform: translateX(-50%); z-index: 55; width: min(100%, 560px); padding: 0 10px; pointer-events: none; }
+#dock:empty { display: none; }
+.dock-inner { pointer-events: auto; display: flex; align-items: center; gap: 7px; padding: 7px; background: rgba(255, 252, 245, .96); border: 1px solid var(--line); border-radius: 21px; box-shadow: 0 12px 30px rgba(23, 33, 40, .17); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.dock-btn { height: 47px; min-width: 0; flex: 1; padding: 0 10px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-size: 13.5px; font-weight: 750; transition: transform .12s ease; white-space: nowrap; }
+.dock-btn:active { transform: scale(.975); }
+.dock-btn.icon { flex: 0 0 46px; padding: 0; background: var(--surface-2); color: var(--ink-soft); }
+.dock-btn.primary { background: var(--accent); color: #fff; flex: 1.25; box-shadow: 0 7px 16px rgba(216, 74, 50, .22); }
+.dock-btn.good { background: var(--green); color: #fff; }
+.dock-btn.bad { background: var(--red-soft); color: var(--red); border: 1px solid #edc2b9; }
+.dock-btn.muted-next { background: var(--surface-2); color: var(--ink-soft); flex: 1.25; }
+.dock-wait { flex: 1.4; height: 47px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 12px; background: var(--surface-2); border-radius: 14px; padding: 0 8px; }
+.dock-done { flex: 1.3; height: 47px; display: flex; align-items: center; justify-content: center; gap: 5px; background: var(--surface-2); border-radius: 14px; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); padding: 0 8px; }
+
+/* ---------- summary & empty ---------- */
+.summary-card { margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: 24px 18px 20px; text-align: center; box-shadow: var(--shadow); }
+.summary-icon { width: 58px; height: 58px; border-radius: 50%; background: var(--gold-soft); color: #76511a; display: grid; place-items: center; margin: 0 auto 12px; border: 5px solid #fff8e9; }
+.summary-card h2 { font-family: var(--font-serif); font-size: 27px; line-height: 1.2; }
+.summary-sub { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+.summary-big { margin-top: 17px; padding: 16px 10px; border-radius: 20px; background: var(--surface-2); border: 1px solid var(--line); }
+.summary-big strong { display: block; font-family: var(--font-serif); font-size: 42px; line-height: 1.05; color: var(--accent-dark); letter-spacing: -.02em; }
+.summary-big span { display: block; margin-top: 5px; font-size: 11.5px; color: var(--muted); }
+.summary-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.summary-stat { background: var(--surface); border: 1px solid var(--line); border-radius: 15px; padding: 10px 6px; }
+.summary-stat strong { display: block; font-size: 19px; line-height: 1.2; }
+.summary-stat.good strong { color: var(--green); }
+.summary-stat.bad strong { color: var(--red); }
+.summary-stat span { display: block; margin-top: 3px; font-size: 10.5px; color: var(--muted); }
+.summary-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 16px; }
+.summary-actions .btn-wide { grid-column: 1 / -1; }
+.summary-note { margin-top: 12px; font-size: 11.5px; color: var(--muted); line-height: 1.65; }
+.empty { margin-top: 16px; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 32px 20px 26px; }
+.empty-ico { width: 62px; height: 62px; border-radius: 50%; background: var(--surface-2); color: var(--muted); display: grid; place-items: center; margin: 0 auto 12px; }
+.empty h3 { font-family: var(--font-serif); font-size: 22px; }
+.empty p { margin: 6px auto 16px; max-width: 270px; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+
+/* ---------- papers ---------- */
+.paper-list { display: grid; gap: 13px; margin-top: 16px; }
+.paper-card { position: relative; overflow: hidden; border-radius: 26px; padding: 18px 16px 16px; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 10px 28px rgba(45, 34, 19, .055); }
+.paper-card.a { background: #f9ece4; border-color: #e8c8b6; }
+.paper-card.b { background: #e7eef0; border-color: #c5d7dc; }
+.paper-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.paper-letter { font-family: var(--font-serif); font-size: 56px; font-weight: 900; line-height: .9; color: var(--accent-dark); }
+.paper-card.b .paper-letter { color: var(--blue); }
+.paper-top-right { text-align: right; }
+.paper-code { font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; color: var(--muted); }
+.paper-meta { margin-top: 5px; font-size: 11px; color: var(--ink-soft); font-weight: 650; }
+.paper-card h3 { font-family: var(--font-serif); font-size: 24px; line-height: 1.25; margin-top: 10px; }
+.paper-desc { margin-top: 5px; font-size: 12px; line-height: 1.65; color: var(--ink-soft); }
+.paper-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.paper-tag { font-size: 10.5px; border-radius: 7px; padding: 3px 7px; background: rgba(255, 255, 255, .55); color: var(--ink-soft); border: 1px solid rgba(23, 33, 40, .08); }
+.paper-prog { margin-top: 13px; }
+.paper-prog-row { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+.paper-prog-row b { color: var(--ink-soft); }
+.paper-prog .progress-track { margin-top: 0; background: rgba(23, 33, 40, .09); }
+.paper-card.b .progress-track i { background: var(--blue); }
+.paper-actions { display: grid; grid-template-columns: 1.2fr 1fr; gap: 8px; margin-top: 14px; }
+.paper-card .btn { min-height: 44px; border-radius: 14px; font-size: 13px; }
+.paper-card.a .btn-primary { background: var(--ink); box-shadow: none; }
+.paper-card.b .btn-primary { background: var(--blue); box-shadow: none; }
+
+.structure-card { margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 15px; }
+.structure-card h3 { font-size: 14px; font-weight: 750; display: flex; align-items: center; gap: 6px; }
+.structure-rows { margin-top: 8px; }
+.structure-row { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 12.5px; align-items: center; }
+.structure-row:last-of-type { border-bottom: 0; }
+.structure-row span { color: var(--ink-soft); }
+.structure-row em { font-style: normal; color: var(--muted); font-size: 11.5px; }
+.structure-row b { font-family: var(--font-mono); font-size: 12px; color: var(--ink); }
+.structure-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--line-strong); font-size: 12.5px; font-weight: 750; }
+.structure-total strong { font-family: var(--font-serif); font-size: 24px; color: var(--accent-dark); }
+.paper-note { margin-top: 11px; font-size: 11.5px; color: var(--muted); line-height: 1.7; background: var(--surface-2); border-radius: 16px; padding: 11px 12px; }
+
+/* ---------- wrong book ---------- */
+.wrong-overview { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 14px; }
+.wrong-ov { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 12px 13px; }
+.wrong-ov strong { display: block; font-size: 23px; line-height: 1.1; font-family: var(--font-serif); }
+.wrong-ov.bad strong { color: var(--red); }
+.wrong-ov span { display: block; margin-top: 4px; font-size: 11px; color: var(--muted); }
+.wrong-toolbar { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; margin-top: 11px; }
+.wrong-toolbar .btn { min-height: 45px; font-size: 13px; }
+.wrong-hint { margin-top: 10px; font-size: 11px; color: var(--muted); line-height: 1.65; }
+.wrong-list { display: grid; gap: 10px; margin-top: 12px; }
+.wrong-card { background: var(--surface); border: 1px solid var(--line); border-radius: 21px; padding: 13px 13px 12px; box-shadow: 0 7px 20px rgba(45, 34, 19, .04); }
+.wrong-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.wrong-count { margin-left: auto; display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 999px; background: var(--red-soft); color: var(--red); font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+.wrong-stem { margin-top: 8px; font-size: 14px; line-height: 1.65; font-weight: 600; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.wrong-source { margin-top: 6px; font-size: 10.5px; color: #8d8b82; }
+.wrong-card details { margin-top: 9px; }
+.wrong-card details summary { font-size: 12px; font-weight: 700; color: var(--accent-dark); list-style: none; display: inline-flex; align-items: center; gap: 4px; padding: 3px 0; }
+.wrong-card details summary::-webkit-details-marker { display: none; }
+.wrong-card details summary::before { content: "+"; font-family: var(--font-mono); font-weight: 500; font-size: 14px; }
+.wrong-card details[open] summary::before { content: "−"; }
+.wrong-answer { margin-top: 7px; padding: 10px 11px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); font-size: 12.5px; line-height: 1.72; color: var(--ink-soft); overflow-wrap: anywhere; }
+.wrong-answer b { color: var(--ink); }
+.wrong-answer .explain { margin-top: 8px; padding-top: 8px; font-size: 11.5px; }
+.wrong-actions { display: flex; align-items: center; gap: 7px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.wrong-actions .btn { flex: 1; }
+.wrong-actions .btn-danger { flex: 0 0 auto; padding: 0 13px; }
+
+/* ---------- course ---------- */
+.course-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 13px; }
+.back-btn { display: inline-flex; align-items: center; gap: 5px; height: 38px; padding: 0 11px 0 8px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
+.course-hero { position: relative; overflow: hidden; background: #1d2c2a; color: var(--paper); border-radius: 28px; padding: 21px 18px 17px; box-shadow: var(--shadow-strong); }
+.course-hero::before { content: ""; position: absolute; width: 210px; height: 210px; right: -92px; top: -110px; border-radius: 50%; background: radial-gradient(circle, rgba(239, 189, 114, .35), transparent 68%); }
+.course-hero > * { position: relative; z-index: 1; }
+.course-hero .eyebrow { color: #efbd72; }
+.course-hero h1 { font-family: var(--font-serif); font-size: 33px; line-height: 1.2; margin-top: 6px; letter-spacing: -.02em; }
+.course-hero p { margin-top: 9px; font-size: 12.5px; line-height: 1.7; color: rgba(255, 250, 240, .7); }
+.course-hero .ch-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
+.ch-tags span { font-size: 10.5px; padding: 3px 8px; border-radius: 999px; background: rgba(255, 250, 240, .09); border: 1px solid rgba(255, 250, 240, .14); color: rgba(255, 250, 240, .76); }
+.course-time-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 15px; padding-top: 13px; border-top: 1px solid rgba(255, 250, 240, .14); }
+.course-time-grid div strong { display: block; font-size: 18px; line-height: 1.2; font-family: var(--font-serif); }
+.course-time-grid div span { display: block; margin-top: 3px; font-size: 9.5px; color: rgba(255, 250, 240, .55); }
+.course-progress-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 13px; font-size: 11px; color: rgba(255, 250, 240, .65); }
+.course-progress-row b { color: #efbd72; font-family: var(--font-mono); }
+.course-progress-track { height: 6px; border-radius: 99px; background: rgba(255, 250, 240, .14); overflow: hidden; margin-top: 6px; }
+.course-progress-track i { display: block; height: 100%; border-radius: inherit; background: #efbd72; }
+
+.course-note { display: flex; gap: 9px; margin-top: 12px; padding: 11px 12px; border-radius: 16px; background: var(--gold-soft); border: 1px solid #ebd4a4; color: #624718; font-size: 11.5px; line-height: 1.7; }
+.course-note svg { margin-top: 2px; flex: none; }
+.course-method { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
+.method-cell { background: var(--surface); border: 1px solid var(--line); border-radius: 17px; padding: 11px 12px; }
+.method-cell b { display: flex; align-items: center; gap: 5px; font-size: 12.5px; }
+.method-cell span { display: block; margin-top: 4px; font-size: 10.5px; color: var(--muted); line-height: 1.55; }
+.course-section-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin: 24px 0 10px; }
+.course-section-title h2 { font-family: var(--font-serif); font-size: 24px; line-height: 1.2; }
+.course-section-title span { font-size: 11px; color: var(--muted); }
+.course-list { display: grid; gap: 10px; }
+.course-item { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 13px 13px 11px; transition: border-color .15s ease, background-color .15s ease; }
+.course-item.done { border-color: #b8d9c9; background: #f8fcf8; }
+.course-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.course-item-head { display: flex; align-items: flex-start; gap: 9px; min-width: 0; }
+.course-no { flex: none; height: 25px; min-width: 34px; padding: 0 7px; border-radius: 9px; background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; display: grid; place-items: center; margin-top: 1px; }
+.course-item.done .course-no { background: var(--green); }
+.course-item h3 { font-size: 14.5px; line-height: 1.4; font-weight: 750; }
+.course-dur { margin-top: 3px; font-size: 10.5px; line-height: 1.55; color: var(--muted); }
+.course-dur b { color: var(--accent-dark); font-weight: 750; }
+.check-btn { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--line-strong); background: var(--surface); color: transparent; display: grid; place-items: center; transition: all .15s ease; }
+.check-btn.on { background: var(--green); border-color: var(--green); color: #fff; }
+.course-blocks { margin-top: 10px; display: grid; gap: 6px; }
+.course-block { display: flex; align-items: flex-start; gap: 7px; padding: 8px 9px; border-radius: 12px; font-size: 12px; line-height: 1.65; }
+.course-block.must { background: var(--green-soft); color: #1d523e; }
+.course-block.skip { background: var(--surface-2); color: var(--muted); }
+.cb-label { flex: none; font-size: 10px; font-weight: 800; letter-spacing: .04em; padding: 2px 5px; border-radius: 6px; margin-top: 1px; }
+.course-block.must .cb-label { background: var(--green); color: #fff; }
+.course-block.skip .cb-label { background: var(--line-strong); color: #fff; }
+.course-block p { min-width: 0; }
+.course-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.course-foot span { font-size: 10px; color: var(--muted); line-height: 1.5; }
+.course-link { flex: none; display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 750; color: var(--accent-dark); text-decoration: none; padding: 5px 3px 5px 7px; }
+.course-total { margin-top: 16px; border-radius: 24px; padding: 16px; background: var(--ink); color: var(--paper); }
+.course-total h3 { font-family: var(--font-serif); font-size: 22px; }
+.course-total p { margin-top: 5px; font-size: 11.5px; line-height: 1.7; color: rgba(255, 250, 240, .66); }
+.total-rows { margin-top: 12px; display: grid; gap: 7px; }
+.total-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 7px; border-bottom: 1px solid rgba(255, 250, 240, .12); font-size: 12px; }
+.total-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.total-row span { color: rgba(255, 250, 240, .65); }
+.total-row b { font-family: var(--font-mono); font-weight: 600; }
+.total-row.grand { color: #efbd72; padding-top: 3px; }
+.total-row.grand span { color: #efbd72; }
+.skip-list { margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 13px 14px; }
+.skip-list h3 { font-size: 13.5px; font-weight: 750; display: flex; align-items: center; gap: 6px; }
+.skip-list ul { margin: 7px 0 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+.skip-list li { font-size: 11.5px; line-height: 1.65; color: var(--muted); padding-left: 12px; position: relative; }
+.skip-list li::before { content: ""; position: absolute; left: 0; top: .72em; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+
+/* ---------- toast / modal ---------- */
+#toast {
+  position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 10px); z-index: 100;
+  max-width: min(calc(100% - 40px), 420px);
+  background: rgba(23, 33, 40, .94); color: var(--paper);
+  padding: 10px 15px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 650; line-height: 1.4; text-align: center;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .22);
+  opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+}
+body.dock-on #toast { bottom: calc(155px + env(safe-area-inset-bottom)); }
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+.modal-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(13, 20, 24, .58); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); display: flex; align-items: flex-end; justify-content: center; animation: fadeIn .16s ease both; }
+.modal-backdrop.center { align-items: center; padding: 18px; }
+.sheet { width: min(100%, 560px); max-height: 88vh; overflow-y: auto; background: var(--surface); border-radius: 28px 28px 0 0; padding: 8px 17px calc(18px + env(safe-area-inset-bottom)); animation: sheetUp .22s ease both; }
+.sheet-handle { width: 42px; height: 4px; border-radius: 99px; background: var(--line-strong); margin: 0 auto 13px; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sheet-head h3 { font-family: var(--font-serif); font-size: 24px; line-height: 1.2; }
+.sheet-close { height: 36px; padding: 0 11px; border-radius: 11px; background: var(--surface-2); font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.sheet-sec { margin-top: 16px; }
+.sheet-label { font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--muted); margin-bottom: 8px; }
+.filter-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+.f-opt { height: 36px; padding: 0 11px; border-radius: 11px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft); font-size: 12px; font-weight: 650; }
+.f-opt.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.sheet-actions { display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px; margin-top: 20px; }
+.modal-card { width: min(100%, 400px); background: var(--surface); border-radius: 25px; padding: 21px 18px 17px; text-align: center; box-shadow: var(--shadow-strong); animation: popIn .18s ease both; }
+.modal-ico { width: 50px; height: 50px; border-radius: 50%; margin: 0 auto 11px; display: grid; place-items: center; background: var(--red-soft); color: var(--red); }
+.modal-card h3 { font-family: var(--font-serif); font-size: 24px; line-height: 1.25; }
+.modal-card p { margin-top: 7px; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+.modal-card p b { color: var(--ink-soft); }
+.modal-actions { display: grid; grid-template-columns: 1fr 1.2fr; gap: 8px; margin-top: 17px; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheetUp { from { transform: translateY(24px); opacity: .4; } to { transform: translateY(0); opacity: 1; } }
+@keyframes popIn { from { transform: scale(.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* ---------- responsive tweaks ---------- */
+@media (max-width: 370px) {
+  #view { padding-left: 13px; padding-right: 13px; }
+  .hero { padding-left: 17px; padding-right: 17px; }
+  .hero-ring { width: 76px; height: 76px; }
+  .hero-ring-inner { width: 61px; height: 61px; }
+  .hero-ring-inner strong { font-size: 18px; }
+  .q-stat strong { font-size: 17px; }
+  .q-stem { font-size: 16.3px; }
+  .paper-actions { grid-template-columns: 1fr; }
+  .course-foot { align-items: flex-start; flex-direction: column; }
+  .course-link { align-self: flex-end; }
+}
+@media (min-width: 500px) {
+  #view { padding-left: 22px; padding-right: 22px; }
+  .q-card { padding: 20px 19px 21px; }
+  .hero { padding: 26px 24px 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+
+  </style>
+
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+  <div id="app">
+    <main id="view" tabindex="-1"></main>
+    <div id="dock" aria-label="答题操作栏"></div>
+    <nav id="nav" aria-label="主导航"></nav>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="modalRoot"></div>
+  <noscript>
+    <div style="padding:24px;font-family:sans-serif;line-height:1.7">这个刷题网页需要启用 JavaScript 才能答题和保存记录。请用手机系统浏览器或微信内浏览器打开，并开启 JavaScript。</div>
+  </noscript>
+  <script>
+window.BANK_CORE1 = [
+  {
+    id: "S01", type: "choice", module: "栈和队列", level: "必会", set: "core",
+    source: "教材典型题·变形", topic: "出栈序列",
+    stem: "入栈顺序为 A、B、C（进栈过程中可以随时出栈），下列出栈序列中不可能出现的是（ ）。",
+    options: ["A、B、C", "A、C、B", "B、A、C", "C、A、B"],
+    answer: "D",
+    explain: "要得到 C、A、B：必须先入 A、B、C，弹出 C；此时栈顶是 B，A 被 B 压住，不能越过 B 先弹出。其余三个序列都能通过“边入边出”构造出来。",
+    tip: "栈是后进先出：想先出谁，就得先把它上面的元素清掉。"
+  },
+  {
+    id: "S02", type: "choice", module: "栈和队列", level: "必会", set: "core",
+    source: "录音2·补充", topic: "top=-1 入栈",
+    stem: "顺序栈用数组 stack 存储，栈顶指针 top 初值为 -1。现要压入元素 x，正确的语句顺序是（ ）。",
+    options: ["top++; stack[top] = x;", "stack[top] = x; top++;", "stack[top] = x; top--;", "top--; stack[top] = x;"],
+    answer: "A",
+    explain: "top = -1 表示栈空，top 始终指向栈顶元素本身。入栈时先把 top 上移一格到空位，再把 x 存入：先 top++，再 stack[top] = x。"
+  },
+  {
+    id: "S03", type: "choice", module: "栈和队列", level: "必会", set: "core",
+    source: "录音1/2·两次强调", topic: "top=0 出栈",
+    stem: "顺序栈的 top 初值为 0，且 top 指向“栈顶元素的下一个空位”。出栈并把栈顶元素存入 x，正确的语句顺序是（ ）。",
+    options: ["x = stack[top]; top++;", "top--; x = stack[top];", "x = stack[top]; top--;", "top++; x = stack[top];"],
+    answer: "B",
+    explain: "top = 0 时 top 指向下一个空位，栈顶元素在 top-1。出栈必须先把 top 下移一格，再取 stack[top]：先 top--，再 x = stack[top]。"
+  },
+  {
+    id: "S04", type: "judge", module: "栈和队列", level: "必会", set: "core",
+    source: "录音2·补充", topic: "top 两种约定",
+    stem: "顺序栈的 top 初值取 -1 或 0 只是两种不同约定；只要同一份代码前后配套使用，它们实现的栈逻辑功能等价。",
+    answer: "T",
+    explain: "正确。top=-1 时指向栈顶元素本身；top=0 时指向栈顶的上一个空位。区别在入栈、出栈语句的先后顺序，不在栈的逻辑。",
+    tip: "先看 top 指哪里，再决定“先动指针还是先存取”。"
+  },
+  {
+    id: "S05", type: "choice", module: "栈和队列", level: "必会", set: "core",
+    source: "录音2·入队出队", topic: "循环队列入队",
+    stem: "循环队列存放在数组 Q[0..M-1] 中，front 指向队头元素，rear 指向队尾的下一个空位，并牺牲一个单元区分空满。入队元素 x 的正确操作是（ ）。",
+    options: ["rear = (rear + 1) % M; Q[rear] = x;", "Q[rear] = x; rear = (rear + 1) % M;", "rear++; Q[rear] = x;", "Q[front] = x; front = (front + 1) % M;"],
+    answer: "B",
+    explain: "rear 指向下一个空位，所以先把 x 放入 Q[rear]，再让 rear 循环后移一位：rear = (rear + 1) % M。取余是为了走到数组末尾后回到 0。"
+  },
+  {
+    id: "S06", type: "choice", module: "栈和队列", level: "必会", set: "core",
+    source: "教材典型题·变形", topic: "牺牲单元",
+    stem: "循环队列使用长度为 60 的数组，并牺牲 1 个存储单元来区分队空和队满，该队列最多能存放（ ）个元素。",
+    options: ["60", "61", "59", "30"],
+    answer: "C",
+    explain: "牺牲一个单元时，队满条件是 (rear + 1) % 60 == front，此时数组里始终留有 1 个空位，所以最多存 60 - 1 = 59 个元素。"
+  },
+  {
+    id: "S07", type: "concept", module: "栈和队列", level: "必会", set: "core",
+    source: "录音2·补充", topic: "假溢出",
+    stem: "什么是队列的“假溢出”？它怎么解决？",
+    answer: "假溢出：普通顺序队列中，随着入队 rear 后移、出队 front 后移，rear 走到数组末尾时即使前面还有空位，也无法继续入队；队列实际上未必满，却表现为“溢出”。<br><br>解决办法：把数组在逻辑上看成首尾相接的循环队列，指针到达末尾后用取余回到开头：rear = (rear + 1) % M，front = (front + 1) % M。",
+    explain: "关键对比：假溢出是“还有空间但指针走到头”；真溢出是数组真的装满了。循环队列解决假溢出，牺牲单元/计数器/标志位解决空满判断。"
+  },
+  {
+    id: "S08", type: "choice", module: "栈和队列", level: "必会", set: "core",
+    source: "教材典型题·变形", topic: "指针移动",
+    stem: "循环队列 Q[0..9]（M=10）初始 front = rear = 0，rear 指向队尾下一个空位。连续入队 4 个元素，再出队 1 个元素后，front、rear 及队列中元素个数分别为（ ）。",
+    options: ["front=1，rear=4，共 3 个", "front=4，rear=1，共 3 个", "front=1，rear=4，共 5 个", "front=0，rear=3，共 3 个"],
+    answer: "A",
+    explain: "入队只动 rear：4 次后 rear=4；出队只动 front：1 次后 front=1。元素个数 = (rear - front + M) % M = (4 - 1 + 10) % 10 = 3。"
+  },
+
+  {
+    id: "T01", type: "choice", module: "树与二叉树", level: "必会", set: "core",
+    source: "教材典型题·性质", topic: "二叉树最大结点数",
+    stem: "一棵深度为 5 的二叉树至多有（ ）个结点。",
+    options: ["16", "10", "31", "32"],
+    answer: "C",
+    explain: "深度为 k 的二叉树最多有 2^k - 1 个结点（满二叉树时取到）。k=5 时，2^5 - 1 = 32 - 1 = 31。"
+  },
+  {
+    id: "T02", type: "choice", module: "树与二叉树", level: "必会", set: "core",
+    source: "教材典型题·性质", topic: "n0=n2+1",
+    stem: "一棵二叉树中共有 20 个叶子结点，则该树中度为 2 的结点数为（ ）。",
+    options: ["19", "20", "21", "39"],
+    answer: "A",
+    explain: "对任意二叉树都有 n0 = n2 + 1，所以 n2 = n0 - 1 = 20 - 1 = 19。"
+  },
+  {
+    id: "T03", type: "judge", module: "树与二叉树", level: "必会", set: "core",
+    source: "录音1·必考性质", topic: "n0=n2+1",
+    stem: "对任意一棵二叉树，叶子结点个数 n0 总等于度为 2 的结点个数 n2 加 1，即 n0 = n2 + 1。",
+    answer: "T",
+    explain: "正确。设 n1 为度为 1 的结点数，结点总数 n=n0+n1+n2，边数 n-1=n1+2n2，两式联立得 n0=n2+1。"
+  },
+  {
+    id: "T04", type: "judge", module: "树与二叉树", level: "必会", set: "core",
+    source: "录音1·概念题", topic: "满二叉树与完全二叉树",
+    stem: "满二叉树一定是完全二叉树，但完全二叉树不一定是满二叉树。",
+    answer: "T",
+    explain: "正确。满二叉树的每一层都排满；完全二叉树只要求除最后一层外都排满，且最后一层结点靠左连续排列，所以满二叉树是特殊的完全二叉树。"
+  },
+  {
+    id: "T05", type: "choice", module: "树与二叉树", level: "必会", set: "core",
+    source: "教材典型题·变形", topic: "完全二叉树叶子数",
+    stem: "一棵完全二叉树共有 1000 个结点，则该树的叶子结点个数为（ ）。",
+    options: ["499", "500", "501", "1000"],
+    answer: "B",
+    explain: "完全二叉树中编号 1 到 ⌊n/2⌋ 的结点有孩子，编号 ⌊n/2⌋+1 到 n 的都是叶子。叶子数 = n - ⌊n/2⌋ = 1000 - 500 = 500。5000 个结点时同理为 2500，写简答时要写出这一步。"
+  },
+  {
+    id: "T06", type: "choice", module: "树与二叉树", level: "必会", set: "core",
+    source: "教材典型题·遍历", topic: "先序+中序→后序",
+    stem: "某二叉树的先序遍历为 A、B、D、E、C、F，中序遍历为 D、B、E、A、F、C，则其后序遍历为（ ）。",
+    options: ["D、E、B、F、C、A", "D、E、B、F、A、C", "D、B、E、F、C、A", "F、C、A、D、E、B"],
+    answer: "A",
+    explain: "先序首元素 A 是根；中序中 A 左边 D、B、E 是左子树，右边 F、C 是右子树。左子树先序 B、D、E → B 为根，D 左、E 右；右子树先序 C、F → C 为根，F 为左孩子。后序 = 左(D,E,B) + 右(F,C) + 根(A) = D,E,B,F,C,A。"
+  },
+  {
+    id: "T07", type: "choice", module: "树与二叉树", level: "必会", set: "core",
+    source: "教材典型题·二叉排序树", topic: "BST 构建",
+    stem: "按顺序把 (12, 45, 30, 8, 11, 6) 依次插入一棵空二叉排序树，得到的先序遍历序列是（ ）。",
+    options: ["12, 8, 6, 11, 45, 30", "12, 8, 6, 11, 30, 45", "12, 45, 30, 8, 11, 6", "8, 6, 11, 12, 45, 30"],
+    answer: "A",
+    explain: "左小右大：12 为根；45 在右；30 比 12 大、比 45 小，放 45 左边；8 在 12 左边；11 比 8 大在 8 右边；6 比 8 小在 8 左边。先序遍历：12 → 左 8(6,11) → 右 45(30) = 12,8,6,11,45,30。"
+  },
+  {
+    id: "T08", type: "concept", module: "树与二叉树", level: "必会", set: "core",
+    source: "录音1·删除结点", topic: "BST 删除",
+    stem: "二叉排序树删除一个结点时，分哪三种情况？每种情况怎么处理？",
+    answer: "<b>① 被删结点是叶子：</b>直接删除，把双亲结点指向它的指针改为空。<br><b>② 被删结点只有一个孩子：</b>用它的孩子接替它，让双亲直接指向这个孩子。<br><b>③ 被删结点有两个孩子：</b>用它的中序前驱（左子树中最大结点）或中序后继（右子树中最小结点）代替它的值，再删除那个前驱/后继结点（它至多只有一个孩子）。",
+    explain: "口诀：叶直删，单子顶，双子找前驱或后继。"
+  },
+  {
+    id: "T09", type: "judge", module: "树与二叉树", level: "必会", set: "core",
+    source: "教材典型题·哈夫曼", topic: "哈夫曼树特征",
+    stem: "含 n 个叶子结点的哈夫曼树共有 2n-1 个结点，且树中不存在度为 1 的结点。",
+    answer: "T",
+    explain: "正确。哈夫曼树每次合并两棵树，最终是严格二叉树：只有叶子（度 0）和分支结点（度 2）。分支结点有 n-1 个，总结点 = n+(n-1)=2n-1。"
+  },
+
+  {
+    id: "G01", type: "choice", module: "图", level: "必会", set: "core",
+    source: "教材典型题·完全图", topic: "完全图边数",
+    stem: "6 个顶点的无向完全图共有（ ）条边。",
+    options: ["30", "36", "15", "12"],
+    answer: "C",
+    explain: "无向完全图任意两点之间都有一条边，边数 = n(n-1)/2 = 6×5/2 = 15。若是 6 个顶点的有向完全图，则边数为 n(n-1)=30。"
+  },
+  {
+    id: "G02", type: "choice", module: "图", level: "必会", set: "core",
+    source: "教材典型题·真题同型", topic: "邻接矩阵非零元",
+    stem: "一个有 n 个顶点、e 条弧的有向图，采用邻接矩阵存储（有弧记 1，无弧记 0），矩阵中非零元素的个数为（ ）。",
+    options: ["n", "2e", "e", "n+e"],
+    answer: "C",
+    explain: "有向图的每条弧 &lt;u,v&gt; 在矩阵中只在第 u 行、第 v 列记一个 1，所以非零元个数等于弧数 e。无向图每条边会被记两次，才是 2e。"
+  },
+  {
+    id: "G03", type: "judge", module: "图", level: "必会", set: "core",
+    source: "教材典型题·度", topic: "握手定理",
+    stem: "在无向图中，所有顶点的度数之和等于边数的 2 倍。",
+    answer: "T",
+    explain: "正确。每条无向边给它的两个端点各贡献 1 度，所以总度数 = 2e。"
+  },
+  {
+    id: "G04", type: "choice", module: "图", level: "必会", set: "core",
+    source: "录音2·补充", topic: "连通图最少边",
+    stem: "具有 n 个顶点的无向连通图，至少需要有（ ）条边。",
+    options: ["n", "n-1", "n+1", "n(n-1)/2"],
+    answer: "B",
+    explain: "把 n 个顶点连成一棵树时边数最少，为 n-1 条。少于 n-1 条边一定不连通。"
+  },
+  {
+    id: "G05", type: "short", module: "图", level: "必会", set: "core",
+    source: "教材课后题·变形", topic: "邻接矩阵与遍历",
+    stem: "无向图有 6 个顶点 A、B、C、D、E、F，邻接表为：<br>A：B、C；B：A、D；C：A、E；D：B、F；E：C、F；F：D、E。<br>（1）写出它的邻接矩阵；（2）从 A 出发，按字母序访问，写出 BFS 序列；（3）写出递归 DFS 序列。",
+    answer: "（1）邻接矩阵（行、列顺序均为 A,B,C,D,E,F；1 表示有边，0 表示无边）：<div class='table-wrap'><table class='ans-table'><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr><tr><th>A</th><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><th>B</th><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><th>C</th><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><th>D</th><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><th>E</th><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><th>F</th><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr></table></div>（2）BFS：<b>A → B → C → D → E → F</b>。<br>（3）DFS：<b>A → B → D → F → E → C</b>。",
+    explain: "BFS 借队列：先访问 A，把 B、C 入队；依次出队时把下一层 D、E、F 入队，得到逐层序列。DFS 借栈/递归：沿 A-B-D-F-E-C 一条路走到底，再回溯；同层邻接点按字母序访问。",
+    tip: "无向图邻接矩阵一定对称；BFS 一层一层，DFS 一条路走到底。"
+  },
+  {
+    id: "G06", type: "concept", module: "图", level: "必会", set: "core",
+    source: "录音2·补充", topic: "Prim 与 Kruskal",
+    stem: "Prim 算法和 Kruskal 算法求最小生成树，核心思路有什么不同？各自更适合哪类图？",
+    answer: "<b>Prim（加点法）：</b>先任选一个顶点作为起点，把它加入已选顶点集合；每一步在“已选顶点集合”和“未选顶点集合”之间选权值最小的边，把对应顶点加入集合，直到所有顶点都加入，共选 n-1 条边。更像一棵树从一个点不断向外长。<br><br><b>Kruskal（加边法）：</b>先不考虑连通性，把所有边按权值从小到大排序；依次考察每条边，如果加入后不形成回路就选入，否则跳过；选够 n-1 条边为止。更像从一堆边里挑出不成环的边。",
+    explain: "两者都得到最小生成树，权值和相同；Prim 更常用于稠密图，Kruskal 更常用于稀疏图。答题时把每一步选了哪条边、权值多少写出来，过程有分。"
+  },
+  {
+    id: "G07", type: "judge", module: "图", level: "必会", set: "core",
+    source: "录音2·补充", topic: "BFS/DFS 实现",
+    stem: "图的广度优先遍历（BFS）通常借助队列实现，深度优先遍历（DFS）通常借助栈（或递归调用栈）实现。",
+    answer: "T",
+    explain: "正确。BFS 要按“先来先扩展”的层序处理，用队列；DFS 要回到最近访问的结点，用栈的“后进先出”。"
+  },
+  {
+    id: "G08", type: "concept", module: "图", level: "必会", set: "core",
+    source: "教材典型题·概念", topic: "生成树与最小生成树",
+    stem: "什么是连通图的生成树？最小生成树“最小”指什么？",
+    answer: "生成树：连通图的极小连通子图，包含图中全部 n 个顶点，但只有 n-1 条边，并且没有回路。<br><br>最小生成树：在带权连通图的所有生成树中，<b>各条边权值之和最小</b>的那一棵生成树。最小生成树不一定唯一，但最小权值和相同。",
+    explain: "三个关键词：全部顶点、n-1 条边、无回路；再加“边权总和最小”就是最小生成树。"
+  },
+  {
+    id: "G09", type: "choice", module: "图", level: "必会", set: "core",
+    source: "教材典型题·邻接表", topic: "邻接表求度",
+    stem: "采用邻接表存储有向图时，某个顶点的出度等于（ ）。",
+    options: ["该顶点在顶点表中的下标", "图中所有边表的长度之和", "该顶点单链表中表结点的个数", "指向该顶点的所有表结点个数"],
+    answer: "C",
+    explain: "有向图邻接表中，顶点 v 的边表里每个表结点代表一条从 v 出发的弧，所以表结点个数就是 v 的出度。入度则需要统计所有边表中指向 v 的结点个数。"
+  }
+];
+
+window.BANK_CORE2 = [
+  {
+    id: "F01", type: "choice", module: "查找", level: "必会", set: "core",
+    source: "教材典型题·顺序查找", topic: "平均查找长度",
+    stem: "在长度为 n 的顺序表中进行顺序查找，若查找每个元素的概率相同，查找成功时的平均比较次数为（ ）。",
+    options: ["n", "(n+1)/2", "(n-1)/2", "log₂n"],
+    answer: "B",
+    explain: "查找第 1 个元素比较 1 次，第 2 个比较 2 次……第 n 个比较 n 次。等概率时平均比较次数 = (1+2+…+n)/n = (n+1)/2，时间复杂度为 O(n)。"
+  },
+  {
+    id: "F02", type: "judge", module: "查找", level: "必会", set: "core",
+    source: "教材典型题·二分查找", topic: "二分查找条件",
+    stem: "折半（二分）查找要求线性表必须采用顺序存储，并且表中的元素按关键字有序排列。",
+    answer: "T",
+    explain: "正确。二分查找要能快速取到中间位置，所以必须顺序存储；同时要依靠有序性判断目标在左半区还是右半区。链表不能随机定位中点，不适合直接做二分查找。"
+  },
+  {
+    id: "F03", type: "choice", module: "查找", level: "必会", set: "core",
+    source: "教材典型题·真题同型", topic: "除留余数法",
+    stem: "设哈希表长度为 m，哈希函数为 H(key) = key % p。为了减少冲突，p 通常应取（ ）。",
+    options: ["小于 m 的最大奇数", "小于 m 的最大素数", "小于 m 的最大偶数", "小于 m 的最大合数"],
+    answer: "B",
+    explain: "除留余数法中，p 通常取小于或等于表长 m 的最大素数，这样关键字对 p 取余后分布更均匀，冲突更少。题目特别要求“小于表长的最大质数”时，按题目规则取。"
+  },
+  {
+    id: "F04", type: "concept", module: "查找", level: "必会", set: "core",
+    source: "录音2·新增细节", topic: "装填因子与 ASL",
+    stem: "什么是散列表的装填因子 α？哈希查找成功的平均查找长度 ASL 怎么计算？",
+    answer: "<b>装填因子：</b>α = 表中已装入的元素个数 n ÷ 哈希表长度 m。α 越大，表越挤，发生冲突的可能性和 ASL 通常越大；α 越小，空间越浪费。<br><br><b>ASL：</b>把查找每个元素时所需的比较次数 c<sub>i</sub> 求平均。若各元素查找概率相等，则 ASL = (c<sub>1</sub>+c<sub>2</sub>+…+c<sub>n</sub>) ÷ n。",
+    explain: "算 ASL 时，比较次数从 1 开始数：直接落在目标地址就是 1 次；线性探测每多探测一个位置就多 1 次。空位置不参与平均。"
+  },
+
+  {
+    id: "So01", type: "choice", module: "排序", level: "必会", set: "core",
+    source: "录音2·补充稳定性", topic: "排序稳定性",
+    stem: "下列排序方法中，属于稳定排序的是（ ）。",
+    options: ["直接插入排序", "简单选择排序", "快速排序", "堆排序"],
+    answer: "A",
+    explain: "直接插入排序只有在前面元素严格大于当前元素时才后移，相等元素不会交换相对次序，所以稳定。简单选择、快速、堆排序都可能改变相等元素的相对次序，是不稳定排序。冒泡排序也是稳定的。"
+  },
+  {
+    id: "So02", type: "judge", module: "排序", level: "必会", set: "core",
+    source: "录音2·补充稳定性", topic: "快速排序最坏情况",
+    stem: "快速排序在平均情况下时间复杂度为 O(n log₂n)，但在最坏情况下会退化为 O(n²)。",
+    answer: "T",
+    explain: "正确。若每次划分都把区间分成 0 个和 n-1 个元素（如已有序且总取第一个元素为基准），递归深度为 n，比较次数约为 n²/2，复杂度为 O(n²)。"
+  },
+  {
+    id: "So03", type: "choice", module: "排序", level: "必会", set: "core",
+    source: "教材课后题·变形", topic: "冒泡第一趟",
+    stem: "对序列 (64, 45, 8, 10, 70, 6) 进行冒泡排序（升序，每趟从左到右比较相邻元素，大者后移），第一趟结束后的序列是（ ）。",
+    options: ["(45, 8, 10, 64, 6, 70)", "(8, 10, 45, 6, 64, 70)", "(6, 45, 8, 10, 64, 70)", "(45, 8, 10, 6, 64, 70)"],
+    answer: "A",
+    explain: "第一趟：64 与 45 换 → 45,64,8,10,70,6；64 与 8 换 → 45,8,64,10,70,6；64 与 10 换 → 45,8,10,64,70,6；64 与 70 不换；70 与 6 换 → 45,8,10,64,6,70。最大值 70 冒到最后。"
+  },
+  {
+    id: "So04", type: "choice", module: "排序", level: "必会", set: "core",
+    source: "教材典型题·变形", topic: "比较次数",
+    stem: "对 n 个元素进行排序，无论初始序列如何，元素之间的比较次数都基本固定为 n(n-1)/2 的是（ ）。",
+    options: ["直接插入排序", "冒泡排序", "简单选择排序", "快速排序"],
+    answer: "C",
+    explain: "简单选择排序每一趟都要在剩余元素中完整扫描一遍找最小值，第 i 趟比较 n-i 次，总比较次数 = (n-1)+…+1 = n(n-1)/2，与初始序列无关。插入、冒泡在有序时可提前结束，快速排序取决于划分。"
+  },
+
+  {
+    id: "L01", type: "choice", module: "线性表", level: "必会", set: "core",
+    source: "录音1·顺序表与链表", topic: "顺序表优点",
+    stem: "与单链表相比，顺序表的主要优点是（ ）。",
+    options: ["可以按序号随机存取元素", "插入和删除元素不需要移动任何元素", "存储空间可以动态按需分配", "不需要预先估计元素个数"],
+    answer: "A",
+    explain: "顺序表用连续存储，已知首地址和元素大小，就能用地址公式直接算出第 i 个元素的地址，实现 O(1) 随机存取。B、C、D 都是链表的优点或顺序表的缺点。"
+  },
+  {
+    id: "L02", type: "judge", module: "线性表", level: "必会", set: "core",
+    source: "录音2·补充操作", topic: "链表操作代价",
+    stem: "在单链表中，已知要插入位置的前驱结点时，插入操作的时间复杂度为 O(1)；但单链表按序号查找第 i 个元素需要从头遍历，时间复杂度为 O(n)。",
+    answer: "T",
+    explain: "正确。链表插入只需改指针，不用移动元素；但“找到位置”本身需要从头走，所以安插新结点是 O(1)，按序号定位是 O(n)。这也是不能简单说“链表一定比顺序表快”的原因。"
+  },
+  {
+    id: "L03", type: "choice", module: "线性表", level: "必会", set: "core",
+    source: "教材典型题·地址计算", topic: "顺序表地址",
+    stem: "一个顺序表的第一个元素存储地址为 100，每个元素占 2 个存储单元，则第 5 个元素的存储地址是（ ）。",
+    options: ["110", "108", "100", "120"],
+    answer: "B",
+    explain: "第 i 个元素地址 = 首地址 + (i-1)×元素长度。第 5 个元素：100 + (5-1)×2 = 100 + 8 = 108。"
+  },
+  {
+    id: "L04", type: "short", module: "线性表", level: "必会", set: "core",
+    source: "录音1·重点简答", topic: "顺序表与链表比较",
+    stem: "从存储方式、存取效率、插入删除、空间利用等方面，比较顺序表和单链表的优缺点。",
+    answer: "<b>顺序表：</b>用一片连续存储单元存放元素。<br>优点：可随机存取，按序号查找 O(1)；存储密度高，不需要额外指针域。<br>缺点：插入、删除平均要移动约一半元素，O(n)；需预先分配连续空间，容量不易动态扩展。<br><br><b>单链表：</b>用结点链接，结点不一定连续。<br>优点：插入、删除只需修改指针，不必移动元素；可按需申请结点，空间利用灵活。<br>缺点：不能随机存取，按序号查找 O(n)；每个结点额外存指针，存储密度较低；查找前驱需要从头遍历。",
+    explain: "简答按“连续/不连续、随机存取/顺序存取、移动元素/改指针、密度高/额外指针”四组对照写，最后补一句“按频繁查找还是频繁插入删除来选择”。"
+  },
+  {
+    id: "L05", type: "concept", module: "线性表", level: "必会", set: "core",
+    source: "录音1·指针题", topic: "P=P->next",
+    stem: "单链表结点依次为 A → B → C → D → E，初始时指针 P 指向结点 A。执行 <code>P = P-&gt;next;</code> 后，再输出 <code>P-&gt;next-&gt;data</code>，会输出哪个结点的数据？",
+    answer: "输出结点 <b>C</b> 的数据。<br><br>第一步：原来 P 指向 A，P-&gt;next 是 B，执行 P = P-&gt;next 后，P 改为指向 B。<br>第二步：此时 P-&gt;next 是 C，所以 P-&gt;next-&gt;data 取到的是 C 的数据。",
+    explain: "next 存的是下一个结点的地址，data 存的是数据。每执行一次 P=P->next，P 就向后移动一个结点；题目问的是移动后 P 的下一个结点，不是 P 自己。"
+  },
+  {
+    id: "L06", type: "choice", module: "线性表", level: "必会", set: "core",
+    source: "录音2·补充操作", topic: "删除后继结点",
+    stem: "在单链表中，p 指向某结点（且 p 有后继），要删除 p 的直接后继结点并释放其空间，正确的核心语句是（ ）。",
+    options: ["q = p-&gt;next; q-&gt;next = p; free(q);", "q = p; p-&gt;next = q-&gt;next; free(q);", "q = p-&gt;next; p-&gt;next = q-&gt;next; free(q);", "q = p-&gt;next; p = q-&gt;next; free(p);"],
+    answer: "C",
+    explain: "先用 q 记住要删的后继结点，再让 p-&gt;next 跳过 q，指向 q 的后继（p-&gt;next = q-&gt;next），最后释放 q。若先改 p-&gt;next 再找 q，会丢失要删除的结点。",
+    tip: "删结点三步：记 q → 改 p 的指针绕过 q → free(q)。"
+  },
+
+  {
+    id: "P01", type: "choice", module: "概论与复杂度", level: "必会", set: "core",
+    source: "录音1/2·复杂度变式", topic: "i*=2 的复杂度",
+    stem: "下列程序段的时间复杂度是（ ）。<br><pre class='code'>for (i = 1; i &lt;= n; i = i * 2)\n    x++;</pre>",
+    options: ["O(1)", "O(log₂n)", "O(n)", "O(n²)"],
+    answer: "B",
+    explain: "i 的取值依次为 1, 2, 4, 8, …, 2^k。设循环执行 t 次，则 2^t ≤ n，t ≈ log₂n，所以复杂度为 O(log₂n)。注意与 i++ 的 O(n) 区分。"
+  },
+  {
+    id: "P02", type: "choice", module: "概论与复杂度", level: "必会", set: "core",
+    source: "录音1·常见复杂度", topic: "复杂度大小排序",
+    stem: "下列时间复杂度按增长率由小到大排列正确的是（ ）。",
+    options: ["O(1) &lt; O(log₂n) &lt; O(n) &lt; O(n log₂n) &lt; O(n²) &lt; O(2ⁿ)", "O(1) &lt; O(n) &lt; O(log₂n) &lt; O(n²) &lt; O(n log₂n) &lt; O(2ⁿ)", "O(1) &lt; O(log₂n) &lt; O(n log₂n) &lt; O(n) &lt; O(n²) &lt; O(2ⁿ)", "O(1) &lt; O(n²) &lt; O(n) &lt; O(log₂n) &lt; O(n log₂n) &lt; O(2ⁿ)"],
+    answer: "A",
+    explain: "常见增长率顺序：常数阶 O(1) < 对数阶 O(log n) < 线性阶 O(n) < 线性对数阶 O(n log n) < 平方阶 O(n²) < 指数阶 O(2ⁿ)。n 越大差距越明显，指数阶增长最快。"
+  },
+  {
+    id: "P03", type: "judge", module: "概论与复杂度", level: "必会", set: "core",
+    source: "教材典型题·变形", topic: "复杂度比较",
+    stem: "时间复杂度 O(2ⁿ) 的算法一定比 O(n²) 的算法运行得快。",
+    answer: "F",
+    explain: "错误。O(2ⁿ) 的增长率远高于 O(n²)，n 较大时指数阶算法慢得多。增长率越小，算法效率越高。"
+  },
+  {
+    id: "P04", type: "short", module: "概论与复杂度", level: "必会", set: "core",
+    source: "教材典型题·变形", topic: "顺序程序段复杂度",
+    stem: "下列两段程序顺序执行，求整段程序的时间复杂度，并说明理由。<br><pre class='code'>for (i = 1; i &lt;= n; i++)\n    x++;\nfor (i = 1; i &lt;= n; i++)\n    for (j = 1; j &lt;= n; j++)\n        y++;</pre>",
+    answer: "整段程序的时间复杂度为 <b>O(n²)</b>。<br><br>第一段循环执行 n 次，复杂度 O(n)；第二段是两层各执行 n 次的嵌套循环，执行 n² 次，复杂度 O(n²)。顺序执行的程序段总复杂度取各项中的最高阶：O(n) + O(n²) = O(n²)。",
+    explain: "大 O 表示法只保留最高阶项，并去掉常数系数和低阶项。顺序结构相加取最大，嵌套循环相乘。"
+  }
+];
+
+window.BANK_HW1 = [
+  {
+    id: "H1C01", type: "choice", module: "概论与复杂度", level: "高频", set: "hw1",
+    source: "作业1·选择1", topic: "数据元素特性",
+    stem: "要求同一逻辑结构的所有数据元素具有相同的特性，这意味着（ ）。",
+    options: ["数据元素具有同一的特点", "不仅数据元素包含的数据项的个数要相同，而且对应数据项的类型要一致", "每个数据元素都一样", "数据元素所包含的数据项的个数要相等"],
+    answer: "B",
+    explain: "“相同特性”指同一结构中数据元素的组织方式一致：包含的数据项个数相同，且对应数据项的类型一致，并不是说每个元素的值相同。"
+  },
+  {
+    id: "H1C02", type: "choice", module: "概论与复杂度", level: "高频", set: "hw1",
+    source: "作业1·选择2", topic: "DS=(D,R)",
+    stem: "数据结构被形式地定义为 DS = (D, R)，其中 D 是（1）的有限集合，R 是 D 上（2）的有限集合。",
+    options: ["（1）算法；（2）操作", "（1）数据元素；（2）关系", "（1）数据操作；（2）存储", "（1）逻辑结构；（2）映像"],
+    answer: "B",
+    explain: "D 是数据元素的有限集合，R 是 D 上数据元素之间关系的有限集合。DS=(D,R) 强调“一堆数据元素 + 它们之间的关系”。"
+  },
+  {
+    id: "H1C03", type: "choice", module: "概论与复杂度", level: "高频", set: "hw1",
+    source: "作业1·选择3", topic: "逻辑结构分类",
+    stem: "结构中元素之间存在一对多关系的是（ ）。",
+    options: ["集合", "线性结构", "树形结构", "图状结构"],
+    answer: "C",
+    explain: "集合内元素除了“同属一个集合”外无其他关系；线性结构是一对一；树形结构是一对多（一个前驱、多个后继）；图状结构是多对多。"
+  },
+  {
+    id: "H1C04", type: "choice", module: "概论与复杂度", level: "高频", set: "hw1",
+    source: "作业1·选择4", topic: "语句频度化简",
+    stem: "一个算法的语句频度为 (n³ + n²log₂n + 14n) / n²，其时间复杂度表示为（ ）。",
+    options: ["O(n³)", "O(n²)", "O(n)", "O(log₂n)"],
+    answer: "C",
+    explain: "先化简：(n³ + n²log₂n + 14n) / n² = n + log₂n + 14/n。只保留最高阶项 n，去掉低阶项 log₂n 和 14/n，得到 O(n)。"
+  },
+  {
+    id: "H1C05", type: "choice", module: "概论与复杂度", level: "高频", set: "hw1",
+    source: "作业1·选择5", topic: "基本术语",
+    stem: "以下说法正确的是（ ）。",
+    options: ["数据元素是数据的最小单位", "数据项是数据的基本单位", "数据结构是带有结构的各数据项的集合", "数据结构是带有结构的数据元素的集合"],
+    answer: "D",
+    explain: "数据元素是数据的基本单位，数据项是数据的最小单位，所以 A、B 说反了；数据结构是带有结构的数据元素的集合（DS=(D,R)），不是数据项的集合，C 错、D 对。"
+  },
+  {
+    id: "H1C06", type: "choice", module: "概论与复杂度", level: "高频", set: "hw1",
+    source: "作业1·选择6", topic: "双层循环复杂度",
+    stem: "下列程序段的时间复杂度是（ ）。<br><pre class='code'>s = 0;\nfor (i = 1; i &lt;= n; i++)\n    for (j = 1; j &lt;= n; j++)\n        s = s + t[i][j];</pre>",
+    options: ["O(1)", "O(n)", "O(n²)", "O(log₂n)"],
+    answer: "C",
+    explain: "外层循环 n 次，每执行一次外层循环，内层又执行 n 次，总执行次数 n×n=n²，所以是 O(n²)。"
+  },
+  {
+    id: "H1C07", type: "choice", module: "概论与复杂度", level: "高频", set: "hw1",
+    source: "作业1·选择7", topic: "算法分析",
+    stem: "算法分析的两个重要方面是（ ）。",
+    options: ["时间复杂度和空间复杂度", "正确性和简洁性", "可读性和可运行性", "数据复杂性和程序复杂性"],
+    answer: "A",
+    explain: "算法分析主要评估算法运行所需的时间（时间复杂度）和额外占用的存储空间（空间复杂度），以判断效率并改进算法。"
+  },
+  {
+    id: "H1C08", type: "choice", module: "概论与复杂度", level: "高频", set: "hw1",
+    source: "作业1·选择8", topic: "逻辑结构分类",
+    stem: "在数据结构中，从逻辑上可以把数据结构分为（ ）。",
+    options: ["动态结构和静态结构", "紧凑结构和非紧凑结构", "线性结构和非线性结构", "内部结构和外部结构"],
+    answer: "C",
+    explain: "从逻辑关系看，数据结构分为线性结构（一对一）和非线性结构（树形一对多、图状多对多、集合等）。"
+  },
+  {
+    id: "H1C09", type: "choice", module: "概论与复杂度", level: "高频", set: "hw1",
+    source: "作业1·选择9", topic: "算法分析目的",
+    stem: "算法分析的目的是（ ）。",
+    options: ["找出数据结构的合理性", "研究算法中的输入和输出的关系", "分析算法的效率以求改进", "分析算法的易懂性和文档性"],
+    answer: "C",
+    explain: "算法分析的核心是估算时间和空间效率，从而比较不同算法并改进；可读性、文档性属于编码规范，不是算法分析的主要目的。"
+  },
+  {
+    id: "H1C10", type: "choice", module: "概论与复杂度", level: "高频", set: "hw1",
+    source: "作业1·选择10", topic: "算法五特征",
+    stem: "算法必须具备输入、输出和（ ）等五个特征。",
+    options: ["可行性、可移植性和可扩充性", "可行性、确切性和有穷性", "确切性、有穷性和稳定性", "易读性、稳定性和安全性"],
+    answer: "B",
+    explain: "算法的五个特征：有穷性、确定性（确切性）、输入、输出、可行性。可移植性、可扩充性、稳定性不是算法的必要条件。"
+  },
+
+  {
+    id: "H1J01", type: "judge", module: "概论与复杂度", level: "高频", set: "hw1",
+    source: "作业1·判断1", topic: "基本术语",
+    stem: "数据元素是数据的最小单位。",
+    answer: "F",
+    explain: "错误。数据元素是数据的基本单位；数据项才是数据的最小单位，一个数据元素可以由若干数据项组成。"
+  },
+  {
+    id: "H1J02", type: "judge", module: "概论与复杂度", level: "高频", set: "hw1",
+    source: "作业1·判断2", topic: "逻辑结构",
+    stem: "数据的逻辑结构是指各数据元素之间的逻辑关系，是用户按使用需要建立的。",
+    answer: "T",
+    explain: "正确。逻辑结构描述数据元素之间的抽象关系，独立于计算机的存储实现，可以根据解决问题需要来定义。"
+  },
+  {
+    id: "H1J03", type: "judge", module: "概论与复杂度", level: "高频", set: "hw1",
+    source: "作业1·判断3", topic: "算法与程序",
+    stem: "算法和程序没有区别，所以在数据结构中二者是通用的。",
+    answer: "F",
+    explain: "错误。算法是解决特定问题的有限指令序列，必须有穷；程序是算法用程序设计语言的实现，程序可以无限循环运行。算法还具有确定性、可行性等要求，不能把二者等同。"
+  },
+  {
+    id: "H1J04", type: "judge", module: "概论与复杂度", level: "高频", set: "hw1",
+    source: "作业1·判断4", topic: "数据结构定义",
+    stem: "数据结构是带有结构的数据元素的集合。",
+    answer: "T",
+    explain: "正确。数据结构可形式化为 DS=(D,R)：D 是数据元素的集合，R 是元素之间的关系（结构）。"
+  },
+  {
+    id: "H1J05", type: "judge", module: "概论与复杂度", level: "高频", set: "hw1",
+    source: "作业1·判断5", topic: "术语对应",
+    stem: "数据结构、数据元素、数据项在计算机中的映像分别为存储结构、结点、数据域。",
+    answer: "T",
+    explain: "正确。逻辑层面的数据结构映射为存储结构，数据元素映射为存储结点，数据项映射为结点中的数据域。"
+  },
+  {
+    id: "H1J06", type: "judge", module: "概论与复杂度", level: "高频", set: "hw1",
+    source: "作业1·判断6", topic: "基本术语",
+    stem: "数据项是数据的基本单位。",
+    answer: "F",
+    explain: "错误。数据元素是数据的基本单位，数据项是最小单位。"
+  },
+  {
+    id: "H1J07", type: "judge", module: "概论与复杂度", level: "高频", set: "hw1",
+    source: "作业1·判断7", topic: "逻辑结构",
+    stem: "数据的逻辑结构是指数据的各数据项之间的逻辑关系。",
+    answer: "F",
+    explain: "错误。逻辑结构指各数据元素之间的逻辑关系，不是数据项之间；数据项是数据元素内部的组成部分。"
+  },
+  {
+    id: "H1J08", type: "judge", module: "概论与复杂度", level: "高频", set: "hw1",
+    source: "作业1·判断8", topic: "逻辑结构与存储",
+    stem: "数据的逻辑结构说明数据元素之间的顺序关系，它依赖于计算机的存储结构。",
+    answer: "F",
+    explain: "错误。逻辑结构是抽象的关系，不依赖于计算机的存储结构；同一种逻辑结构可以用顺序存储或链式存储等不同方式实现。"
+  },
+  {
+    id: "H1J09", type: "judge", module: "概论与复杂度", level: "高频", set: "hw1",
+    source: "作业1·判断9", topic: "存储结构",
+    stem: "数据的物理结构是数据在计算机中实际的存储形式。",
+    answer: "T",
+    explain: "正确。物理结构又称存储结构，是数据元素及其关系在计算机存储器中的具体表示。"
+  },
+  {
+    id: "H1J10", type: "judge", module: "概论与复杂度", level: "高频", set: "hw1",
+    source: "作业1·判断10", topic: "算法与程序",
+    stem: "算法可以用不同的语言描述，则算法实际上就是程序了。",
+    answer: "F",
+    explain: "错误。算法可以用自然语言、流程图、伪代码或程序设计语言描述；用某种语言写出的程序只是算法的一种实现，不能反过来说算法就是程序。"
+  },
+
+  {
+    id: "H1S01", type: "short", module: "概论与复杂度", level: "高频", set: "hw1",
+    source: "作业1·简答1", topic: "算法定义与特征",
+    stem: "简述算法的定义及其重要特征。",
+    answer: "<b>定义：</b>算法是解决某一特定问题而规定的有限条指令的有序集合；对合法输入，能在有限时间内经过有限步骤产生确定输出。<br><br><b>五个重要特征：</b><br>① <b>有穷性</b>：必须在执行有限步骤后结束；<br>② <b>确定性（确切性）</b>：每一步都有明确含义，不会产生二义性；<br>③ <b>输入</b>：有零个或多个输入；<br>④ <b>输出</b>：至少有一个输出；<br>⑤ <b>可行性</b>：每一步都能通过有限次基本运算实现。",
+    explain: "口诀：有穷、确定、入、出、可行。若题目还问“好算法”的目标，可补正确性、可读性、健壮性、高效性。"
+  },
+  {
+    id: "H1S02", type: "short", module: "概论与复杂度", level: "高频", set: "hw1",
+    source: "作业1·简答2", topic: "数据相关术语",
+    stem: "简述下列术语：数据，数据元素，数据结构，数据对象。",
+    answer: "<b>数据：</b>客观事物的符号表示，是能够输入计算机并被计算机程序处理的符号总称。<br><b>数据元素：</b>数据的基本单位，在程序中通常作为一个整体考虑和处理，也称记录、结点。<br><b>数据结构：</b>相互之间存在一种或多种特定关系的数据元素的集合，可记为 DS=(D, R)，包括逻辑结构和存储结构。<br><b>数据对象：</b>性质相同的数据元素的集合，是数据的一个子集。",
+    explain: "层级关系：数据 ⊃ 数据对象 ⊃ 数据元素 ⊃ 数据项。数据项是最小单位，数据元素是基本单位。"
+  },
+  {
+    id: "H1S03", type: "short", module: "概论与复杂度", level: "高频", set: "hw1",
+    source: "作业1·简答3", topic: "逻辑结构与存储结构",
+    stem: "逻辑结构与存储结构是什么关系？数据的逻辑结构和存储结构各有哪几种？",
+    answer: "<b>关系：</b>逻辑结构描述数据元素之间的抽象关系，独立于计算机；存储结构（物理结构）是逻辑结构在计算机存储器中的表示，依赖于具体存储方式。逻辑结构是设计基础，存储结构是实现手段；同一逻辑结构可以采用不同存储结构。<br><br><b>逻辑结构：</b>线性结构（一对一，如线性表、栈、队列、串）和非线性结构（集合、树形一对多、图状多对多）。<br><b>存储结构：</b>顺序存储（连续空间，如顺序表）和链式存储（结点 + 指针，如链表）；另有索引存储、散列存储等扩展形式。",
+    explain: "常考判断：逻辑结构与存储无关；顺序存储一定连续，链式存储不一定连续。"
+  }
+];
+
+window.BANK_HW2 = [
+  {
+    id: "H2C01", type: "choice", module: "线性表", level: "高频", set: "hw2",
+    source: "作业2·选择1", topic: "顺序表删除移动",
+    stem: "在一个长度为 n 的顺序存储线性表中，删除第 i 个元素（1 ≤ i ≤ n）时，需要从前向后依次前移（ ）个元素。",
+    options: ["n - i", "n - i + 1", "n - i - 1", "i"],
+    answer: "A",
+    explain: "第 i 个元素后面还有第 i+1 到第 n 个元素，共 n - i 个，它们都要依次前移一位。例：n=5，删第 2 个，后面 3 个（3、4、5）前移，5-2=3。"
+  },
+  {
+    id: "H2C02", type: "choice", module: "线性表", level: "高频", set: "hw2",
+    source: "作业2·选择2", topic: "顺序表随机存取",
+    stem: "在顺序表中，只要知道（ ），就可以在相同时间内求出任一结点的存储地址。",
+    options: ["基地址", "结点大小", "向量大小", "基地址和结点大小"],
+    answer: "D",
+    explain: "地址公式：Loc(aᵢ) = Loc(a₁) + (i-1)×L。必须同时知道基地址 Loc(a₁) 和每个结点占用的存储长度 L，才能 O(1) 算出任一结点地址。"
+  },
+  {
+    id: "H2C03", type: "choice", module: "线性表", level: "高频", set: "hw2",
+    source: "作业2·选择3", topic: "带头结点单链表判空",
+    stem: "对于一个头指针为 head 的带头结点的单链表，判定该表为空表的条件是（ ）。",
+    options: ["head == NULL", "head-&gt;next == NULL", "head-&gt;next == head", "head != NULL"],
+    answer: "B",
+    explain: "带头结点时，head 永远指向头结点，head 本身不会为空；空表表示头结点后面没有第一个数据结点，即 head-&gt;next == NULL。不带头结点时才是 head == NULL。"
+  },
+  {
+    id: "H2C04", type: "choice", module: "栈和队列", level: "高频", set: "hw2",
+    source: "作业2·选择4", topic: "合法出栈序列",
+    stem: "一个栈的输入序列是 a、b、c、d、e，则下列序列中（ ）是正确的栈输出序列。",
+    options: ["c、a、b、d、e", "d、a、c、b、e", "b、c、d、a、e", "a、d、b、e、c"],
+    answer: "C",
+    explain: "C：入 a、b，出 b；入 c，出 c；入 d，出 d；出 a；入 e，出 e，得到 b,c,d,a,e。A 中 c 出栈后栈顶是 b，不能先出 a；B 中 d 出栈后栈顶是 c，不能先出 a；D 中 d 出栈后栈顶是 c，不能先出 b。"
+  },
+  {
+    id: "H2C05", type: "choice", module: "线性表", level: "高频", set: "hw2",
+    source: "作业2·选择5", topic: "单链表插入",
+    stem: "在一个单链表中，已知 q 所指结点是 p 所指结点的前驱结点。若在 q 和 p 之间插入结点 s，则执行（ ）。",
+    options: ["s-&gt;next = p-&gt;next; p-&gt;next = s;", "p-&gt;next = s-&gt;next; s-&gt;next = p;", "q-&gt;next = s; s-&gt;next = p;", "p-&gt;next = s; s-&gt;next = q;"],
+    answer: "C",
+    explain: "要让 q → s → p：先让 s 的指针域指向原后继 p（s-&gt;next = p），再让 q 的指针域指向 s（q-&gt;next = s）。两步顺序不能反，否则 q 后面的 p 会丢失。选项 C 正是这个顺序。"
+  },
+  {
+    id: "H2C06", type: "choice", module: "栈和队列", level: "高频", set: "hw2",
+    source: "作业2·选择6", topic: "栈和队列共同点",
+    stem: "栈和队列具有相同的（ ）。",
+    options: ["抽象数据类型", "逻辑结构", "存储结构", "运算"],
+    answer: "B",
+    explain: "栈和队列的逻辑结构都是线性表（元素之间一对一），只是运算受到限制：栈只在一端进出一端，后进先出；队列一端进另一端出，先进先出。它们的运算不同，抽象数据类型也不同。"
+  },
+  {
+    id: "H2C07", type: "choice", module: "栈和队列", level: "高频", set: "hw2",
+    source: "作业2·选择7", topic: "栈的基本操作",
+    stem: "下列操作中，（ ）不是栈的基本操作。",
+    options: ["删除栈顶元素", "删除栈底元素", "判断栈是否为空", "将栈置为空栈"],
+    answer: "B",
+    explain: "栈只允许在栈顶插入和删除，基本操作包括入栈、出栈（删除栈顶）、取栈顶、判空、置空等。栈底元素不能直接删除，只能等它上面的元素全部出栈后它变成栈顶再出栈。"
+  },
+  {
+    id: "H2C08", type: "choice", module: "栈和队列", level: "高频", set: "hw2",
+    source: "作业2·选择8", topic: "进出栈操作序列",
+    stem: "用 S 表示进栈，用 X 表示出栈。若元素进栈顺序是 1、2、3、4，为了得到 1、3、4、2 的出栈顺序，相应的 S/X 操作序列为（ ）。",
+    options: ["SXSXSSXX", "SSSXXSXX", "SXSSXXSX", "SXSSXSXX"],
+    answer: "D",
+    explain: "按 D：S 入 1，X 出 1；S 入 2，S 入 3，X 出 3；S 入 4，X 出 4；X 出 2，得到 1,3,4,2。其余选项无法得到该顺序。"
+  },
+  {
+    id: "H2C09", type: "choice", module: "栈和队列", level: "高频", set: "hw2",
+    source: "作业2·选择9", topic: "出栈位置判断",
+    stem: "若栈的入栈序列是 1、2、3、4，其出栈序列为 P1、P2、P3、P4，则 P2、P4 不可能是（ ）。",
+    options: ["2、4", "2、1", "4、3", "3、4"],
+    answer: "C",
+    explain: "C 表示 P2=4 且 P4=3。若 P2=4，第二次出栈就弹出 4，说明 1、2、3、4 已全部入栈，且 P1 只能是 4（唯一在 4 上面的元素）；4 已出栈，不可能再次作为 P2 出现。故“P2=4、P4=3”不可能。其余可构造，如 1,2,3,4；3,2,4,1；1,3,2,4 等。"
+  },
+  {
+    id: "H2C10", type: "choice", module: "栈和队列", level: "高频", set: "hw2",
+    source: "作业2·选择10", topic: "循环队列元素个数",
+    stem: "假设以数组 A[m] 存放循环队列的元素，其头、尾指针分别为 front 和 rear（rear 指向队尾的下一个空位），则当前队列中的元素个数为（ ）。",
+    options: ["(rear - front + m) % m", "rear - front + 1", "(front - rear + m) % m", "(rear - front) % m"],
+    answer: "A",
+    explain: "rear - front 可能为负，所以先加 m 再对 m 取余：元素个数 = (rear - front + m) % m。队空 rear==front 时得 0。"
+  },
+
+  {
+    id: "H2J01", type: "judge", module: "线性表", level: "高频", set: "hw2",
+    source: "作业2·判断1", topic: "单链表访问",
+    stem: "单链表从任何一个结点出发，都能访问到所有结点。",
+    answer: "F",
+    explain: "错误。单链表每个结点只有指向后继的 next 指针，从某个结点出发只能访问它自己及其后面的结点，无法访问它前面的结点。"
+  },
+  {
+    id: "H2J02", type: "judge", module: "线性表", level: "高频", set: "hw2",
+    source: "作业2·判断2", topic: "顺序存储",
+    stem: "线性表采用顺序存储表示时，必须占用一片连续的存储单元。",
+    answer: "T",
+    explain: "正确。顺序存储用连续空间依次存放元素，才能用地址公式 O(1) 定位任意元素。"
+  },
+  {
+    id: "H2J03", type: "judge", module: "线性表", level: "高频", set: "hw2",
+    source: "作业2·判断3", topic: "存储方式选择",
+    stem: "线性表的链式存储结构要优于顺序存储结构。",
+    answer: "F",
+    explain: "错误。两种存储方式各有优缺点：顺序表支持随机存取、存储密度高；链表插入删除方便、容量灵活。谁更优取决于具体操作，不能一概而论。"
+  },
+  {
+    id: "H2J04", type: "judge", module: "线性表", level: "高频", set: "hw2",
+    source: "作业2·判断4", topic: "线性表定义",
+    stem: "线性表由同类数据元素组成，每个元素必须属于同一个数据对象。",
+    answer: "T",
+    explain: "正确。线性表中的数据元素具有相同特性，属于同一数据对象；元素之间的区别体现在数据项取值不同，而不是类型不同。"
+  },
+  {
+    id: "H2J05", type: "judge", module: "栈和队列", level: "高频", set: "hw2",
+    source: "作业2·判断5", topic: "栈的操作端",
+    stem: "堆栈允许在任意一端进行插入和删除操作。",
+    answer: "F",
+    explain: "错误。栈是操作受限的线性表，只允许在栈顶进行插入（入栈）和删除（出栈）；只能在任意位置插入删除的是普通线性表。"
+  },
+
+  {
+    id: "H2S01", type: "short", module: "栈和队列", level: "高频", set: "hw2",
+    source: "作业2·简答1", topic: "循环队列空满判别",
+    stem: "循环队列解决了什么问题？要判别它的空和满，有哪些方法？简述各个方法的基本原理。",
+    answer: "<b>解决的问题：</b>普通顺序队列中，入队 rear 后移、出队 front 后移，可能出现“前面还有空位但 rear 已到末尾”的假溢出。循环队列让指针到达末尾后用取余回到开头，从而解决假溢出、重复利用存储空间。<br><br><b>判别空满的常用方法：</b><br>① <b>牺牲一个存储单元：</b>约定 rear 指向队尾的下一个空位，并始终空出一格。队空：rear == front；队满：(rear + 1) % M == front。此时最多存 M-1 个元素。<br>② <b>增加计数器 count：</b>记录队列中元素个数。入队 count++，出队 count--；count == 0 时队空，count == M 时队满。<br>③ <b>增加标志位 flag：</b>用 flag 区分 front == rear 时的空/满。通常 flag=0 表示空，flag=1 表示满；入队或出队导致两指针相等时按操作设置标志。",
+    explain: "答题模板：先解释“为什么需要循环队列（假溢出）”，再分点写三种判别法，最后写“牺牲单元时最多存 M-1 个”。"
+  }
+];
+
+window.BANK_LOW = [
+  {
+    id: "O01", type: "choice", module: "操作系统", level: "低频", set: "low",
+    source: "第8章课件·低频", topic: "操作系统的对象",
+    stem: "操作系统是对（ ）进行管理的软件。",
+    options: ["软件", "硬件", "计算机资源", "应用程序"],
+    answer: "C",
+    explain: "操作系统管理计算机系统的硬件资源和软件资源（处理机、存储器、文件、设备等），并为用户提供接口。只说硬件或软件都不全面。"
+  },
+  {
+    id: "O02", type: "choice", module: "操作系统", level: "低频", set: "low",
+    source: "第8章课件·低频", topic: "OS 基本特征",
+    stem: "现代操作系统中最基本的两个特征是（ ）。",
+    options: ["并发和不确定", "并发和共享", "共享和虚拟", "虚拟和不确定"],
+    answer: "B",
+    explain: "操作系统的四个特征是并发、共享、异步、虚拟，其中并发和共享是最基本的两个特征，二者互为存在条件。"
+  },
+  {
+    id: "O03", type: "choice", module: "操作系统", level: "低频", set: "low",
+    source: "第8章课件·低频", topic: "并发性",
+    stem: "下列关于并发性的叙述中，正确的是（ ）。",
+    options: ["若干事件在同一时刻发生", "若干事件在不同时刻发生", "若干事件在同一时间间隔内发生", "若干事件在不同时间间隔内发生"],
+    answer: "C",
+    explain: "并发是指多个活动在同一时间间隔内同时进行（宏观上一起推进，单核 CPU 微观上交替执行）；同一时刻发生叫并行。"
+  },
+  {
+    id: "O04", type: "choice", module: "操作系统", level: "低频", set: "low",
+    source: "第8章课件·低频", topic: "分时系统响应时间",
+    stem: "在分时系统中，时间片一定时，（ ），用户响应时间越长。",
+    options: ["内存越多", "用户数越多", "后备队列越长", "用户数越少"],
+    answer: "B",
+    explain: "每个用户轮流使用一个固定时间片。用户越多，轮完一圈需要的时间越长，所以响应时间越长。"
+  },
+  {
+    id: "O05", type: "choice", module: "操作系统", level: "低频", set: "low",
+    source: "第8章课件·低频", topic: "实时系统",
+    stem: "（ ）的主要特点是提供即时响应和高可靠性，生产过程的控制、航空订票、银行业务常用这类系统。",
+    options: ["分时系统", "实时系统", "批处理系统", "分布式系统"],
+    answer: "B",
+    explain: "实时系统强调在规定的截止时间内响应并处理紧急事务，可靠性要求高；分时系统强调交互性和公平性。"
+  },
+  {
+    id: "O06", type: "choice", module: "操作系统", level: "低频", set: "low",
+    source: "第8章课件·低频", topic: "进程状态转换",
+    stem: "下列进程状态转换中，不可能直接发生的是（ ）。",
+    options: ["就绪 → 运行", "运行 → 就绪", "就绪 → 阻塞", "阻塞 → 就绪"],
+    answer: "C",
+    explain: "就绪态只差 CPU，不能主动变成等待资源的阻塞态；只有正在运行的进程请求 I/O 或等待事件时，才会由运行态变为阻塞态。"
+  },
+  {
+    id: "O07", type: "choice", module: "操作系统", level: "低频", set: "low",
+    source: "第8章课件·低频", topic: "信号量",
+    stem: "若信号量 S 的初值为 3，当前值为 -2，则表示当前有（ ）个进程在该信号量上等待。",
+    options: ["0", "1", "2", "3"],
+    answer: "C",
+    explain: "信号量 S 的值小于 0 时，其绝对值等于正在等待该资源的进程数；S=-2 表示有 2 个进程在等待。S≥0 表示还有 S 个可用资源。"
+  },
+  {
+    id: "O08", type: "choice", module: "操作系统", level: "低频", set: "low",
+    source: "第8章课件·低频", topic: "死锁预防",
+    stem: "对资源统一编号，要求进程按编号递增的顺序申请资源，这种做法破坏了死锁必要条件中的（ ）。",
+    options: ["互斥条件", "请求与保持条件", "不可剥夺条件", "循环等待条件"],
+    answer: "D",
+    explain: "所有进程都按同一方向申请资源，不可能形成“每人占着后面的、等着前面的”环形等待链，因此破坏了循环等待条件。"
+  },
+  {
+    id: "O09", type: "choice", module: "操作系统", level: "低频", set: "low",
+    source: "第8章课件·低频", topic: "银行家算法",
+    stem: "某系统采用银行家算法，下列叙述正确的是（ ）。",
+    options: ["系统处于不安全状态时一定会发生死锁", "系统处于不安全状态时可能会发生死锁", "系统处于安全状态时可能会发生死锁", "系统处于安全状态时一定会发生死锁"],
+    answer: "B",
+    explain: "安全状态一定能找到安全序列，不会发生死锁；不安全状态只是“可能”进入死锁，并不代表一定立即死锁。银行家算法是在分配前判断是否仍安全，属于死锁避免。"
+  },
+  {
+    id: "O10", type: "judge", module: "操作系统", level: "低频", set: "low",
+    source: "第8章课件·低频", topic: "PCB",
+    stem: "进程控制块 PCB 是进程存在的唯一标志。",
+    answer: "T",
+    explain: "正确。系统通过 PCB 感知和管理进程；创建进程时建立 PCB，撤销进程时回收 PCB。"
+  },
+  {
+    id: "O11", type: "concept", module: "操作系统", level: "低频", set: "low",
+    source: "新课录音·低频筛选", topic: "互斥与同步",
+    stem: "进程的互斥与同步分别是什么含义？二者主要区别是什么？",
+    answer: "<b>互斥：</b>多个进程因竞争同一临界资源而互相排斥。同一时刻只允许一个进程进入临界区使用该资源，其他进程必须等待，属于间接制约关系。<br><br><b>同步：</b>多个协作进程为了完成共同任务，需要按一定次序推进；一个进程需要等待另一个进程完成某操作或发出信号后才能继续，属于直接制约关系。<br><br><b>区别：</b>互斥是“抢同一个资源，谁也别同时用”；同步是“分工合作，先后顺序要配合”。",
+    explain: "临界资源：一次只允许一个进程使用的资源。临界区：进程中访问临界资源的那段程序。互斥针对竞争，同步针对协作。"
+  },
+  {
+    id: "O12", type: "short", module: "操作系统", level: "低频", set: "low",
+    source: "新课录音·可能简答", topic: "进程三状态",
+    stem: "进程的三个基本状态是什么？它们之间有哪些转换？分别由什么事件引起？",
+    answer: "<b>三个基本状态：</b>运行态、就绪态、阻塞态。<br><br>① <b>就绪 → 运行：</b>进程被调度程序选中，获得 CPU。<br>② <b>运行 → 就绪：</b>时间片用完，或出现更高优先级进程抢占 CPU。<br>③ <b>运行 → 阻塞：</b>运行中的进程请求 I/O 或等待某事件、资源尚未就绪，主动让出 CPU。<br>④ <b>阻塞 → 就绪：</b>进程等待的事件完成或资源到位。<br><br>注意：就绪不能直接变阻塞；阻塞不能直接变运行，必须先回到就绪。",
+    explain: "口诀：就绪等 CPU，运行占 CPU，阻塞等事件。"
+  },
+  {
+    id: "O13", type: "short", module: "操作系统", level: "低频", set: "low",
+    source: "新课录音·银行家例题", topic: "银行家算法",
+    stem: "系统共有 10 台打印机，三个进程 P1、P2、P3 的最大需求分别为 8、7、4 台，已分配分别为 4、2、2 台。当前能否安全分配？请用银行家算法写出 Need、Available 及安全序列过程。",
+    answer: "先算 Need = Max - Allocation，Available = 10 - (4+2+2) = 2。<div class='table-wrap'><table class='ans-table'><tr><th>进程</th><th>Max</th><th>Allocation</th><th>Need</th></tr><tr><td>P1</td><td>8</td><td>4</td><td>4</td></tr><tr><td>P2</td><td>7</td><td>2</td><td>5</td></tr><tr><td>P3</td><td>4</td><td>2</td><td>2</td></tr></table></div>初始 Work = Available = 2。<br>① 只有 P3 的 Need=2 ≤ Work=2，P3 完成，释放已分配的 2 台：Work = 2 + 2 = 4。<br>② P1 的 Need=4 ≤ Work=4，P1 完成，释放 4 台：Work = 4 + 4 = 8。<br>③ P2 的 Need=5 ≤ Work=8，P2 完成，释放 2 台：Work = 8 + 2 = 10。<br>找到安全序列 <b>P3 → P1 → P2</b>，所以当前状态安全，可以安全分配。",
+    explain: "易错点：进程完成后释放的是它已占用的 Allocation，不是 Max，也不是本次新借给它的 Need。Work 更新为 Work + Allocation。"
+  },
+
+  {
+    id: "E01", type: "choice", module: "软件工程", level: "低频", set: "low",
+    source: "新课录音·低频", topic: "软件测试目的",
+    stem: "软件测试的根本目的是（ ）。",
+    options: ["证明软件没有错误", "演示软件功能正确", "尽可能多地发现软件中的错误", "让程序员熟悉代码"],
+    answer: "C",
+    explain: "测试是用尽办法找缺陷，尽早暴露问题并交给开发人员修改；测试只能证明“有错”，很难证明“完全无错”。"
+  },
+  {
+    id: "E02", type: "choice", module: "软件工程", level: "低频", set: "low",
+    source: "新课录音·低频", topic: "软件定义",
+    stem: "下列关于软件的说法，正确的是（ ）。",
+    options: ["软件就是程序代码", "软件 = 程序 + 数据 + 文档，是逻辑实体", "软件是物理实体，使用后会磨损", "文档不属于软件的组成部分"],
+    answer: "B",
+    explain: "软件是程序、数据和相关文档的完整集合，是逻辑产品而不是物理产品；它不会像硬件那样磨损，但会因需求变化而需要维护。"
+  },
+  {
+    id: "E03", type: "choice", module: "软件工程", level: "低频", set: "low",
+    source: "新课录音·低频", topic: "模块化准则",
+    stem: "软件模块化设计追求的目标是（ ）。",
+    options: ["高耦合、高内聚", "高内聚、低耦合", "低内聚、低耦合", "低内聚、高耦合"],
+    answer: "B",
+    explain: "内聚性衡量一个模块内部各成分为了完成同一功能而结合的紧密程度，越高越好；耦合性衡量不同模块之间的依赖程度，越低越好。即“高内聚、低耦合”。"
+  },
+  {
+    id: "E04", type: "choice", module: "软件工程", level: "低频", set: "low",
+    source: "新课录音·低频", topic: "维护困难的原因",
+    stem: "软件维护困难的根本原因是（ ）。",
+    options: ["开发费用低", "开发人员少", "开发阶段遗留的缺陷过多", "用户需求太多"],
+    answer: "C",
+    explain: "老师课上强调：维护困难主要是开发阶段没有做好，遗留缺陷太多；费用低、人员少、用户多只是客观或间接原因。"
+  },
+  {
+    id: "E05", type: "judge", module: "软件工程", level: "低频", set: "low",
+    source: "录音2·纠正常见错误", topic: "黑盒/白盒测试",
+    stem: "黑盒测试和白盒测试都需要用测试数据运行程序、检查输出，因此二者都属于动态测试。",
+    answer: "T",
+    explain: "正确。黑盒与白盒的区别在于测试人员是否了解程序内部实现；二者都要运行程序，属于动态测试。不运行程序、只审查代码和文档的是静态测试。"
+  },
+  {
+    id: "E06", type: "concept", module: "软件工程", level: "低频", set: "low",
+    source: "录音1/2·高频概念", topic: "静态/动态与黑盒/白盒",
+    stem: "什么是静态测试和动态测试？黑盒测试与白盒测试有何区别？",
+    answer: "<b>静态测试：</b>不运行被测试程序，通过对需求文档、设计文档、源代码的阅读、审查、走查来发现错误。<br><b>动态测试：</b>实际运行程序，输入测试数据，检查运行结果与预期是否一致。<br><br><b>黑盒测试：</b>把软件看成黑盒子，不关心内部代码和实现，只根据功能需求、输入与输出的对应关系设计测试用例，又称功能测试。<br><b>白盒测试：</b>测试者了解程序内部结构和执行路径，基于语句、分支、条件、路径等内部逻辑设计测试用例，又称结构测试。<br><br>二者都要运行程序，都属于动态测试；灰盒测试介于二者之间。",
+    explain: "易错点：黑盒/白盒不是按“是否运行程序”区分，而是按“是否了解内部实现”区分。"
+  },
+  {
+    id: "E07", type: "judge", module: "软件工程", level: "低频", set: "low",
+    source: "新课录音·低频", topic: "测试人员",
+    stem: "为了让测试更快，软件测试最好由编写该程序的程序员本人独立完成。",
+    answer: "F",
+    explain: "错误。程序员容易受自己的实现思路限制，难以发现自己写代码时的理解偏差；测试应由独立于开发人员的测试人员或测试团队进行，更容易从用户和需求角度发现问题。"
+  }
+];
+
+window.BANK_PREDA = [
+  {
+    id: "A-C01", type: "choice", module: "概论与复杂度", level: "必会", set: "predA", paper: "A", section: "一、单项选择题", points: 2, paperOrder: 1,
+    source: "预测卷 A · 单选1", topic: "i*=2 复杂度",
+    stem: "下列程序段的时间复杂度是（ ）。<br><pre class='code'>for (i = 1; i &lt;= n; i = i * 2)\n    x++;</pre>",
+    options: ["O(1)", "O(log₂n)", "O(n)", "O(n²)"],
+    answer: "B",
+    explain: "i 依次取 1、2、4、8、…，每循环一次规模翻倍。设执行 t 次，2^t ≤ n，t≈log₂n，所以为 O(log₂n)。"
+  },
+  {
+    id: "A-C02", type: "choice", module: "线性表", level: "必会", set: "predA", paper: "A", section: "一、单项选择题", points: 2, paperOrder: 2,
+    source: "预测卷 A · 单选2", topic: "顺序表与链表",
+    stem: "关于顺序表和单链表，下列说法正确的是（ ）。",
+    options: ["顺序表插入、删除元素时不需要移动元素", "单链表必须占用一片连续的存储单元", "顺序表可按序号随机存取，单链表按序号查找需要从头遍历", "单链表的存储密度一定高于顺序表"],
+    answer: "C",
+    explain: "顺序表连续存储、支持随机存取，插入删除要移动元素；单链表不要求连续，插入删除改指针，但按序号查找 O(n)，且额外指针域使存储密度较低。"
+  },
+  {
+    id: "A-C03", type: "choice", module: "栈和队列", level: "必会", set: "predA", paper: "A", section: "一、单项选择题", points: 2, paperOrder: 3,
+    source: "预测卷 A · 单选3", topic: "top=-1 出栈",
+    stem: "顺序栈用数组 stack 存储，top 初值为 -1，top 指向栈顶元素本身。出栈并把栈顶元素存入 x，正确的语句顺序是（ ）。",
+    options: ["x = stack[top]; top--;", "x = stack[top]; top++;", "top++; x = stack[top];", "top--; x = stack[top];"],
+    answer: "A",
+    explain: "top=-1 时 top 指向当前栈顶。出栈先取出 stack[top] 赋给 x，再让 top 下移一格：先取值，后 top--。"
+  },
+  {
+    id: "A-C04", type: "choice", module: "栈和队列", level: "必会", set: "predA", paper: "A", section: "一、单项选择题", points: 2, paperOrder: 4,
+    source: "预测卷 A · 单选4", topic: "循环队列元素个数",
+    stem: "循环队列存储在数组 Q[0..M-1] 中，front 指向队头，rear 指向队尾下一个空位，则当前队列元素个数为（ ）。",
+    options: ["(rear - front + M) % M", "rear - front + 1", "(front - rear + M) % M", "(rear - front) % M"],
+    answer: "A",
+    explain: "rear-front 可能为负数，加 M 再对 M 取余可把结果调整到 0..M-1，即元素个数 = (rear - front + M) % M。"
+  },
+  {
+    id: "A-C05", type: "choice", module: "树与二叉树", level: "必会", set: "predA", paper: "A", section: "一、单项选择题", points: 2, paperOrder: 5,
+    source: "预测卷 A · 单选5", topic: "二叉树最大结点数",
+    stem: "深度为 5 的二叉树至多有（ ）个结点。",
+    options: ["16", "10", "31", "32"],
+    answer: "C",
+    explain: "深度为 k 的二叉树最多有 2^k - 1 个结点；k=5 时为 32-1=31。"
+  },
+  {
+    id: "A-C06", type: "choice", module: "树与二叉树", level: "必会", set: "predA", paper: "A", section: "一、单项选择题", points: 2, paperOrder: 6,
+    source: "预测卷 A · 单选6", topic: "完全二叉树叶子数",
+    stem: "一棵完全二叉树共有 5000 个结点，则该树的叶子结点个数为（ ）。",
+    options: ["2499", "2500", "2501", "5000"],
+    answer: "B",
+    explain: "完全二叉树中编号 1..⌊n/2⌋ 的结点有孩子，其余为叶子。叶子数 = n - ⌊n/2⌋ = 5000 - 2500 = 2500。"
+  },
+  {
+    id: "A-C07", type: "choice", module: "图", level: "必会", set: "predA", paper: "A", section: "一、单项选择题", points: 2, paperOrder: 7,
+    source: "预测卷 A · 单选7", topic: "连通图最少边",
+    stem: "具有 5 个顶点的无向连通图至少需要（ ）条边。",
+    options: ["3", "4", "5", "10"],
+    answer: "B",
+    explain: "n 个顶点的无向连通图最少需要 n-1 条边（构成一棵树），所以 5 个顶点最少 4 条边。"
+  },
+  {
+    id: "A-C08", type: "choice", module: "查找", level: "必会", set: "predA", paper: "A", section: "一、单项选择题", points: 2, paperOrder: 8,
+    source: "预测卷 A · 单选8", topic: "除留余数法",
+    stem: "哈希表长度为 m，哈希函数 H(key)=key%p，为减少冲突，p 通常取（ ）。",
+    options: ["小于 m 的最大奇数", "小于 m 的最大素数", "小于 m 的最大偶数", "小于 m 的最大合数"],
+    answer: "B",
+    explain: "除留余数法中，p 常取小于或等于表长的最大素数，分布更均匀；题目要求“小于表长的最大质数”时按题目取。"
+  },
+  {
+    id: "A-C09", type: "choice", module: "查找", level: "必会", set: "predA", paper: "A", section: "一、单项选择题", points: 2, paperOrder: 9,
+    source: "预测卷 A · 单选9", topic: "二分查找次数",
+    stem: "在长度为 14 的有序表 (1, 4, 6, 10, 18, 35, 42, 53, 67, 71, 78, 84, 92, 99) 中用折半查找法查找关键字 78，需要比较（ ）次。",
+    options: ["1", "2", "3", "4"],
+    answer: "B",
+    explain: "第 1 次：区间 [1..14]，中点 ⌊(1+14)/2⌋=7，对应 42，78>42，查右半区 [8..14]；第 2 次：中点 ⌊(8+14)/2⌋=11，对应 78，命中。共 2 次。"
+  },
+  {
+    id: "A-C10", type: "choice", module: "排序", level: "必会", set: "predA", paper: "A", section: "一、单项选择题", points: 2, paperOrder: 10,
+    source: "预测卷 A · 单选10", topic: "快速排序平均复杂度",
+    stem: "快速排序在平均情况下的时间复杂度为（ ）。",
+    options: ["O(n)", "O(n log₂n)", "O(n²)", "O(log₂n)"],
+    answer: "B",
+    explain: "快速排序平均每次划分较均衡，递归深度约 log₂n，每层划分总代价 O(n)，平均时间复杂度 O(n log₂n)；最坏情况退化为 O(n²)。"
+  },
+
+  {
+    id: "A-J01", type: "judge", module: "线性表", level: "必会", set: "predA", paper: "A", section: "二、判断题", points: 2, paperOrder: 11,
+    source: "预测卷 A · 判断1", topic: "顺序存储密度",
+    stem: "顺序存储结构的优点之一是存储密度高。",
+    answer: "T",
+    explain: "正确。顺序表结点只存数据元素本身，不需要额外的指针域，所以存储密度高；链表每个结点还要存指针，存储密度较低。"
+  },
+  {
+    id: "A-J02", type: "judge", module: "树与二叉树", level: "必会", set: "predA", paper: "A", section: "二、判断题", points: 2, paperOrder: 12,
+    source: "预测卷 A · 判断2", topic: "n0=n2+1",
+    stem: "对任意一棵二叉树，叶子结点数 n0 总等于度为 2 的结点数 n2 加 1。",
+    answer: "T",
+    explain: "正确。由结点总数 n=n0+n1+n2 和边数 n-1=n1+2n2 联立，得 n0=n2+1。"
+  },
+  {
+    id: "A-J03", type: "judge", module: "图", level: "必会", set: "predA", paper: "A", section: "二、判断题", points: 2, paperOrder: 13,
+    source: "预测卷 A · 判断3", topic: "BFS/DFS 实现",
+    stem: "图的广度优先遍历（BFS）通常借助栈实现，深度优先遍历（DFS）通常借助队列实现。",
+    answer: "F",
+    explain: "错误，说反了。BFS 一层层扩展，用队列；DFS 要回到最近访问的结点，用栈或递归。"
+  },
+  {
+    id: "A-J04", type: "judge", module: "树与二叉树", level: "必会", set: "predA", paper: "A", section: "二、判断题", points: 2, paperOrder: 14,
+    source: "预测卷 A · 判断4", topic: "哈夫曼树",
+    stem: "哈夫曼树是带权路径长度 WPL 最小的二叉树。",
+    answer: "T",
+    explain: "正确。哈夫曼树又称最优二叉树，在给定叶子权值的所有二叉树中，其带权路径长度 WPL 最小。"
+  },
+  {
+    id: "A-J05", type: "judge", module: "排序", level: "必会", set: "predA", paper: "A", section: "二、判断题", points: 2, paperOrder: 15,
+    source: "预测卷 A · 判断5", topic: "快速排序最坏情况",
+    stem: "对已经按升序排好的序列做快速排序，若总取第一个元素为基准，时间复杂度会退化为 O(n²)。",
+    answer: "T",
+    explain: "正确。已升序时第一个元素最小，每次划分只能分出一个空区间和 n-1 个元素的区间，递归深度 n，比较次数约 n²/2，退化为 O(n²)。"
+  },
+
+  {
+    id: "A-S01", type: "short", module: "操作系统", level: "必会", set: "predA", paper: "A", section: "三、简答题", points: 6, paperOrder: 16,
+    source: "预测卷 A · 简答1", topic: "进程三状态",
+    stem: "简述进程的三个基本状态及其之间的转换条件。",
+    answer: "三个基本状态：<b>就绪态、运行态、阻塞态</b>。<br>① 就绪 → 运行：进程被进程调度程序选中，获得 CPU。<br>② 运行 → 就绪：时间片用完，或有更高优先级进程抢占 CPU。<br>③ 运行 → 阻塞：进程请求 I/O 或等待某事件，资源尚未就绪。<br>④ 阻塞 → 就绪：进程等待的事件完成或资源到位。<br>注意：就绪不能直接变阻塞，阻塞不能直接变运行。",
+    explain: "6 分题写清“三状态 + 四条转换 + 两条禁止”。"
+  },
+  {
+    id: "A-S02", type: "short", module: "软件工程", level: "必会", set: "predA", paper: "A", section: "三、简答题", points: 6, paperOrder: 17,
+    source: "预测卷 A · 简答2", topic: "静态/动态与黑盒/白盒",
+    stem: "什么是静态测试和动态测试？黑盒测试和白盒测试有什么区别？",
+    answer: "<b>静态测试：</b>不运行程序，通过审查文档、设计、源代码发现错误。<br><b>动态测试：</b>运行程序，输入测试数据并检查输出是否符合预期。<br><br><b>黑盒测试：</b>不关心内部实现，依据功能需求和输入输出关系设计用例（功能测试）。<br><b>白盒测试：</b>了解内部代码和逻辑结构，依据语句、分支、路径等设计用例（结构测试）。<br><br>黑盒与白盒都要运行程序，都属于动态测试；区别是测试者是否了解程序内部实现。",
+    explain: "开头先分清“是否运行程序”，再写“是否看内部实现”。"
+  },
+  {
+    id: "A-S03", type: "short", module: "图", level: "必会", set: "predA", paper: "A", section: "三、简答题", points: 6, paperOrder: 18,
+    source: "预测卷 A · 简答3", topic: "Prim 与 Kruskal",
+    stem: "求最小生成树的 Prim 算法和 Kruskal 算法在基本思路和适用图上有什么不同？",
+    answer: "<b>Prim（加点法）：</b>从一个顶点开始，每一步在“已选顶点集合”与“未选顶点集合”之间选择权值最小的边，把对应顶点并入集合，直到全部顶点加入，共选 n-1 条边。适合稠密图。<br><br><b>Kruskal（加边法）：</b>把所有边按权值从小到大排序，依次考察，若加入后不形成回路就选入，否则跳过；选够 n-1 条边为止。适合稀疏图。<br><br>两者都得到最小生成树，权值和相同。",
+    explain: "答题时写“从点向外长”和“按边排序选不成环”，再各写 n-1 条边。"
+  },
+  {
+    id: "A-S04", type: "short", module: "查找", level: "必会", set: "predA", paper: "A", section: "三、简答题", points: 6, paperOrder: 19,
+    source: "预测卷 A · 简答4", topic: "哈希表与 ASL",
+    stem: "已知哈希表地址空间为 0～10，哈希函数 H(key)=key%11，采用线性探测法处理冲突。依次插入关键字 26、25、72、38、8、18、59，画出哈希表并求等概率查找成功时的平均查找长度 ASL。",
+    answer: "逐个插入：26→4；25→3；72→6；38→5；8→8；18→7；59 的初始地址 59%11=4，4、5、6、7、8 均被占，探测到 9。哈希表：<div class='table-wrap'><table class='ans-table'><tr><th>地址</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><th>关键字</th><td>空</td><td>空</td><td>空</td><td>25</td><td>26</td><td>38</td><td>72</td><td>18</td><td>8</td><td>59</td><td>空</td></tr><tr><th>比较次数</th><td>—</td><td>—</td><td>—</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>6</td><td>—</td></tr></table></div>前 6 个元素各比较 1 次，59 比较 6 次。ASL = (1×6 + 6) / 7 = 12/7 ≈ 1.71。",
+    explain: "线性探测遇到冲突就往后找下一个空位；到表尾后回到 0。59 的比较次数是 4→5→6→7→8→9，共 6 次，不要写成 5 次。"
+  },
+  {
+    id: "A-S05", type: "short", module: "排序", level: "必会", set: "predA", paper: "A", section: "三、简答题", points: 6, paperOrder: 20,
+    source: "预测卷 A · 简答5", topic: "插入与选择排序",
+    stem: "对序列 (64, 45, 8, 10, 70, 6) 分别写出直接插入排序和简单选择排序每一趟结束后的序列，并指出两者的平均时间复杂度。",
+    answer: "<b>直接插入排序</b>（把当前元素插入前面已排好的有序区）：<br>初始：64, 45, 8, 10, 70, 6<br>第1趟（插45）：45, 64, 8, 10, 70, 6<br>第2趟（插8）：8, 45, 64, 10, 70, 6<br>第3趟（插10）：8, 10, 45, 64, 70, 6<br>第4趟（插70）：8, 10, 45, 64, 70, 6<br>第5趟（插6）：6, 8, 10, 45, 64, 70<br><br><b>简单选择排序</b>（每趟从无序区选最小与无序区首元素交换）：<br>第1趟（选6）：6, 45, 8, 10, 70, 64<br>第2趟（选8）：6, 8, 45, 10, 70, 64<br>第3趟（选10）：6, 8, 10, 45, 70, 64<br>第4趟（选45）：6, 8, 10, 45, 70, 64<br>第5趟（选64）：6, 8, 10, 45, 64, 70<br><br>两者平均时间复杂度均为 O(n²)。",
+    explain: "插入排序看“前面有序区”，选择排序看“后面无序区最小值”。每趟结果都要写到，不能只写最终答案。"
+  },
+
+  {
+    id: "A-Q01", type: "short", module: "线性表", level: "必会", set: "predA", paper: "A", section: "四、综合设计或分析题", points: 8, paperOrder: 21,
+    source: "预测卷 A · 综合1", topic: "单链表逆置",
+    stem: "阅读下面函数（L 为带头结点的单链表），回答：（1）该函数的功能是什么？（2）以 L=(A,B,C,D) 为例，说明前两次循环后链表的变化及最终结果。（3）写出时间复杂度。<pre class='code'>void reverse(LinkList &amp;L) {\n    LNode *p = L-&gt;next, *q;\n    L-&gt;next = NULL;\n    while (p != NULL) {\n        q = p-&gt;next;\n        p-&gt;next = L-&gt;next;\n        L-&gt;next = p;\n        p = q;\n    }\n}</pre>",
+    answer: "（1）功能：<b>原地逆置带头结点的单链表</b>。先用 p 依次取原链表中的结点，再把每个结点用“头插法”插到 L 之后，最终顺序反转。<br><br>（2）初始头结点后为 A→B→C→D。执行 L-&gt;next=NULL，p=A。<br>第 1 次循环：q=B；A-&gt;next=NULL；L-&gt;next=A；p=B。此时为 A。<br>第 2 次循环：q=C；B-&gt;next=A；L-&gt;next=B；p=C。此时为 B→A。<br>后续同理：第 3 次得 C→B→A，第 4 次得 D→C→B→A，p 为空，循环结束。最终链表：<b>D→C→B→A</b>。<br><br>（3）每个结点只处理一次，时间复杂度 O(n)，额外空间 O(1)。",
+    explain: "核心是“先保存后继 q，再把 p 头插到 L 后，最后 p=q 前进”，不会断链。"
+  },
+  {
+    id: "A-Q02", type: "short", module: "树与二叉树", level: "必会", set: "predA", paper: "A", section: "四、综合设计或分析题", points: 8, paperOrder: 22,
+    source: "预测卷 A · 综合2", topic: "遍历还原二叉树",
+    stem: "已知一棵二叉树的先序遍历为 E、B、A、D、C、F、H、G、I、K、J，中序遍历为 A、B、C、D、E、F、G、H、I、J、K。要求：（1）画出这棵二叉树；（2）写出后序遍历序列；（3）求叶子结点个数和度为 2 的结点个数。",
+    answer: "（1）二叉树：<pre class='code'>        E\n       / \\\n      B   F\n     / \\   \\\n    A   D   H\n       /   / \\\n      C   G   I\n               \\\n                K\n               /\n              J</pre>（2）后序遍历（左→右→根）：<b>A、C、D、B、G、J、K、I、H、F、E</b>。<br><br>（3）叶子结点：A、C、G、J，共 <b>4</b> 个；度为 2 的结点：E、B、H，共 <b>3</b> 个。验证：n0 = n2 + 1，4 = 3 + 1。",
+    explain: "还原口诀：先序首元素是根；在中序中找到根，左边是左子树、右边是右子树；对左右子树递归。写后序时按“左、右、根”输出，不要漏结点。"
+  },
+  {
+    id: "A-Q03", type: "short", module: "树与二叉树", level: "必会", set: "predA", paper: "A", section: "四、综合设计或分析题", points: 14, paperOrder: 23,
+    source: "预测卷 A · 综合3", topic: "哈夫曼编码（原题数据）",
+    stem: "某电文只由 8 个字母 a、b、c、d、e、f、g、h 组成，出现频率依次为 0.07、0.19、0.02、0.06、0.32、0.03、0.21、0.10。要求：（1）写出构造哈夫曼树的每一步合并过程（规定权值小的作左子树，左 0 右 1）；（2）画出哈夫曼树；（3）写出各字母的哈夫曼编码；（4）计算 WPL；（5）与 3 位定长编码比较优缺点。",
+    answer: "（1）合并过程（权值放大 100 倍方便写）：<br>① 0.02(c) + 0.03(f) = 0.05<br>② 0.05 + 0.06(d) = 0.11<br>③ 0.07(a) + 0.10(h) = 0.17<br>④ 0.11 + 0.17 = 0.28<br>⑤ 0.19(b) + 0.21(g) = 0.40<br>⑥ 0.28 + 0.32(e) = 0.60<br>⑦ 0.40 + 0.60 = 1.00<br><br>（2）哈夫曼树：<pre class='code'>                     [1.00]\n                   0 /      \\ 1\n           [0.40]          [0.60]\n         0 /    \\ 1       0 /    \\ 1\n       b(.19) g(.21)   [0.28]  e(.32)\n                       0 /  \\ 1\n                   [0.11]  [0.17]\n                  0 /  \\ 1  0 /  \\ 1\n               [0.05] d(.06) a(.07) h(.10)\n              0 /  \\ 1\n           c(.02) f(.03)</pre>（3）哈夫曼编码：a=1010，b=00，c=10000，d=1001，e=11，f=10001，g=01，h=1011。<br><br>（4）WPL = 0.07×4 + 0.19×2 + 0.02×5 + 0.06×4 + 0.32×2 + 0.03×5 + 0.21×2 + 0.10×4 = 0.28+0.38+0.10+0.24+0.64+0.15+0.42+0.40 = <b>2.61</b>。<br><br>（5）① 定长编码：8 个字母需要 3 位二进制（000～111），平均码长 3.00 位。② 哈夫曼编码平均码长 2.61 位，每个字符平均节省 0.39 位；高频字符编码短、低频字符编码长，数据压缩率更高。③ 缺点/代价：码长不等，译码需要码表；构造和存储码表增加开销；定长编码实现简单、便于随机访问。",
+    explain: "易错点：每次都要从当前所有子树中重新选两棵最小的合并，不是在原树上一直堆；每次合并小的放左、大的放右；WPL 也可以把每次合并得到的新权值相加：0.05+0.11+0.17+0.28+0.40+0.60+1.00=2.61。"
+  },
+  {
+    id: "A-Q04", type: "short", module: "图", level: "必会", set: "predA", paper: "A", section: "四、综合设计或分析题", points: 10, paperOrder: 24,
+    source: "预测卷 A · 综合4", topic: "Dijkstra 最短路径",
+    stem: "带权无向图有顶点 A、B、C、D、E，边及权值为：AB=2，AC=4，BC=1，BD=4，CD=5，CE=6，DE=2。用 Dijkstra 算法求从 A 到其余各顶点的最短路径，要求列表写出每一步已确定顶点、各顶点当前最短距离及前驱，并给出最终结果。",
+    answer: "初始：A 到各点距离 A=0，B=2(A)，C=4(A)，D=∞，E=∞。<div class='table-wrap'><table class='ans-table'><tr><th>已确定集合 S</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>本步确定</th></tr><tr><td>{A}（初始）</td><td>0</td><td>2(A)</td><td>4(A)</td><td>∞</td><td>∞</td><td>B（距离2）</td></tr><tr><td>{A,B}（B 松弛后）</td><td>0</td><td>2(A)</td><td>3(B)</td><td>6(B)</td><td>∞</td><td>C（距离3）</td></tr><tr><td>{A,B,C}（C 松弛后）</td><td>0</td><td>2(A)</td><td>3(B)</td><td>6(B)</td><td>9(C)</td><td>D（距离6）</td></tr><tr><td>{A,B,C,D}（D 松弛后）</td><td>0</td><td>2(A)</td><td>3(B)</td><td>6(B)</td><td>8(D)</td><td>E（距离8）</td></tr></table></div>关键松弛：B 确定后，C 由 4 降为 2+1=3，D 得 2+4=6；C 确定后，E 得 3+6=9；D 确定后，E 由 9 降为 6+2=8。<br><br>最终最短距离及路径：<br>A→A：0；<br>A→B：2，路径 A→B；<br>A→C：3，路径 A→B→C；<br>A→D：6，路径 A→B→D；<br>A→E：8，路径 A→B→D→E。",
+    explain: "Dijkstra 每轮做三件事：在未确定顶点中选当前距离最小的并“锁死”；用它更新其余未确定顶点的距离；记录前驱。已锁定的顶点不再修改。"
+  }
+];
+
+window.BANK_PREDB = [
+  {
+    id: "B-C01", type: "choice", module: "概论与复杂度", level: "必会", set: "predB", paper: "B", section: "一、单项选择题", points: 2, paperOrder: 1,
+    source: "预测卷 B · 单选1", topic: "复杂度增长最快",
+    stem: "下列时间复杂度中，随问题规模 n 增大，增长率最快的是（ ）。",
+    options: ["O(log₂n)", "O(n)", "O(n log₂n)", "O(2ⁿ)"],
+    answer: "D",
+    explain: "增长率由慢到快：O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ)。指数阶 O(2ⁿ) 增长最快。"
+  },
+  {
+    id: "B-C02", type: "choice", module: "线性表", level: "必会", set: "predB", paper: "B", section: "一、单项选择题", points: 2, paperOrder: 2,
+    source: "预测卷 B · 单选2", topic: "顺序表删除移动",
+    stem: "在长度为 20 的顺序表中删除第 8 个元素，需要移动（ ）个元素。",
+    options: ["11", "12", "13", "20"],
+    answer: "B",
+    explain: "删除第 i 个元素，后面第 i+1 到第 n 个元素都要前移，共 n-i 个。20-8=12。"
+  },
+  {
+    id: "B-C03", type: "choice", module: "栈和队列", level: "必会", set: "predB", paper: "B", section: "一、单项选择题", points: 2, paperOrder: 3,
+    source: "预测卷 B · 单选3", topic: "合法出栈序列",
+    stem: "若入栈顺序为 1、2、3、4，则下列出栈序列中不可能出现的是（ ）。",
+    options: ["1、2、3、4", "3、2、4、1", "4、3、2、1", "4、1、2、3"],
+    answer: "D",
+    explain: "要第一个出 4，必须先依次入栈 1、2、3、4，再弹出 4；此时栈顶是 3，接下来只能先出 3、2、1，不可能先出 1。"
+  },
+  {
+    id: "B-C04", type: "choice", module: "栈和队列", level: "必会", set: "predB", paper: "B", section: "一、单项选择题", points: 2, paperOrder: 4,
+    source: "预测卷 B · 单选4", topic: "循环队列容量",
+    stem: "循环队列使用长度为 60 的数组，采用牺牲一个单元的方法区分队空和队满，则最多可存放（ ）个元素。",
+    options: ["58", "59", "60", "61"],
+    answer: "B",
+    explain: "牺牲一个单元时，队满条件为 (rear+1)%60==front，必须保留一个空位，所以最多存 M-1=59 个元素。"
+  },
+  {
+    id: "B-C05", type: "choice", module: "树与二叉树", level: "必会", set: "predB", paper: "B", section: "一、单项选择题", points: 2, paperOrder: 5,
+    source: "预测卷 B · 单选5", topic: "n0=n2+1",
+    stem: "一棵二叉树有 20 个叶子结点，则该树中度为 2 的结点有（ ）个。",
+    options: ["19", "20", "21", "39"],
+    answer: "A",
+    explain: "任意二叉树满足 n0=n2+1，所以 n2=20-1=19。"
+  },
+  {
+    id: "B-C06", type: "choice", module: "树与二叉树", level: "必会", set: "predB", paper: "B", section: "一、单项选择题", points: 2, paperOrder: 6,
+    source: "预测卷 B · 单选6", topic: "完全二叉树叶子数",
+    stem: "一棵完全二叉树共有 1000 个结点，则叶子结点个数为（ ）。",
+    options: ["499", "500", "501", "1000"],
+    answer: "B",
+    explain: "叶子数 = n - ⌊n/2⌋ = 1000 - 500 = 500。编号 501..1000 的结点都是叶子。"
+  },
+  {
+    id: "B-C07", type: "choice", module: "图", level: "必会", set: "predB", paper: "B", section: "一、单项选择题", points: 2, paperOrder: 7,
+    source: "预测卷 B · 单选7", topic: "握手定理",
+    stem: "一个无向图的所有顶点度数之和为 30，则该图的边数为（ ）。",
+    options: ["10", "12", "15", "30"],
+    answer: "C",
+    explain: "无向图所有顶点度数之和等于边数的 2 倍，所以 e=30/2=15。"
+  },
+  {
+    id: "B-C08", type: "choice", module: "查找", level: "必会", set: "predB", paper: "B", section: "一、单项选择题", points: 2, paperOrder: 8,
+    source: "预测卷 B · 单选8", topic: "线性探测 ASL",
+    stem: "哈希表地址为 0～6，H(key)=key%7，用线性探测法依次插入 8、15、22，等概率下查找成功的平均查找长度 ASL 为（ ）。",
+    options: ["1", "4/3", "2", "3"],
+    answer: "C",
+    explain: "8%7=1，存入地址 1，比较 1 次；15%7=1 冲突，探测到地址 2，比较 2 次；22%7=1 冲突，依次探测 1、2、3，存入地址 3，比较 3 次。ASL=(1+2+3)/3=2。"
+  },
+  {
+    id: "B-C09", type: "choice", module: "排序", level: "必会", set: "predB", paper: "B", section: "一、单项选择题", points: 2, paperOrder: 9,
+    source: "预测卷 B · 单选9", topic: "快速排序复杂度",
+    stem: "快速排序在平均情况和最坏情况下的时间复杂度分别是（ ）。",
+    options: ["O(n log₂n)、O(n log₂n)", "O(n log₂n)、O(n²)", "O(n²)、O(n log₂n)", "O(n)、O(n²)"],
+    answer: "B",
+    explain: "平均情况每次划分较均衡，为 O(n log₂n)；最坏情况（如已有序且取第一个元素为基准）退化为 O(n²)。"
+  },
+  {
+    id: "B-C10", type: "choice", module: "排序", level: "必会", set: "predB", paper: "B", section: "一、单项选择题", points: 2, paperOrder: 10,
+    source: "预测卷 B · 单选10", topic: "稳定排序",
+    stem: "下列排序方法中，属于稳定排序的是（ ）。",
+    options: ["直接插入排序", "简单选择排序", "快速排序", "堆排序"],
+    answer: "A",
+    explain: "直接插入排序遇到相等元素时不越过，保持原有相对次序，稳定；简单选择、快速、堆排序都不稳定。"
+  },
+
+  {
+    id: "B-J01", type: "judge", module: "栈和队列", level: "必会", set: "predB", paper: "B", section: "二、判断题", points: 2, paperOrder: 11,
+    source: "预测卷 B · 判断1", topic: "栈的特点",
+    stem: "栈是一种先进先出（FIFO）的线性结构。",
+    answer: "F",
+    explain: "错误。栈是后进先出（LIFO）；队列才是先进先出（FIFO）。"
+  },
+  {
+    id: "B-J02", type: "judge", module: "栈和队列", level: "必会", set: "predB", paper: "B", section: "二、判断题", points: 2, paperOrder: 12,
+    source: "预测卷 B · 判断2", topic: "假溢出",
+    stem: "循环队列可以解决普通顺序队列的假溢出问题，提高存储空间的利用率。",
+    answer: "T",
+    explain: "正确。循环队列让 front、rear 用取余回到开头，前面空出的单元可以继续使用，避免“还有空位却不能入队”的假溢出。"
+  },
+  {
+    id: "B-J03", type: "judge", module: "查找", level: "必会", set: "predB", paper: "B", section: "二、判断题", points: 2, paperOrder: 13,
+    source: "预测卷 B · 判断3", topic: "二分查找条件",
+    stem: "二分查找可以直接在单链表上高效进行，不需要将链表改为顺序存储。",
+    answer: "F",
+    explain: "错误。二分查找需要快速取到中间位置元素，要求有序且顺序存储；单链表不能随机定位中点，不适合直接二分。"
+  },
+  {
+    id: "B-J04", type: "judge", module: "图", level: "必会", set: "predB", paper: "B", section: "二、判断题", points: 2, paperOrder: 14,
+    source: "预测卷 B · 判断4", topic: "Prim 与 Kruskal",
+    stem: "Prim 算法从某个顶点出发逐步扩大已选顶点集合，Kruskal 算法则按边权从小到大选择不成回路的边。",
+    answer: "T",
+    explain: "正确。Prim 是加点法，每次选连接已选集合和未选集合的最小边；Kruskal 是加边法，全局按权值从小到大选边并跳过会成环的边。"
+  },
+  {
+    id: "B-J05", type: "judge", module: "软件工程", level: "必会", set: "predB", paper: "B", section: "二、判断题", points: 2, paperOrder: 15,
+    source: "预测卷 B · 判断5", topic: "高内聚低耦合",
+    stem: "软件模块化设计应尽量做到高内聚、低耦合。",
+    answer: "T",
+    explain: "正确。高内聚表示模块内部各成分联系紧密、职责集中；低耦合表示模块之间依赖少、彼此独立。"
+  },
+
+  {
+    id: "B-S01", type: "short", module: "栈和队列", level: "必会", set: "predB", paper: "B", section: "三、简答题", points: 6, paperOrder: 16,
+    source: "预测卷 B · 简答1", topic: "top 两种约定代码",
+    stem: "顺序栈用数组 S 存储，分别写出栈顶指针 top 初值为 -1 和初值为 0 时，入栈 push(x) 与出栈 pop(x) 的核心语句，并说明两种约定的区别。",
+    answer: "<b>约定一：top 初值为 -1，top 指向栈顶元素本身。</b><br>入栈：<code>top++; S[top] = x;</code>（先移指针到空位，再存）<br>出栈：<code>x = S[top]; top--;</code>（先取栈顶，再下移）<br><br><b>约定二：top 初值为 0，top 指向栈顶的上一个空位。</b><br>入栈：<code>S[top] = x; top++;</code>（先存到空位，再上移）<br>出栈：<code>top--; x = S[top];</code>（先下移到栈顶，再取）<br><br><b>区别：</b>top=-1 时指向栈顶元素本身；top=0 时指向下一个空位。两种约定下同一操作的先后顺序相反，但栈的逻辑功能相同。",
+    explain: "记忆：top=-1“先动指针再存取”；top=0“入栈先存后动、出栈先动后取”。"
+  },
+  {
+    id: "B-S02", type: "short", module: "树与二叉树", level: "必会", set: "predB", paper: "B", section: "三、简答题", points: 6, paperOrder: 17,
+    source: "预测卷 B · 简答2", topic: "中序+后序还原",
+    stem: "已知一棵二叉树的中序遍历为 D、B、C、E、A、F、H、G，后序遍历为 D、C、E、B、H、G、F、A。请还原该二叉树，并写出先序遍历序列。",
+    answer: "后序最后一个是根，所以 A 为根。中序中 A 左边 D、B、C、E 为左子树，右边 F、H、G 为右子树。<br><br>左子树后序 D、C、E、B → B 为根；中序 D、B、C、E → D 为左孩子，C、E 在右子树；右子树后序 C、E → E 为根，C 为左孩子。<br>右子树后序 H、G、F → F 为根；中序 F、H、G → F 没有左子树，H、G 在右子树；后序 H、G → G 为根，H 为左孩子。<br><br>先序遍历：<b>A、B、D、E、C、F、G、H</b>。",
+    explain: "方法：后序确定根（最后一个），中序划分左右子树，再对左右子树递归。先序按“根→左→右”输出。"
+  },
+  {
+    id: "B-S03", type: "short", module: "查找", level: "必会", set: "predB", paper: "B", section: "三、简答题", points: 6, paperOrder: 18,
+    source: "预测卷 B · 简答3", topic: "装填因子与哈希表",
+    stem: "要用散列表存放 7 个关键字，要求装填因子为 0.5，并采用除留余数法（除数取小于表长的最大质数）。依次插入 19、14、27、68，用线性探测法处理冲突。（1）表长应开多少？除数 p 取多少？（2）画出哈希表并求查找成功的 ASL。",
+    answer: "（1）α = 关键字个数 ÷ 表长，所以表长 = 7 ÷ 0.5 = <b>14</b>。小于 14 的最大质数是 <b>13</b>，故 H(key)=key%13。<br><br>（2）19%13=6 → 地址 6；14%13=1 → 地址 1；27%13=1 冲突 → 探测到地址 2；68%13=3 → 地址 3。表（地址 0～13）：<div class='table-wrap'><table class='ans-table'><tr><th>地址</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7～13</td></tr><tr><th>关键字</th><td>空</td><td>14</td><td>27</td><td>68</td><td>空</td><td>空</td><td>19</td><td>空</td></tr><tr><th>比较次数</th><td>—</td><td>1</td><td>2</td><td>1</td><td>—</td><td>—</td><td>1</td><td>—</td></tr></table></div>ASL = (1 + 2 + 1 + 1) / 4 = 5/4 = <b>1.25</b>。",
+    explain: "装填因子 α = 已存元素个数 / 表长，表长 = n / α；除数取小于表长的最大质数，不一定是表长本身。"
+  },
+  {
+    id: "B-S04", type: "short", module: "排序", level: "必会", set: "predB", paper: "B", section: "三、简答题", points: 6, paperOrder: 19,
+    source: "预测卷 B · 简答4", topic: "排序稳定性",
+    stem: "什么是排序算法的稳定性？分别判断直接插入排序、冒泡排序、简单选择排序、快速排序是否稳定，并简述理由。",
+    answer: "<b>稳定性：</b>若待排序序列中有两个关键字相等的元素，排序前后它们的相对先后次序保持不变，则该排序算法是稳定的；否则不稳定。<br><br>① <b>直接插入排序：稳定。</b>前面元素严格大于当前元素才后移，相等元素不越过。<br>② <b>冒泡排序：稳定。</b>相邻元素只有在前者大于后者时才交换，相等不交换。<br>③ <b>简单选择排序：不稳定。</b>例如 (2a, 2b, 1)，第一趟把 1 与 2a 交换，得到 (1, 2b, 2a)，相等元素次序改变。<br>④ <b>快速排序：不稳定。</b>划分时远距离交换可能把相等元素的相对次序打乱。",
+    explain: "稳定性只是算法的一种性质，不是“稳定就一定更好”。答题时先写定义，再逐项“结论 + 一句理由/反例”。"
+  },
+  {
+    id: "B-S05", type: "short", module: "操作系统", level: "必会", set: "predB", paper: "B", section: "三、简答题", points: 6, paperOrder: 20,
+    source: "预测卷 B · 简答5", topic: "银行家算法",
+    stem: "系统中有 10 台打印机，进程 P1、P2、P3 的最大需求分别为 8、7、4 台，已分配分别为 4、2、2 台。当前请求是否安全？请写出 Need、Available，并用银行家算法给出安全序列及每一步 Work 的变化。",
+    answer: "Available = 10 - (4+2+2) = 2。Need = Max - Allocation：P1=4，P2=5，P3=2。<br>初始 Work=2：<br>① 只有 P3 的 Need=2 ≤ Work=2，P3 完成，释放 Allocation=2，Work=2+2=4。<br>② P1 的 Need=4 ≤ Work=4，P1 完成，释放 Allocation=4，Work=4+4=8。<br>③ P2 的 Need=5 ≤ Work=8，P2 完成，释放 Allocation=2，Work=8+2=10。<br>安全序列：<b>P3 → P1 → P2</b>，当前状态安全。<br>银行家算法属于死锁避免：在分配前先判断是否仍处于安全状态，而不是死锁发生后再解除。",
+    explain: "释放的是该进程已经占用的 Allocation，不是 Max 或 Need。Work 更新：Work = Work + Allocation。"
+  },
+
+  {
+    id: "B-Q01", type: "short", module: "栈和队列", level: "必会", set: "predB", paper: "B", section: "四、综合设计或分析题", points: 8, paperOrder: 21,
+    source: "预测卷 B · 综合1", topic: "栈与循环队列补代码",
+    stem: "补全下面四个空，使顺序栈和循环队列的操作正确。循环队列 Q[0..M-1] 中 front 指向队头，rear 指向队尾下一个空位，牺牲一个单元区分空满。<pre class='code'>/* 顺序栈：top 初值为 -1，top 指向栈顶元素 */\nvoid push(int x) {\n    top ____(1)____;\n    S[top] = x;\n}\nint pop() {\n    int x = S[top];\n    top ____(2)____;\n    return x;\n}\n\n/* 循环队列入队、出队 */\nint enQueue(int x) {\n    if ((rear + 1) % M == front) return 0;\n    Q[rear] = x;\n    rear = ____(3)____;\n    return 1;\n}\nint deQueue(int &amp;x) {\n    if (rear == front) return 0;\n    x = Q[front];\n    front = ____(4)____;\n    return 1;\n}</pre>",
+    answer: "（1）<code>++</code>（即 <code>top++</code>）<br>（2）<code>--</code>（即 <code>top--</code>）<br>（3）<code>(rear + 1) % M</code><br>（4）<code>(front + 1) % M</code><br><br>说明：top 初值 -1 时，入栈先上移指针再存值；出栈先取值再下移指针。循环队列入队时先判满，再存值，最后 rear 循环后移；出队时先判空，再取队头，最后 front 循环后移。",
+    explain: "补代码题先判断指针含义，再写“判空/判满 → 存取 → 移动指针”。循环队列移动一定要对 M 取余。"
+  },
+  {
+    id: "B-Q02", type: "short", module: "树与二叉树", level: "必会", set: "predB", paper: "B", section: "四、综合设计或分析题", points: 14, paperOrder: 22,
+    source: "预测卷 B · 综合2", topic: "哈夫曼树（变式数据）",
+    stem: "给定 6 个叶子结点的权值 2、4、5、7、9、10，构造哈夫曼树（权值小的作左子树，左 0 右 1）。要求：（1）写出每一步合并过程；（2）画出哈夫曼树；（3）写出每个叶子的编码；（4）计算 WPL。",
+    answer: "（1）合并过程：<br>① 2 + 4 = 6<br>② 5 + 6 = 11<br>③ 7 + 9 = 16<br>④ 10 + 11 = 21<br>⑤ 16 + 21 = 37<br><br>（2）哈夫曼树：<pre class='code'>                  [37]\n                0 /    \\ 1\n             [16]      [21]\n            0 / \\ 1   0 /  \\ 1\n           7    9    10   [11]\n                          0 /  \\ 1\n                         5    [6]\n                             0 /  \\ 1\n                            2      4</pre>（3）编码（左 0 右 1）：7=00，9=01，10=10，5=110，2=1110，4=1111。<br><br>（4）WPL = 7×2 + 9×2 + 10×2 + 5×3 + 2×4 + 4×4 = 14+18+20+15+8+16 = <b>91</b>。<br>校验：WPL 也等于所有合并所得新权值之和：6+11+16+21+37=91。",
+    explain: "每次合并后要把新结点放回候选集合重新排序；左小右大、左0右1。WPL 有两种算法：叶子权值×路径长度求和，或所有合并新权值求和。"
+  },
+  {
+    id: "B-Q03", type: "short", module: "图", level: "必会", set: "predB", paper: "B", section: "四、综合设计或分析题", points: 10, paperOrder: 23,
+    source: "预测卷 B · 综合3", topic: "Prim 与 Kruskal 构造",
+    stem: "带权无向图有顶点 A、B、C、D、E，边及权值为：AB=2，AC=4，BC=1，BD=4，CD=5，CE=6，DE=2。要求：（1）从 A 出发用 Prim 算法构造最小生成树，写出每一步选入的边；（2）用 Kruskal 算法写出边的考察顺序、选入的边和跳过的边；（3）求最小生成树的总权值。",
+    answer: "（1）<b>Prim（从 A 开始）：</b><br>初始集合 {A}；选与 A 相连的最小边 <b>AB=2</b>，集合 {A,B}；<br>在 A、B 与其余顶点之间选最小边 <b>BC=1</b>，集合 {A,B,C}；<br>继续选连接未选顶点的最小边 <b>BD=4</b>（CD=5、CE=6 更大），集合 {A,B,C,D}；<br>最后选 <b>DE=2</b>，集合 {A,B,C,D,E}。选边：AB、BC、BD、DE。<br><br>（2）<b>Kruskal：</b>边按权排序：BC(1)、AB(2)、DE(2)、AC(4)、BD(4)、CD(5)、CE(6)。<br>选 BC（1）；选 AB（2）；选 DE（2）；看 AC（4），A、B、C 已连通，加入会成环，<b>跳过</b>；选 BD（4），连通两个分量；已选 4 条边，结束。<br><br>（3）总权值 = 1 + 2 + 4 + 2 = <b>9</b>。",
+    explain: "Prim 每一步只看“已选集合—未选集合”的割边；Kruskal 每一步都要判断是否形成回路。两种算法写出的边可以不同顺序，但最小总权值相同。"
+  },
+  {
+    id: "B-Q04", type: "short", module: "排序", level: "必会", set: "predB", paper: "B", section: "四、综合设计或分析题", points: 8, paperOrder: 24,
+    source: "预测卷 B · 综合4", topic: "四种排序逐趟过程",
+    stem: "对序列 (64, 45, 8, 10, 70, 6) 分别写出：直接插入排序每一趟结果、简单选择排序每一趟结果、冒泡排序每一趟结果、快速排序取第一个元素为基准时第一趟划分后的结果。",
+    answer: "<b>直接插入排序：</b><br>初始：64, 45, 8, 10, 70, 6<br>第1趟：45, 64, 8, 10, 70, 6<br>第2趟：8, 45, 64, 10, 70, 6<br>第3趟：8, 10, 45, 64, 70, 6<br>第4趟：8, 10, 45, 64, 70, 6<br>第5趟：6, 8, 10, 45, 64, 70<br><br><b>简单选择排序：</b><br>第1趟：6, 45, 8, 10, 70, 64<br>第2趟：6, 8, 45, 10, 70, 64<br>第3趟：6, 8, 10, 45, 70, 64<br>第4趟：6, 8, 10, 45, 70, 64<br>第5趟：6, 8, 10, 45, 64, 70<br><br><b>冒泡排序：</b><br>第1趟：45, 8, 10, 64, 6, 70<br>第2趟：8, 10, 45, 6, 64, 70<br>第3趟：8, 10, 6, 45, 64, 70<br>第4趟：8, 6, 10, 45, 64, 70<br>第5趟：6, 8, 10, 45, 64, 70<br><br><b>快速排序（取首元素 64 为基准）第一趟划分后：</b>6, 45, 8, 10, 64, 70。基准 64 归位，左边都比 64 小，右边 70 比 64 大。",
+    explain: "易错点：冒泡排序每趟只把当前最大值送到未排好部分的末尾；快速排序第一趟只要求基准归位、左小右大，左右区间内部不一定有序。"
+  }
+];
+  </script>
+  <script>
+(function () {
+  "use strict";
+
+  const QS = [].concat(
+    window.BANK_CORE1 || [], window.BANK_CORE2 || [], window.BANK_HW1 || [],
+    window.BANK_HW2 || [], window.BANK_LOW || [], window.BANK_PREDA || [], window.BANK_PREDB || []
+  );
+  const QMAP = Object.fromEntries(QS.map(q => [q.id, q]));
+  const ORDER = Object.fromEntries(QS.map((q, i) => [q.id, i]));
+
+  const TYPE_LABEL = { choice: "选择", judge: "判断", short: "简答", concept: "概念" };
+  const LEVEL_CLASS = { "必会": "must", "高频": "high", "低频": "low" };
+  const MODULE_WEIGHT = { "栈和队列": 1, "树与二叉树": 2, "图": 3, "查找": 4, "排序": 5, "线性表": 6, "概论与复杂度": 7, "操作系统": 8, "软件工程": 9 };
+  const LEVEL_WEIGHT = { "必会": 0, "高频": 1, "低频": 2 };
+  const MODULE_LIST = ["栈和队列", "树与二叉树", "图", "查找", "排序", "线性表", "概论与复杂度", "操作系统", "软件工程"];
+  const TYPE_LIST = [["all", "全部题型"], ["choice", "选择"], ["judge", "判断"], ["short", "简答"], ["concept", "概念"]];
+  const FILTERS = [
+    { id: "all", label: "全部" }, { id: "must", label: "必会" },
+    { id: "hw1", label: "作业1" }, { id: "hw2", label: "作业2" },
+    { id: "predA", label: "预测A" }, { id: "predB", label: "预测B" }, { id: "low", label: "低频" }
+  ];
+  const FILTER_LABEL = Object.fromEntries(FILTERS.map(f => [f.id, f.label]));
+  const PAPER_META = {
+    A: {
+      letter: "A", code: "PAPER A / 稳", title: "基础稳分卷", cls: "a",
+      desc: "优先覆盖老师逐章点名的必考基础：复杂度、栈队列、树与哈夫曼、Dijkstra、查找与排序。",
+      tags: ["复杂度", "栈队列", "二叉树", "哈夫曼", "Dijkstra", "哈希 ASL", "排序逐趟"]
+    },
+    B: {
+      letter: "B", code: "PAPER B / 变", title: "重点变式卷", cls: "b",
+      desc: "同一批重点换数据、换问法：栈队列补代码、树的反向还原、哈夫曼新权值、Prim/Kruskal、四类排序。",
+      tags: ["栈队列补代码", "中序+后序", "哈夫曼变式", "Prim/Kruskal", "四类排序", "装填因子"]
+    }
+  };
+
+  /* 网课清单：按 3 份录音的划重点逐章筛选。时长为 B 站分P时长；预算为“选看原始时长上限”。 */
+  const COURSE_PARTS = [
+    {
+      id: "P1", page: 1, title: "01 数据结构和算法", full: "20:00", budget: 12, fast: "10 分钟", group: "基",
+      watch: "只看复杂度分析例题：两层循环、顺序程序段、<b>i=i*2 与 i++ 的对比</b>，跟着算一遍结果。",
+      skip: "数据结构/算法的定义、发展史等纯记忆内容；能靠刷题记住的概念、选择、判断直接拖过。",
+      ref: "录音1 0:00–1:14；录音2 5:21–7:48"
+    },
+    {
+      id: "P2", page: 2, title: "02 顺序表", full: "23:52", budget: 14, fast: "11 分钟", group: "线",
+      watch: "顺序表插入/删除要移动几个元素、按序号随机存取的地址计算、插入删除 <b>O(n)</b> 与随机存取 <b>O(1)</b> 的对比。",
+      skip: "纯概念和选择题；例题做完就拖走，不跟着抄定义。",
+      ref: "录音1 2:07；录音2 7:48–10:06"
+    },
+    {
+      id: "P3", page: 3, title: "03 链表", full: "22:21", budget: 14, fast: "11 分钟", group: "线",
+      watch: "<b>next / data 的含义、P=P-&gt;next 指向谁、插入/删除改哪两句指针</b>；单链表定位 O(n) 与改指针 O(1) 的区别。",
+      skip: "循环链表、双向链表、静态链表等老师没有点名的扩展；纯选择判断不暂停。",
+      ref: "录音1 2:07–5:09；录音2 8:37–10:06"
+    },
+    {
+      id: "P4", page: 4, title: "04 栈和队列", full: "33:28", budget: 28, fast: "22 分钟", group: "线",
+      watch: "出栈序列判断；<b>top=-1 与 top=0 两套 push/pop</b>；循环队列判空、判满、元素个数、入队出队；假溢出。",
+      skip: "纯定义和选择判断；但 top 两种约定的代码必须亲手写一遍，再拖走。",
+      ref: "录音1 5:09–16:47；录音2 10:06–18:49"
+    },
+    {
+      id: "P6", page: 6, title: "06 树和二叉树（1）", full: "47:53", budget: 28, fast: "22 分钟", group: "树",
+      watch: "二叉树性质（第 i 层最多、深度 k 最多、<b>n0=n2+1</b>）、完全二叉树叶子数推导；先/中/后序；<b>由两种遍历还原二叉树</b>。",
+      skip: "树的基本术语、线索二叉树、森林细节；纯概念和选择判断段直接拖过。",
+      ref: "录音1 17:21–19:45；录音2 18:49–19:56"
+    },
+    {
+      id: "P7", page: 7, title: "07 树和二叉树（2）", full: "32:06", budget: 22, fast: "18 分钟", group: "树",
+      watch: "<b>哈夫曼树完整大题</b>：每次取两棵最小、左小右大、左 0 右 1、写编码、算 WPL；暂停跟画一遍。",
+      skip: "证明、概念、选择判断；看完一道完整例题即可，其他扩展不追。",
+      ref: "录音1 19:45–20:49；录音2 19:56–22:38"
+    },
+    {
+      id: "P8", page: 8, title: "08 图", full: "40:22", budget: 20, fast: "16 分钟", group: "图",
+      watch: "<b>邻接矩阵 ↔ 图、邻接表 ↔ 图、DFS/BFS 手写遍历序列</b>（BFS 用队列、DFS 用栈/递归）；只跟手写题。",
+      skip: "图的历史和纯术语；时间紧时至少跟写一道“矩阵/邻接表 + 遍历序列”题。",
+      ref: "录音1 20:49–22:38；录音2 22:38–25:53"
+    },
+    {
+      id: "P9", page: 9, title: "09 图的应用", full: "40:26", budget: 28, fast: "22 分钟", group: "图",
+      watch: "<b>Prim 每步选边、Kruskal 排序选边并跳过成环、Dijkstra 表格法</b>（选最近 → 锁死 → 松弛）；两种生成树算法对照跟写。",
+      skip: "拓扑排序、关键路径（不在老师逐章重点里）；纯概念段跳过。",
+      ref: "录音1 20:49；录音2 25:53–28:51"
+    },
+    {
+      id: "P10", page: 10, title: "10 查找", full: "34:27", budget: 20, fast: "16 分钟", group: "查",
+      watch: "二分查找每步区间与比较次数；<b>哈希建表（除留余数 + 线性探测）</b>；ASL；装填因子、表长、除数 p 的取法。",
+      skip: "顺序查找概念、平均查找长度推导；例题会做即可，纯选择判断不暂停。",
+      ref: "录音1 22:38–23:21；录音2 33:07–37:12"
+    },
+    {
+      id: "P11", page: 11, title: "11 排序（1）", full: "32:43", budget: 20, fast: "16 分钟", group: "排",
+      watch: "<b>直接插入、简单选择、冒泡</b>的每趟结果和复杂度；重点跟写 6 个数完整演算的例题。",
+      skip: "概念和选择判断；同一道例题没讲完不要切走，其他扩展不追。",
+      ref: "录音1 23:21–23:47；录音2 28:51–31:56"
+    },
+    {
+      id: "P12", page: 12, title: "12 排序（2）", full: "28:14", budget: 14, fast: "11 分钟", group: "排",
+      watch: "<b>快速排序第一趟划分/逐趟</b>、平均 O(n log n) 与最坏 O(n²)、稳定性；把四种排序放在同一道题里练。",
+      skip: "归并、基数、堆等扩展如果老师没重点要求，直接跳过；只截快速排序与排序综合例题。",
+      ref: "录音2 31:56–33:07 及排序综合"
+    }
+  ];
+  const COURSE_PAGE_URL = "https://www.bilibili.com/video/BV1eaCPYSEtH/";
+
+  const KEY = "ruanjiA-2026-final-v1";
+  let storageOK = true;
+  let modal = null;
+  let toastTimer = null;
+
+  /* ---------- icons ---------- */
+  function ico(name, size = 20, sw = 1.8) {
+    const paths = {
+      home: '<path d="M3 10.7 12 3l9 7.7"/><path d="M5.6 9.3V21h12.8V9.3"/><path d="M9.6 21v-6.2h4.8V21"/>',
+      book: '<path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v16.5H7.5A2.5 2.5 0 0 0 5 21z"/><path d="M5 18.5V21"/><path d="M9 6.5h6.5M9 10h6.5"/>',
+      quiz: '<path d="M5 3.5h14v17H5z"/><path d="m8.2 9.2 1.4 1.4 2.5-2.7"/><path d="M14 9.5h2.2"/><path d="m8.2 15 1.4 1.4 2.5-2.7"/><path d="M14 15.3h2.2"/>',
+      paper: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/>',
+      wrong: '<path d="M12 3 2.8 19.5h18.4z"/><path d="M12 9v4.7"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/>',
+      play: '<path d="M8 5.2v13.6L19 12z" fill="currentColor" stroke="none"/>',
+      arrowRight: '<path d="M5 12h13"/><path d="m13 6.5 5.5 5.5-5.5 5.5"/>',
+      arrowLeft: '<path d="M19 12H6"/><path d="m11 6.5-5.5 5.5L11 17.5"/>',
+      chevronRight: '<path d="m9 5.5 6.5 6.5L9 18.5"/>',
+      check: '<path d="m4.5 12.5 5 5 10-11"/>',
+      x: '<path d="m6 6 12 12M18 6 6 18"/>',
+      checkCircle: '<circle cx="12" cy="12" r="9"/><path d="m8 12.2 2.6 2.6L16.2 9"/>',
+      xCircle: '<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>',
+      refresh: '<path d="M20 11a8 8 0 1 0-2.4 5.8"/><path d="M20 4v7h-7"/>',
+      filter: '<path d="M4 6h16M7 12h10M10 18h4"/><circle cx="8" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="13" cy="18" r="1.5" fill="currentColor" stroke="none"/>',
+      clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5.4l3.4 2"/>',
+      info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.7" r=".9" fill="currentColor" stroke="none"/>',
+      trash: '<path d="M4.5 7h15"/><path d="M9 7V4.5h6V7"/><path d="m6.5 7 .9 13h9.2l.9-13"/><path d="M10 11v5M14 11v5"/>',
+      external: '<path d="M7 17 17 7"/><path d="M9 7h8v8"/>',
+      layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/>',
+      target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/>',
+      spark: '<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="m18.5 16 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
+      pen: '<path d="m4 20 4.7-1 10.8-10.8a2.1 2.1 0 0 0-3-3L5.7 16z"/><path d="m15.2 6.5 3 3"/><path d="m4 20 4.2-.9"/>',
+      bookmark: '<path d="M6 3.5h12v17l-6-4-6 4z"/>',
+      list: '<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".9" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r=".9" fill="currentColor" stroke="none"/>'
+    };
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (paths[name] || "") + "</svg>";
+  }
+
+  /* ---------- state ---------- */
+  function defaultState() {
+    return {
+      version: 1, tab: "home", rec: {}, sessions: {}, courseDone: {}, daily: {},
+      study: { filter: "all", module: "all", type: "all", scope: { kind: "filter" } },
+      quiz: { filter: "all", module: "all", type: "all", scope: { kind: "filter" } }
+    };
+  }
+  function testStorage() {
+    try { const k = "__rj_test__"; localStorage.setItem(k, "1"); localStorage.removeItem(k); return true; } catch (e) { return false; }
+  }
+  function loadState() {
+    storageOK = testStorage();
+    const d = defaultState();
+    if (!storageOK) return d;
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!raw) return d;
+      const p = JSON.parse(raw);
+      if (!p || p.version !== 1) return d;
+      const out = Object.assign(d, p);
+      out.study = Object.assign({ filter: "all", module: "all", type: "all", scope: { kind: "filter" } }, p.study || {});
+      out.quiz = Object.assign({ filter: "all", module: "all", type: "all", scope: { kind: "filter" } }, p.quiz || {});
+      if (!out.study.scope || !out.study.scope.kind) out.study.scope = { kind: "filter" };
+      if (!out.quiz.scope || !out.quiz.scope.kind) out.quiz.scope = { kind: "filter" };
+      out.rec = p.rec || {}; out.sessions = p.sessions || {}; out.courseDone = p.courseDone || {}; out.daily = p.daily || {};
+      return out;
+    } catch (e) { return d; }
+  }
+  let state = loadState();
+
+  function save() {
+    if (!storageOK) return;
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { storageOK = false; }
+  }
+  function todayKey() {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function recOf(id) {
+    if (!state.rec[id]) state.rec[id] = { seen: false, quizAttempts: 0, quizCorrect: 0, wrong: 0, inWrong: false, lastWrongAt: 0, studied: false };
+    return state.rec[id];
+  }
+  function bumpDaily(kind) {
+    const k = todayKey();
+    if (!state.daily[k]) state.daily[k] = { quiz: 0, study: 0 };
+    state.daily[k][kind] = (state.daily[k][kind] || 0) + 1;
+  }
+  function recordQuiz(q, correct) {
+    const r = recOf(q.id);
+    r.seen = true; r.quizAttempts = (r.quizAttempts || 0) + 1;
+    if (correct) r.quizCorrect = (r.quizCorrect || 0) + 1;
+    else { r.wrong = (r.wrong || 0) + 1; r.inWrong = true; r.lastWrongAt = Date.now(); }
+    bumpDaily("quiz");
+  }
+  function recordStudy(q, known) {
+    const r = recOf(q.id);
+    r.seen = true;
+    if (known) r.studied = true;
+    else { r.studied = false; r.wrong = (r.wrong || 0) + 1; r.inWrong = true; r.lastWrongAt = Date.now(); }
+    bumpDaily("study");
+  }
+
+  /* ---------- helpers ---------- */
+  function escapeHtml(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  function plainText(html) {
+    const d = document.createElement("div"); d.innerHTML = html || "";
+    return (d.textContent || "").replace(/\s+/g, " ").trim();
+  }
+  function fmtTime(ts) {
+    if (!ts) return "";
+    const d = new Date(ts);
+    return String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+  function filterCount(f) {
+    return QS.filter(q => matchFilter(q, f)).length;
+  }
+  function matchFilter(q, f) {
+    if (f === "all") return true;
+    if (f === "must") return q.level === "必会";
+    if (f === "low") return q.set === "low" || q.module === "操作系统" || q.module === "软件工程";
+    return q.set === f;
+  }
+  function sortFor(list, kind, filter) {
+    const a = list.slice();
+    if (kind === "wrongAll") {
+      return a.sort((x, y) => ((state.rec[y.id]?.wrong || 0) - (state.rec[x.id]?.wrong || 0)) || ((state.rec[y.id]?.lastWrongAt || 0) - (state.rec[x.id]?.lastWrongAt || 0)));
+    }
+    if (kind === "wrongOne") return a;
+    if (kind === "filter" && ["hw1", "hw2", "predA", "predB"].includes(filter)) {
+      return a.sort((x, y) => ORDER[x.id] - ORDER[y.id]);
+    }
+    return a.sort((x, y) => (MODULE_WEIGHT[x.module] - MODULE_WEIGHT[y.module]) || (LEVEL_WEIGHT[x.level] - LEVEL_WEIGHT[y.level]) || (ORDER[x.id] - ORDER[y.id]));
+  }
+  function getList(mode) {
+    const st = state[mode];
+    const scope = st.scope || { kind: "filter" };
+    if (scope.kind === "wrongAll") {
+      return sortFor(QS.filter(q => state.rec[q.id]?.inWrong), "wrongAll", "");
+    }
+    if (scope.kind === "wrongOne") {
+      const q = QMAP[scope.id];
+      return q && state.rec[q.id]?.inWrong ? [q] : (q ? [q] : []);
+    }
+    const arr = QS.filter(q => matchFilter(q, st.filter) && (st.module === "all" || q.module === st.module) && (st.type === "all" || q.type === st.type));
+    return sortFor(arr, "filter", st.filter);
+  }
+  function scopeKey(mode) {
+    const st = state[mode]; const scope = st.scope || { kind: "filter" };
+    if (scope.kind === "filter") return "f|" + st.filter + "|" + st.module + "|" + st.type;
+    if (scope.kind === "wrongAll") return "w|all";
+    return "w|one|" + (scope.id || "");
+  }
+  function sessionKey(mode, list) {
+    const first = list.length ? list[0].id : ""; const last = list.length ? list[list.length - 1].id : "";
+    return mode + ":" + scopeKey(mode) + ":" + list.length + ":" + first + ":" + last;
+  }
+  function sessionInfo(mode) {
+    const list = getList(mode);
+    const key = sessionKey(mode, list);
+    const sig = list.map(q => q.id).join(",");
+    let s = state.sessions[key];
+    if (!s || s.sig !== sig) {
+      s = { sig: sig, idx: 0, picks: {}, reveals: {}, self: {}, actions: {}, drafts: {}, stats: { known: 0, unknown: 0 }, masked: false, finished: false, updatedAt: Date.now() };
+      state.sessions[key] = s; save();
+    }
+    if (s.idx >= list.length) s.idx = Math.max(0, list.length - 1);
+    if (s.idx < 0) s.idx = 0;
+    return { list: list, s: s, key: key, mode: mode };
+  }
+  function isAnswered(q, s, mode) {
+    if (mode === "study") return !!s.actions[q.id];
+    if (q.type === "choice" || q.type === "judge") return !!s.picks[q.id];
+    return !!s.self[q.id];
+  }
+  function resetCurrentSession() {
+    const mode = state.tab === "study" ? "study" : "quiz";
+    const list = getList(mode); const key = sessionKey(mode, list);
+    delete state.sessions[key]; save();
+  }
+
+  function statsAll() {
+    let learned = 0, quizAttempts = 0, quizCorrect = 0, wrongOpen = 0, wrongTotal = 0, studied = 0;
+    QS.forEach(q => {
+      const r = state.rec[q.id]; if (!r) return;
+      if (r.seen) learned++;
+      quizAttempts += r.quizAttempts || 0; quizCorrect += r.quizCorrect || 0;
+      wrongTotal += r.wrong || 0; if (r.inWrong) wrongOpen++;
+      if (r.studied) studied++;
+    });
+    return { learned: learned, quizAttempts: quizAttempts, quizCorrect: quizCorrect, wrongOpen: wrongOpen, wrongTotal: wrongTotal, studied: studied };
+  }
+  function paperStats(p) {
+    const list = QS.filter(q => q.set === "pred" + p);
+    let done = 0, rightOnce = 0;
+    list.forEach(q => { const r = state.rec[q.id]; if (r && r.quizAttempts > 0) done++; if (r && r.quizCorrect > 0) rightOnce++; });
+    return { total: list.length, done: done, rightOnce: rightOnce };
+  }
+
+  /* ---------- shell renders ---------- */
+  function renderNav() {
+    const badge = statsAll().wrongOpen;
+    const items = [
+      ["home", "首页", "home"], ["study", "背题", "book"], ["quiz", "刷题", "quiz"], ["papers", "预测卷", "paper"], ["wrong", "错题本", "wrong"]
+    ];
+    const cur = state.tab === "course" ? "" : (state.tab === "predA" || state.tab === "predB" ? "papers" : state.tab);
+    document.getElementById("nav").innerHTML = items.map(it => {
+      const active = cur === it[0] ? " active" : "";
+      const b = it[0] === "wrong" && badge > 0 ? '<span class="nav-badge">' + (badge > 99 ? "99+" : badge) + "</span>" : "";
+      return '<button class="nav-btn' + active + '" data-action="tab" data-tab="' + it[0] + '" aria-label="' + it[1] + '"' + (active ? ' aria-current="page"' : "") + '><span class="nav-ico">' + ico(it[2], 20) + "</span><span>" + it[1] + "</span>" + b + "</button>";
+    }).join("");
+    document.getElementById("nav").style.display = state.tab === "course" ? "none" : "grid";
+  }
+
+  function renderDock() {
+    const dock = document.getElementById("dock"); const view = document.getElementById("view");
+    let html = "";
+    if (state.tab === "study" || state.tab === "quiz") {
+      const mode = state.tab; const info = sessionInfo(mode); const list = info.list, s = info.s;
+      if (list.length && !s.finished) {
+        const q = list[s.idx]; const last = s.idx >= list.length - 1;
+        const prev = '<button class="dock-btn icon" data-action="prev" aria-label="上一题"' + (s.idx === 0 ? " disabled" : "") + ">" + ico("arrowLeft", 19) + "</button>";
+        if (mode === "study") {
+          if (s.masked) {
+            html = '<div class="dock-inner">' + prev + '<button class="dock-btn primary" data-action="show-answer">' + ico("check", 17) + "显示参考答案</button></div>";
+          } else {
+            const act = s.actions[q.id];
+            if (!act) {
+              html = '<div class="dock-inner">' + prev +
+                '<button class="dock-btn bad" data-action="study-mark" data-val="unknown">没记住</button>' +
+                '<button class="dock-btn good" data-action="study-mark" data-val="known">' + ico("check", 17) + "记住了</button></div>";
+            } else {
+              html = '<div class="dock-inner">' + prev +
+                '<div class="dock-done">' + ico(act === "known" ? "check" : "x", 15) + "已记：" + (act === "known" ? "记住了" : "没记住") + "</div>" +
+                '<button class="dock-btn primary" data-action="next">' + (last ? "查看本轮总结" : "下一题") + ico("arrowRight", 17) + "</button></div>";
+            }
+          }
+        } else {
+          const picked = s.picks[q.id];
+          const self = s.self[q.id];
+          if (q.type === "choice" || q.type === "judge") {
+            if (picked) html = '<div class="dock-inner">' + prev + '<button class="dock-btn primary" data-action="next">' + (last ? "查看本轮总结" : "下一题") + ico("arrowRight", 17) + "</button></div>";
+            else html = '<div class="dock-inner">' + prev + '<div class="dock-wait">选一个答案后进入下一题</div></div>';
+          } else {
+            if (!s.reveals[q.id]) {
+              html = '<div class="dock-inner">' + prev + '<button class="dock-btn primary" data-action="reveal">' + ico("book", 17) + "对照参考答案</button></div>";
+            } else if (!self) {
+              html = '<div class="dock-inner">' + prev +
+                '<button class="dock-btn bad" data-action="self" data-val="no">没答出来</button>' +
+                '<button class="dock-btn good" data-action="self" data-val="yes">' + ico("check", 17) + "答对了</button></div>";
+            } else {
+              html = '<div class="dock-inner">' + prev + '<button class="dock-btn primary" data-action="next">' + (last ? "查看本轮总结" : "下一题") + ico("arrowRight", 17) + "</button></div>";
+            }
+          }
+        }
+      }
+    }
+    dock.innerHTML = html;
+    const has = !!html;
+    view.classList.toggle("has-dock", has);
+    document.body.classList.toggle("dock-on", has);
+  }
+
+  function renderModal() {
+    const root = document.getElementById("modalRoot");
+    if (!modal) {
+      root.innerHTML = ""; document.body.classList.remove("modal-open"); return;
+    }
+    document.body.classList.add("modal-open");
+    if (modal.type === "filter") {
+      const sel = modal.sel || { module: "all", type: "all" };
+      const mods = '<button class="f-opt' + (sel.module === "all" ? " active" : "") + '" data-action="modal-module" data-val="all">全部模块</button>' +
+        MODULE_LIST.map(m => '<button class="f-opt' + (sel.module === m ? " active" : "") + '" data-action="modal-module" data-val="' + m + '">' + m + "</button>").join("");
+      const types = TYPE_LIST.map(t => '<button class="f-opt' + (sel.type === t[0] ? " active" : "") + '" data-action="modal-type" data-val="' + t[0] + '">' + t[1] + "</button>").join("");
+      root.innerHTML = '<div class="modal-backdrop" data-action="close-modal"><div class="sheet" role="dialog" aria-modal="true" aria-label="筛选题目">' +
+        '<div class="sheet-handle"></div><div class="sheet-head"><h3>筛选题目</h3><button class="sheet-close" data-action="close-modal">关闭</button></div>' +
+        '<div class="sheet-sec"><div class="sheet-label">按模块</div><div class="filter-grid">' + mods + "</div></div>" +
+        '<div class="sheet-sec"><div class="sheet-label">按题型</div><div class="filter-grid">' + types + "</div></div>" +
+        '<div class="sheet-actions"><button class="btn btn-soft" data-action="clear-filter-modal">清除筛选</button><button class="btn btn-primary" data-action="apply-filter">应用筛选</button></div>' +
+        "</div></div>";
+      return;
+    }
+    if (modal.type === "clearWrong") {
+      root.innerHTML = '<div class="modal-backdrop center" data-action="close-modal"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mt">' +
+        '<div class="modal-ico">' + ico("trash", 22) + '</div><h3 id="mt">清空错题本？</h3>' +
+        "<p>会把当前 <b>" + statsAll().wrongOpen + " 道</b>错题全部移出错题本；累计错误次数仍保留，方便以后重新收错题。</p>" +
+        '<div class="modal-actions"><button class="btn btn-soft" data-action="close-modal">先不清</button><button class="btn btn-primary" data-action="confirm-clear-wrong">确认清空</button></div></div></div>';
+      return;
+    }
+    if (modal.type === "resetAll") {
+      root.innerHTML = '<div class="modal-backdrop center" data-action="close-modal"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mt">' +
+        '<div class="modal-ico">' + ico("trash", 22) + '</div><h3 id="mt">清空全部学习记录？</h3>' +
+        "<p>将删除已学标记、答题记录、错题本和网课勾选，且<b>不可恢复</b>。题库和两套预测卷不受影响。</p>" +
+        '<div class="modal-actions"><button class="btn btn-soft" data-action="close-modal">先不清</button><button class="btn btn-primary" data-action="confirm-reset">确认清空</button></div></div></div>';
+      return;
+    }
+    root.innerHTML = "";
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg; el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 1900);
+  }
+
+  function render(opts) {
+    opts = opts || {};
+    const y = window.scrollY || window.pageYOffset || 0;
+    const view = document.getElementById("view");
+    let html = "";
+    if (state.tab === "home") html = viewHome();
+    else if (state.tab === "study" || state.tab === "quiz") html = viewPractice(state.tab);
+    else if (state.tab === "papers") html = viewPapers();
+    else if (state.tab === "wrong") html = viewWrong();
+    else if (state.tab === "course") html = viewCourse();
+    else { state.tab = "home"; html = viewHome(); }
+    view.innerHTML = html;
+    renderNav(); renderDock(); renderModal();
+    if (opts.top) window.scrollTo(0, 0); else window.scrollTo(0, y);
+  }
+
+  /* ---------- home ---------- */
+  function viewHome() {
+    const st = statsAll();
+    const pct = Math.round(st.learned / QS.length * 100);
+    const acc = st.quizAttempts ? Math.round(st.quizCorrect / st.quizAttempts * 100) : null;
+    const paperMini = p => {
+      const m = PAPER_META[p]; const ps = paperStats(p); const pctp = Math.round(ps.done / ps.total * 100);
+      return '<button class="pred-mini ' + m.cls + '" data-action="go-papers" aria-label="查看预测卷 ' + p + '">' +
+        '<div class="pm-top"><span class="pm-letter">' + p + '</span><span class="pm-meta">' + ps.total + " 题<br>100 分</span></div>" +
+        '<div class="pm-title">' + m.title + '</div><div class="pm-desc">' + (p === "A" ? "先把必拿的基础分拿稳" : "换数据、换问法再练一遍") + "</div>" +
+        '<div class="pm-prog"><i style="width:' + pctp + '%"></i></div>' +
+        '<div class="pm-bottom"><span>已练 ' + ps.done + " / " + ps.total + '</span><span>查看 ' + ico("arrowRight", 14) + "</span></div></button>";
+    };
+    return '<div class="page home">' +
+      '<div class="brand-row"><div class="brand"><div class="brand-mark">软</div><div class="brand-text"><strong>软件基础 A · 期末抢分</strong><span>西南科技大学 · 2026—2027</span></div></div><span class="brand-year">151 题</span></div>' +
+      '<section class="hero">' +
+        '<div class="hero-top"><span class="hero-kicker">SOFTWARE FUNDAMENTALS A</span><span class="hero-badge">期末复习</span></div>' +
+        '<div class="hero-main"><div class="hero-copy"><h1>先背题，<br><em>再刷题。</em></h1><p class="hero-desc">按老师划重点重排的 151 道题。先认考点，再用两套预测卷练手。</p></div>' +
+        '<div class="hero-ring" style="--deg:' + (pct * 3.6) + 'deg" aria-label="已学进度 ' + pct + '%"><div class="hero-ring-inner"><strong>' + pct + '%</strong><span>已学</span></div></div></div>' +
+        '<div class="hero-actions"><button class="btn btn-hero-primary" data-action="practice" data-mode="study" data-reset="1">' + ico("book", 17) + ' 去背题</button><button class="btn btn-hero-ghost" data-action="practice" data-mode="quiz" data-reset="1">' + ico("quiz", 17) + ' 直接刷题</button></div>' +
+      "</section>" +
+      '<div class="quick-stats">' +
+        '<div class="q-stat"><strong>' + st.learned + " / " + QS.length + '</strong><span>已学题目</span></div>' +
+        '<div class="q-stat"><strong>' + (acc === null ? "—" : acc + "%") + '</strong><span>刷题正确率</span></div>' +
+        '<div class="q-stat"><strong>' + st.wrongOpen + '</strong><span>错题本待攻克</span></div>' +
+      "</div>" +
+
+      '<section class="home-sec"><div class="sec-head"><div><div class="sec-kicker">01 / 今日路径</div><h2>按这个顺序走</h2></div></div>' +
+        '<div class="path-card">' +
+          '<button class="path-step" data-action="practice" data-mode="study" data-reset="1"><span class="path-num">1</span><span class="path-copy"><strong>背题 · 先把答案认熟</strong><span>按考频排序；答案默认展开，也可遮住自测。</span></span><span class="path-arrow">' + ico("chevronRight", 18) + "</span></button>" +
+          '<button class="path-step" data-action="practice" data-mode="quiz" data-reset="1"><span class="path-num">2</span><span class="path-copy"><strong>刷题 · 作业与补充题</strong><span>选择判断自动判；简答、概念写完再对照自评。</span></span><span class="path-arrow">' + ico("chevronRight", 18) + "</span></button>" +
+          '<button class="path-step" data-action="tab" data-tab="papers"><span class="path-num">3</span><span class="path-copy"><strong>预测卷 · 整卷模拟</strong><span>A 基础稳分，B 重点变式；每卷 24 题、100 分。</span></span><span class="path-arrow">' + ico("chevronRight", 18) + "</span></button>" +
+        "</div></section>" +
+
+      '<section class="home-sec"><div class="sec-head"><div><div class="sec-kicker">02 / 整卷实战</div><h2>两套预测卷</h2><p class="sec-note">严格按往年结构仿编，不是押题；选择判断自动判，简答综合自评。</p></div><button class="text-link" data-action="tab" data-tab="papers">全部 ' + ico("arrowRight", 14) + "</button></div>" +
+        '<div class="pred-grid">' + paperMini("A") + paperMini("B") + "</div></section>" +
+
+      '<section class="home-sec"><div class="sec-head"><div><div class="sec-kicker">03 / 网课清单</div><h2>大题网课 · 最少必看</h2></div></div>' +
+        '<button class="course-card" data-action="open-course">' +
+          '<div class="cc-top"><span class="cc-play">' + ico("play", 20) + '</span><div><div class="cc-kicker">蜂考 · 数据结构 6h 期末不挂科</div><div class="cc-title">只按划重点挑着看</div><p class="cc-desc">不只补四道大题：复杂度、顺序表/链表、栈队列、树、图、查找、排序都给你划了分P预算；纯概念、选择、判断直接跳过。</p></div></div>' +
+          '<div class="cc-metrics"><div class="cc-metric"><strong>3h41</strong><span>计划总投入（含暂停）</span></div><div class="cc-metric"><strong>2h56</strong><span>1.25× 净播放</span></div><div class="cc-metric"><strong>220 分钟</strong><span>选看原始时长上限</span></div></div>' +
+          '<div class="cc-cta">' + ico("list", 17) + " 查看逐章必看清单 " + ico("arrowRight", 16) + "</div>" +
+        "</button></section>" +
+
+      '<section class="home-sec"><div class="sec-head"><div><div class="sec-kicker">04 / 题库构成</div><h2>151 道题从哪来</h2></div></div>' +
+        '<div class="source-grid">' +
+          '<div class="source-cell"><strong>44</strong><span>核心补充</span><em>教材课后变形 + 录音2 新增</em></div>' +
+          '<div class="source-cell"><strong>39</strong><span>作业原题</span><em>作业1 的 23 题 + 作业2 的 16 题</em></div>' +
+          '<div class="source-cell"><strong>48</strong><span>两套预测卷</span><em>A / B 各 24 题、100 分</em></div>' +
+          '<div class="source-cell"><strong>20</strong><span>低频保分</span><em>操作系统 13 + 软件工程 7</em></div>' +
+        "</div>" +
+        '<details class="foot-note"><summary>内容取舍与依据</summary><div class="foot-note-body">' +
+          "<p><b>1. 录音最高优先级。</b>两次划重点逐章提取；第二次复习课新补的复杂度变式、链表删除、top 两种约定、循环队列、假溢出、BFS/DFS 用栈队列、哈希装填因子、排序稳定性全部入题。新课里的操作系统、软件工程只筛成 20 道低频题。</p>" +
+          "<p><b>2. 作业全收。</b>作业1、作业2 共 39 题全部保留，答案逐题重算；作业里没有图的遍历、Prim/Kruskal、Dijkstra、哈希 ASL、排序逐趟，用教材课后同型题和变式补齐。</p>" +
+          "<p><b>3. 教材与真题。</b>教材《计算机软件技术基础（第3版）》只用来补重点缺口与课后题变式；2019—2020 真题只用于判断题型：10 单选、5 判断、5 简答、4 综合，共 100 分，不照搬旧卷。</p>" +
+          "<p><b>4. 不纳入。</b>数据库章没有被三份录音列为考点，不放进主刷题库；旧题库与旧答案中的冲突点以第二次复习课的明确更正和独立验算为准（例如黑盒/白盒都属于动态测试）。</p>" +
+        "</div></details></section>" +
+
+      '<div class="home-foot"><p>' + (storageOK ? "答题记录只保存在当前浏览器本机，刷新不会丢；换设备或清理浏览器数据不会同步。" : "当前浏览器未开放本地存储，刷新后记录可能丢失。建议换用系统浏览器或从 HTTPS 链接打开。") + '</p><button class="reset-link" data-action="reset-all">清空全部学习记录</button></div>' +
+      "</div>";
+  }
+
+  /* ---------- practice ---------- */
+  function filterChips(mode) {
+    const st = state[mode];
+    return '<div class="chip-row" aria-label="题库分组">' + FILTERS.map(f =>
+      '<button class="chip' + (st.filter === f.id ? " active" : "") + '" data-action="filter" data-filter="' + f.id + '">' + f.label + "<span>" + filterCount(f.id) + "</span></button>"
+    ).join("") + "</div>";
+  }
+  function scopeTitle(mode) {
+    const scope = state[mode].scope || { kind: "filter" };
+    if (scope.kind === "wrongAll") return "错题本重练";
+    if (scope.kind === "wrongOne") return "错题单题";
+    return FILTER_LABEL[state[mode].filter] || "题库";
+  }
+  function scopeHeader(mode, list) {
+    const st = state[mode]; const scope = st.scope || { kind: "filter" };
+    if (scope.kind === "wrongAll" || scope.kind === "wrongOne") {
+      return '<div class="scope-banner"><div><span>WRONG BOOK</span><strong>' + (scope.kind === "wrongAll" ? "错题本重练" : "错题单题") + " · " + list.length + ' 题</strong></div><button data-action="tab" data-tab="wrong">返回错题本</button></div>';
+    }
+    if (st.filter === "predA" || st.filter === "predB") {
+      const p = st.filter === "predA" ? "A" : "B"; const m = PAPER_META[p];
+      return '<div class="paper-banner"><div><span>预测卷 ' + p + ' · 100 分</span><strong>' + m.title + " · " + list.length + ' 题</strong></div><button data-action="exit-paper">退出试卷</button></div>';
+    }
+    const modTxt = st.module === "all" ? "全部模块" : st.module;
+    const typeTxt = st.type === "all" ? "全部题型" : (TYPE_LABEL[st.type] || "全部题型");
+    return '<div class="filter-wrap">' + filterChips(mode) +
+      '<div class="filter-row"><div class="filter-current">范围：<b>' + modTxt + "</b> · <b>" + typeTxt + '</b></div><button class="filter-open' + ((st.module !== "all" || st.type !== "all") ? " has-active" : "") + '" data-action="open-filter">' + ico("filter", 15) + " 筛选</button></div></div>";
+  }
+
+  function answerBlock(q, extraHead) {
+    let main = "";
+    if (q.type === "choice") {
+      const idx = q.answer.charCodeAt(0) - 65;
+      main = '<div class="answer-main"><span class="ans-lead">正确答案：' + q.answer + "</span>　" + (q.options[idx] || "") + "</div>";
+    } else if (q.type === "judge") {
+      main = '<div class="answer-main"><span class="ans-lead">正确答案：' + (q.answer === "T" ? "√ 正确" : "× 错误") + "</span></div>";
+    } else {
+      main = '<div class="answer-body">' + q.answer + "</div>";
+    }
+    const explainLabel = (q.type === "choice" || q.type === "judge") ? "为什么" : "得分点 · 易错点";
+    return '<section class="answer-box"><div class="answer-head"><span class="answer-label">' + ico("check", 14) + "参考答案</span>" + (extraHead || "") + "</div>" +
+      main +
+      (q.explain ? '<div class="explain"><b>' + explainLabel + "</b>" + q.explain + "</div>" : "") +
+      (q.tip ? '<div class="tip-box"><b>抓手</b>' + q.tip + "</div>" : "") +
+      "</section>";
+  }
+  function feedbackHtml(q, correct) {
+    const r = state.rec[q.id] || {};
+    const title = correct ? "答对了" : "答错了，已记入错题本";
+    const sub = correct
+      ? "这题已算对。若它在错题本里，不会自动移出，掌握后手动移出即可。"
+      : "这是第 " + (r.wrong || 1) + " 次记错，已自动收入错题本。";
+    return '<div class="feedback ' + (correct ? "ok" : "bad") + '">' + ico(correct ? "checkCircle" : "xCircle", 18) + "<div><strong>" + title + "</strong><span>" + sub + "</span></div></div>";
+  }
+  function judgeOptionsHtml(q, mode, s, masked) {
+    const defs = [["T", "√", "正确"], ["F", "×", "错误"]];
+    if (mode === "study") {
+      return '<div class="options judge-grid">' + defs.map(d => {
+        const on = !masked && d[0] === q.answer;
+        return '<div class="option judge' + (on ? " is-answer" : "") + '"><span class="opt-key">' + d[1] + "</span><span>" + d[2] + "</span>" + (on ? '<span class="opt-flag">答案</span>' : "") + "</div>";
+      }).join("") + "</div>";
+    }
+    const pick = s.picks[q.id];
+    if (!pick) {
+      return '<div class="options judge-grid">' + defs.map(d =>
+        '<button class="option judge" data-action="pick" data-opt="' + d[0] + '" aria-label="' + d[2] + '"><span class="opt-key">' + d[1] + "</span><span>" + d[2] + "</span></button>"
+      ).join("") + "</div>";
+    }
+    return '<div class="options judge-grid">' + defs.map(d => {
+      const isAns = d[0] === q.answer; const isPick = d[0] === pick.choice;
+      const cls = isAns ? " is-answer" : (isPick ? " is-wrong" : " is-dim");
+      const flag = isAns ? "正确答案" : (isPick ? "你的选择" : "");
+      return '<div class="option judge' + cls + '"><span class="opt-key">' + d[1] + "</span><span>" + d[2] + "</span>" + (flag ? '<span class="opt-flag">' + flag + "</span>" : "") + "</div>";
+    }).join("") + "</div>";
+  }
+  function choiceOptionsHtml(q, mode, s, masked) {
+    if (mode === "study") {
+      return '<div class="options">' + q.options.map((t, i) => {
+        const letter = String.fromCharCode(65 + i); const on = !masked && letter === q.answer;
+        return '<div class="option' + (on ? " is-answer" : "") + '"><span class="opt-key">' + letter + '</span><span class="opt-text">' + t + "</span>" + (on ? '<span class="opt-flag">答案</span>' : "") + "</div>";
+      }).join("") + "</div>";
+    }
+    const pick = s.picks[q.id];
+    if (!pick) {
+      return '<div class="options">' + q.options.map((t, i) => {
+        const letter = String.fromCharCode(65 + i);
+        return '<button class="option" data-action="pick" data-opt="' + letter + '"><span class="opt-key">' + letter + '</span><span class="opt-text">' + t + "</span></button>";
+      }).join("") + "</div>";
+    }
+    return '<div class="options">' + q.options.map((t, i) => {
+      const letter = String.fromCharCode(65 + i);
+      const isAns = letter === q.answer; const isPick = letter === pick.choice;
+      const cls = isAns ? " is-answer" : (isPick ? " is-wrong" : " is-dim");
+      const flag = isAns ? (isPick && pick.correct ? "答对了" : "正确答案") : (isPick ? "你的选择" : "");
+      return '<div class="option' + cls + '"><span class="opt-key">' + letter + '</span><span class="opt-text">' + t + "</span>" + (flag ? '<span class="opt-flag">' + flag + "</span>" : "") + "</div>";
+    }).join("") + "</div>";
+  }
+
+  function questionCard(q, mode, s) {
+    const paper = q.paper ? PAPER_META[q.paper] : null;
+    const masked = mode === "study" && s.masked;
+    const picked = s.picks[q.id]; const self = s.self[q.id]; const revealed = !!s.reveals[q.id]; const act = s.actions[q.id];
+    let body = "";
+    if (q.type === "choice") body = choiceOptionsHtml(q, mode, s, masked);
+    else if (q.type === "judge") body = judgeOptionsHtml(q, mode, s, masked);
+    else if (mode === "study") {
+      body = masked
+        ? '<div class="mask-prompt"><strong>答案已遮住</strong><span>先在心里列关键词，再点下方“显示参考答案”核对。</span></div>'
+        : answerBlock(q, act ? '<span class="marked-note ' + act + '">' + ico(act === "known" ? "check" : "x", 13) + "本轮已记：" + (act === "known" ? "记住了" : "没记住") + "</span>" : "");
+    } else {
+      if (!revealed) {
+        const draft = (s.drafts && s.drafts[q.id]) || "";
+        body = '<div class="draft-wrap"><label><b>先写关键词 / 步骤</b><span>不用写整段，写完再对照</span></label><textarea class="draft-input" data-draft="' + q.id + '" placeholder="例如：先写结论，再列 2–4 个关键词或计算步骤……">' + escapeHtml(draft) + "</textarea></div>" +
+          '<p class="self-hint">写完后点下方“对照参考答案”，再按自己的实际情况点“答对了 / 没答出来”。</p>';
+      } else {
+        const draft = (s.drafts && s.drafts[q.id]) || "";
+        const draftHtml = draft.trim() ? '<details class="draft-details"><summary>我的草稿</summary><div class="draft-text">' + escapeHtml(draft) + "</div></details>" : "";
+        body = (self ? feedbackHtml(q, self === "yes") : "") + draftHtml + answerBlock(q) + (!self ? '<p class="self-hint">对照参考答案后，在下方选择“答对了”或“没答出来”。</p>' : "");
+      }
+    }
+    if (mode === "study" && (q.type === "choice" || q.type === "judge")) {
+      body += masked
+        ? '<div class="mask-prompt"><strong>答案已遮住</strong><span>先自己选出答案，再点下方“显示参考答案”核对。</span></div>'
+        : answerBlock(q, act ? '<span class="marked-note ' + act + '">' + ico(act === "known" ? "check" : "x", 13) + "本轮已记：" + (act === "known" ? "记住了" : "没记住") + "</span>" : "");
+    } else if (mode === "quiz" && (q.type === "choice" || q.type === "judge")) {
+      if (picked) body += feedbackHtml(q, picked.correct) + answerBlock(q);
+    }
+    return '<article class="q-card" data-qid="' + q.id + '">' +
+      '<div class="q-meta"><span class="badge type">' + TYPE_LABEL[q.type] + '</span><span class="badge ' + LEVEL_CLASS[q.level] + '">' + q.level + '</span><span class="q-source">' + q.source + "</span></div>" +
+      (paper ? '<div class="paper-qno"><b>预测卷 ' + q.paper + " · 第 " + q.paperOrder + " 题</b><span>" + q.section + "</span><span>" + q.points + " 分</span></div>" : "") +
+      '<div class="q-topic">' + q.topic + "</div>" +
+      '<div class="q-stem">' + q.stem + "</div>" + body + "</article>";
+  }
+
+  function viewPractice(mode) {
+    const info = sessionInfo(mode); const list = info.list, s = info.s;
+    const isStudy = mode === "study";
+    const title = isStudy ? "背题" : "刷题";
+    const sub = isStudy
+      ? "答案默认展开；先自己想一遍，再点“记住了 / 没记住”。"
+      : "选择、判断自动判；简答、概念写完对照自评，错题自动收录。";
+    let html = '<div class="page practice">' +
+      '<div class="page-head practice-head"><div><div class="eyebrow">' + (isStudy ? "STUDY MODE · 先认考点" : "QUIZ MODE · 先做再对") + '</div><h1>' + title + '</h1><p class="page-sub">' + sub + "</p></div>" +
+      (list.length ? '<div class="head-actions">' + (isStudy && !s.finished ? '<button class="mini-pill" data-action="toggle-mask">' + ico("book", 15) + " " + (s.masked ? "显示答案" : "遮住答案") + "</button>" : "") + '<button class="icon-btn" data-action="restart" aria-label="重新开始本轮" title="重新开始本轮">' + ico("refresh", 19) + "</button></div>" : "") + "</div>" +
+
+      scopeHeader(mode, list);
+
+    if (!list.length) {
+      html += '<div class="empty"><div class="empty-ico">' + ico("layers", 28) + '</div><h3>这里暂时没有题</h3><p>' + (state[mode].scope.kind === "wrongAll" ? "错题本现在是空的。先去刷题，答错或自评没答出来的题会自动收进来。" : "当前筛选组合没有匹配题目，清除模块或题型筛选即可。") + "</p>" +
+        (state[mode].scope.kind === "wrongAll" ? '<button class="btn btn-primary" data-action="practice" data-mode="quiz" data-reset="1">去刷题</button>' : '<button class="btn btn-primary" data-action="reset-filters">清除筛选</button>') + "</div></div>";
+      return html;
+    }
+    const q = list[s.idx];
+    const answeredCount = list.filter(x => isAnswered(x, s, mode)).length;
+    const pct = list.length ? Math.round((s.finished ? list.length : s.idx + (isAnswered(q, s, mode) ? 1 : 0)) / list.length * 100) : 0;
+
+    if (s.finished) {
+      html += summaryCard(mode, list, s) + "</div>";
+      return html;
+    }
+
+    const paper = q.paper ? PAPER_META[q.paper] : null;
+    html += '<div class="progress-row"><span>' + (paper ? "预测卷 " + q.paper + " · " + paper.title : scopeTitle(mode)) + " · 第 <b>" + (s.idx + 1) + " / " + list.length + "</b> 题" + (paper ? " · 已答 " + answeredCount : "") + '</span><span>' + (paper ? "满分 100" : (isStudy ? "背题进度" : "本轮进度")) + " " + pct + '%</span></div><div class="progress-track"><i style="width:' + pct + '%"></i></div>' +
+      questionCard(q, mode, s) + "</div>";
+    return html;
+  }
+
+  function summaryCard(mode, list, s) {
+    const isStudy = mode === "study";
+    const paperId = (state[mode].scope.kind === "filter" && (state[mode].filter === "predA" || state[mode].filter === "predB")) ? state[mode].filter.slice(-1) : null;
+    let right = 0, wrong = 0, done = 0, score = 0, totalPoints = 0;
+    list.forEach(q => {
+      let ok = false, answered = false;
+      if (isStudy) { if (s.actions[q.id]) { answered = true; ok = s.actions[q.id] === "known"; } }
+      else if (q.type === "choice" || q.type === "judge") { if (s.picks[q.id]) { answered = true; ok = s.picks[q.id].correct; } }
+      else { if (s.self[q.id]) { answered = true; ok = s.self[q.id] === "yes"; } }
+      if (answered) done++;
+      if (ok) { right++; if (paperId) score += q.points || 0; }
+      else if (answered) wrong++;
+      if (paperId) totalPoints += q.points || 0;
+    });
+    const pct = done ? Math.round(right / done * 100) : 0;
+    let bigVal, bigLabel, summaryTitle, summarySub, iconName;
+    if (isStudy) {
+      bigVal = right + " / " + list.length; bigLabel = "本轮记住了（" + pct + "%）";
+      summaryTitle = "这一轮背完了"; summarySub = "没记住的题已经收进错题本。下一轮去刷题，把它们真正做对。"; iconName = "book";
+    } else if (paperId) {
+      bigVal = score + " 分"; bigLabel = "自评得分 · 满分 " + totalPoints;
+      summaryTitle = "预测卷 " + paperId + " 完成"; summarySub = "按卷面分值自评：选择、判断自动判，简答、综合按“答对了”计分。"; iconName = "paper";
+    } else {
+      bigVal = pct + "%"; bigLabel = "本轮正确率";
+      summaryTitle = "这一轮刷完了"; summarySub = "答对 " + right + " 题，答错 " + wrong + " 题。错题本已自动记录错误次数。"; iconName = "checkCircle";
+    }
+    const wrongOpen = statsAll().wrongOpen;
+    const againLabel = isStudy ? "再背一轮" : "再练一轮";
+    const otherMode = isStudy ? "quiz" : "study";
+    const otherLabel = isStudy ? "去刷题" : "回背题模式";
+    const note = paperId
+      ? "本卷是仿编预测，不是押题。建议把错题重做一遍，再到错题本里逐题确认掌握。"
+      : (isStudy ? "背题点“没记住”也会记一次错，并自动加入错题本。" : "答对不会自动移出错题本；在错题本里点“移出”才算掌握。");
+    return '<div class="summary-card"><div class="summary-icon">' + ico(iconName, 28) + '</div><h2>' + summaryTitle + '</h2><p class="summary-sub">' + summarySub + '</p>' +
+      '<div class="summary-big"><strong>' + bigVal + "</strong><span>" + bigLabel + "</span></div>" +
+      '<div class="summary-stats"><div class="summary-stat good"><strong>' + right + '</strong><span>' + (isStudy ? "记住了" : "答对") + '</span></div><div class="summary-stat bad"><strong>' + wrong + '</strong><span>' + (isStudy ? "没记住" : "答错") + '</span></div><div class="summary-stat"><strong>' + list.length + '</strong><span>本轮题量</span></div></div>' +
+      '<div class="summary-actions"><button class="btn btn-primary" data-action="restart">' + ico("refresh", 16) + " " + againLabel + '</button><button class="btn btn-ghost" data-action="switch-mode" data-target="' + otherMode + '">' + otherLabel + '</button>' +
+      (wrongOpen > 0 ? '<button class="btn btn-soft btn-wide" data-action="tab" data-tab="wrong">去错题本（' + wrongOpen + ' 道待攻克）' + ico("arrowRight", 15) + "</button>" : "") + "</div>" +
+      '<p class="summary-note">' + note + "</p></div>";
+  }
+
+  /* ---------- papers ---------- */
+  function viewPapers() {
+    const cards = ["A", "B"].map(p => {
+      const m = PAPER_META[p]; const ps = paperStats(p); const pct = Math.round(ps.done / ps.total * 100);
+      const quizLabel = ps.done >= ps.total ? "再考一次" : (ps.done > 0 ? "继续开考" : "刷题开考");
+      return '<article class="paper-card ' + m.cls + '">' +
+        '<div class="paper-top"><div class="paper-letter">' + p + '</div><div class="paper-top-right"><div class="paper-code">' + m.code + '</div><div class="paper-meta">' + ps.total + " 题 · 100 分 · 建议 60–75 分钟</div></div></div>" +
+        "<h3>" + m.title + '</h3><p class="paper-desc">' + m.desc + '</p><div class="paper-tags">' + m.tags.map(t => '<span class="paper-tag">' + t + "</span>").join("") + "</div>" +
+        '<div class="paper-prog"><div class="paper-prog-row"><span>已练 <b>' + ps.done + " / " + ps.total + '</b></span><span>至少答对一次 ' + ps.rightOnce + " 题</span></div><div class=\"progress-track\"><i style=\"width:" + pct + '%"></i></div></div>' +
+        '<div class="paper-actions"><button class="btn btn-primary" data-action="start-paper" data-paper="' + p + '" data-mode="quiz">' + ico("quiz", 16) + " " + quizLabel + '</button><button class="btn btn-ghost" data-action="start-paper" data-paper="' + p + '" data-mode="study">' + ico("book", 16) + " 先背题</button></div></article>";
+    }).join("");
+    return '<div class="page papers"><div class="page-head"><div><div class="eyebrow">MOCK EXAMS · 整卷实战</div><h1>两套预测卷</h1><p class="page-sub">按 2019—2020 真题的题型与分值仿编，题目按今年两次划重点重新命制。选择、判断自动判；简答、综合自评。</p></div></div>' +
+      '<div class="paper-list">' + cards + "</div>" +
+      '<section class="structure-card"><h3>' + ico("list", 17) + ' 每卷结构（与往年卷面一致）</h3><div class="structure-rows">' +
+        '<div class="structure-row"><span>一、单项选择题</span><em>10 题 × 2 分</em><b>20 分</b></div>' +
+        '<div class="structure-row"><span>二、判断题</span><em>5 题 × 2 分</em><b>10 分</b></div>' +
+        '<div class="structure-row"><span>三、简答题</span><em>5 题 × 6 分</em><b>30 分</b></div>' +
+        '<div class="structure-row"><span>四、综合设计或分析题</span><em>4 题</em><b>40 分</b></div>' +
+        '<div class="structure-total"><span>合计 · 24 题</span><strong>100 分</strong></div></div>' +
+      '</section>' +
+      '<div class="paper-note"><b>两卷怎么用：</b>A 卷先稳基础分，B 卷换数据与问法防“背答案”。做完整卷后，把错题全部重做一遍，再回错题本逐题移出。往年真题只用于定题型，不照搬旧题；简答与综合的评分由你对照参考答案自评。</div>' +
+      "</div>";
+  }
+
+  /* ---------- wrong book ---------- */
+  function compactAnswer(q) {
+    if (q.type === "choice") return '<b>正确答案：' + q.answer + "　" + (q.options[q.answer.charCodeAt(0) - 65] || "") + "</b>" + (q.explain ? '<div class="explain"><b>为什么</b>' + q.explain + "</div>" : "");
+    if (q.type === "judge") return "<b>正确答案：" + (q.answer === "T" ? "√ 正确" : "× 错误") + "</b>" + (q.explain ? '<div class="explain"><b>为什么</b>' + q.explain + "</div>" : "");
+    return q.answer + (q.explain ? '<div class="explain"><b>得分点 · 易错点</b>' + q.explain + "</div>" : "");
+  }
+  function viewWrong() {
+    const list = sortFor(QS.filter(q => state.rec[q.id]?.inWrong), "wrongAll", "");
+    const stats = statsAll();
+    let html = '<div class="page wrong"><div class="page-head"><div><div class="eyebrow">WRONG BOOK · 错一次记一次</div><h1>错题本</h1><p class="page-sub">背题点“没记住”、刷题答错或自评“没答出来”，都会自动收入这里并累计错误次数。</p></div></div>' +
+      '<div class="wrong-overview"><div class="wrong-ov bad"><strong>' + stats.wrongOpen + '</strong><span>待攻克错题</span></div><div class="wrong-ov"><strong>' + stats.wrongTotal + '</strong><span>累计错误次数</span></div></div>';
+    if (!list.length) {
+      html += '<div class="empty"><div class="empty-ico">' + ico("checkCircle", 28) + '</div><h3>错题本是空的</h3><p>没有待攻克错题。可以去做一套预测卷，或从“必会”题开始背。</p><button class="btn btn-primary" data-action="tab" data-tab="papers">去做预测卷</button></div></div>';
+      return html;
+    }
+    html += '<div class="wrong-toolbar"><button class="btn btn-primary" data-action="start-wrong-all">' + ico("refresh", 16) + ' 刷全部错题</button><button class="btn btn-danger" data-action="clear-wrong">' + ico("trash", 16) + ' 清空错题本</button></div>' +
+      '<p class="wrong-hint">重练时不会再增加错误次数，只有再次答错才 +1。答对不会自动移出；确认掌握后，点对应卡片的“移出”。</p>' +
+      '<div class="wrong-list">' + list.map(q => {
+        const r = state.rec[q.id] || {};
+        return '<article class="wrong-card">' +
+          '<div class="wrong-top"><span class="badge type">' + TYPE_LABEL[q.type] + '</span><span class="badge ' + LEVEL_CLASS[q.level] + '">' + q.module + '</span><span class="wrong-count">错 ' + (r.wrong || 1) + ' 次</span></div>' +
+          '<div class="wrong-stem">' + plainText(q.stem) + "</div>" +
+          '<div class="wrong-source">' + q.source + " · 最近记错 " + fmtTime(r.lastWrongAt) + "</div>" +
+          '<details><summary>看答案</summary><div class="wrong-answer">' + compactAnswer(q) + "</div></details>" +
+          '<div class="wrong-actions"><button class="btn btn-primary btn-sm" data-action="start-wrong-one" data-id="' + q.id + '">' + ico("quiz", 15) + ' 刷这道</button><button class="btn btn-ghost btn-sm btn-danger" data-action="remove-wrong" data-id="' + q.id + '">移出</button></div>' +
+          "</article>";
+      }).join("") + "</div></div>";
+    return html;
+  }
+
+  /* ---------- course ---------- */
+  function viewCourse() {
+    const totalBudget = COURSE_PARTS.reduce((a, p) => a + p.budget, 0);
+    const fastTotal = 176;
+    const done = COURSE_PARTS.filter(p => state.courseDone[p.id]).length;
+    const donePct = Math.round(done / COURSE_PARTS.length * 100);
+    const items = COURSE_PARTS.map(p => {
+      const on = !!state.courseDone[p.id];
+      return '<article class="course-item' + (on ? " done" : "") + '">' +
+        '<div class="course-item-top"><div class="course-item-head"><span class="course-no">' + p.id + '</span><div><h3>' + p.title + '</h3><div class="course-dur">完整片长 ' + p.full + " · 选看预算 <b>" + p.budget + " 分钟</b> · 1.25× 约 " + p.fast + "</div></div></div>" +
+        '<button class="check-btn' + (on ? " on" : "") + '" data-action="toggle-course" data-part="' + p.id + '" aria-label="标记 ' + p.id + (on ? " 为未看" : " 为已看") + '" title="标记已看">' + ico("check", 18, 2.4) + "</button></div>" +
+        '<div class="course-blocks"><div class="course-block must"><span class="cb-label">必看</span><p>' + p.watch + '</p></div><div class="course-block skip"><span class="cb-label">跳过</span><p>' + p.skip + '</p></div></div>' +
+        '<div class="course-foot"><span>对应划重点：' + p.ref + '</span><a class="course-link" href="' + COURSE_PAGE_URL + "?p=" + p.page + '" target="_blank" rel="noopener">打开分P ' + ico("external", 13) + "</a></div></article>";
+    }).join("");
+    return '<div class="page course">' +
+      '<div class="course-nav"><button class="back-btn" data-action="tab" data-tab="home">' + ico("arrowLeft", 16) + ' 首页</button><a class="back-btn" href="' + COURSE_PAGE_URL + '" target="_blank" rel="noopener">B站原课 ' + ico("external", 14) + "</a></div>" +
+      '<section class="course-hero"><div class="eyebrow">VIDEO PLAN · 按划重点选看</div><h1>网课只挑这些看</h1><p>蜂考《数据结构 6h 期末不挂科》共 12 个分P、5 小时 56 分。按老师两次划重点，只保留 11 个分P 里的例题/代码/演算段；<b>不只补四道大题</b>，复杂度、线性表、栈队列、树、图、查找、排序全部覆盖。</p>' +
+        '<div class="ch-tags"><span>复杂度</span><span>顺序表 / 链表</span><span>栈 / 队列</span><span>二叉树 / 哈夫曼</span><span>图 / Prim / Kruskal / Dijkstra</span><span>二分 / 哈希</span><span>四种排序</span></div>' +
+        '<div class="course-time-grid"><div><strong>3h41</strong><span>计划总投入（含暂停跟写）</span></div><div><strong>2h56</strong><span>1.25× 净播放</span></div><div><strong>220 分钟</strong><span>选看原始时长上限</span></div></div>' +
+        '<div class="course-progress-row"><span>看完分P <b>' + done + " / " + COURSE_PARTS.length + '</b></span><span>' + donePct + '%</span></div><div class="course-progress-track"><i style="width:' + donePct + '%"></i></div>' +
+      "</section>" +
+      '<div class="course-note">' + ico("info", 17) + '<div><b>怎么做到 4 小时内：</b>选看预算合计 220 分钟（3h40），按 1.25× 净播放约 2h56，留 45 分钟暂停、回看和手写，合计约 3h41。B 站未公开分P内章节秒点，本页不编造精确时间轴：进入分P后按“必看”里的关键词拖进度条，预算到就停，纯概念、选择、判断段直接拖过。</div></div>' +
+      '<div class="course-method"><div class="method-cell"><b>' + ico("clock", 15) + ' 1.25× 看例题</b><span>概念段可 1.5×，手写演算段回到 1× 跟写。</span></div><div class="method-cell"><b>' + ico("pen", 15) + ' 先暂停再对照</b><span>每道例题先写一步，再播放看老师下一步。</span></div><div class="method-cell"><b>' + ico("target", 15) + ' 只认“会写”</b><span>看懂不算会；能不看答案写出过程才算过。</span></div><div class="method-cell"><b>' + ico("filter", 15) + ' 预算到就停</b><span>超出预算的扩展直接拖过，回网页刷对应题。</span></div></div>' +
+
+      '<div class="course-section-title"><h2>逐章必看清单</h2><span>点右上角圆圈标记“已看”</span></div>' +
+      '<div class="course-list">' + items + "</div>" +
+
+      '<section class="course-total"><h3>时间总账</h3><p>按 1.25× 计算，并留出足够暂停时间；即使加上暂停跟写，也低于 4 小时上限。</p><div class="total-rows">' +
+        '<div class="total-row"><span>11 个分P 选看预算（1× 原始时长）</span><b>220 分钟</b></div>' +
+        '<div class="total-row"><span>1.25× 净播放</span><b>' + fastTotal + " 分钟 ≈ 2h56</b></div>" +
+        '<div class="total-row"><span>暂停 · 回看 · 手写跟做</span><b>45 分钟</b></div>' +
+        '<div class="total-row grand"><span>计划总投入</span><b>221 分钟 ≈ 3h41（＜ 4h）</b></div></div></section>' +
+
+      '<div class="skip-list"><h3>' + ico("xCircle", 17) + ' 明确不看 / 直接拖过</h3><ul>' +
+        "<li><b>P5《串》25:31 整P跳过</b>：三份录音都没有把它列进考点。</li>" +
+        "<li>各分P里的纯定义、发展史、纯选择/判断讲解直接拖过；这些用网页刷题记更快。</li>" +
+        "<li>P3 的循环链表/双向链表、P6 的线索二叉树、P9 的拓扑排序/关键路径、P12 的归并/基数/堆等扩展：老师没有逐章点名，时间不够就全部跳过。</li>" +
+        "<li>如果某个分P的实际内容与预期不符（例如排序分册重点不同），只截与“必看”关键词一致的片段，不为了凑进度整P看完。</li></ul></div>" +
+
+      '<div class="course-note" style="margin-top:12px">' + ico("info", 17) + '<div><b>只剩 90 分钟时：</b>先保 P4 栈队列（22 分钟）+ P7 哈夫曼（18 分钟）+ P9 图的应用（22 分钟）+ P10 哈希与二分（16 分钟），共约 78 分钟；其余留到刷题时按错题回看。</div></div>' +
+      "</div>";
+  }
+
+  /* ---------- actions ---------- */
+  function goTab(tab) {
+    modal = null;
+    state.tab = tab; save(); render({ top: true });
+  }
+  function enterPractice(mode, resetAll) {
+    const st = state[mode];
+    if (resetAll) { st.filter = "all"; st.module = "all"; st.type = "all"; }
+    if (!st.scope || st.scope.kind !== "filter") st.scope = { kind: "filter" };
+    state.tab = mode; modal = null; save(); render({ top: true });
+  }
+  function openPaper(paper, mode) {
+    const st = state[mode];
+    st.filter = "pred" + paper; st.module = "all"; st.type = "all"; st.scope = { kind: "filter" };
+    const list = getList(mode); const key = sessionKey(mode, list);
+    if (state.sessions[key] && state.sessions[key].finished) delete state.sessions[key];
+    state.tab = mode; modal = null; save(); render({ top: true });
+  }
+  function startWrongAll() {
+    const list = sortFor(QS.filter(q => state.rec[q.id]?.inWrong), "wrongAll", "");
+    if (!list.length) { showToast("错题本是空的"); return; }
+    state.quiz.scope = { kind: "wrongAll" };
+    const key = sessionKey("quiz", list); delete state.sessions[key];
+    state.tab = "quiz"; modal = null; save(); render({ top: true });
+  }
+  function startWrongOne(id) {
+    state.quiz.scope = { kind: "wrongOne", id: id };
+    const list = getList("quiz"); const key = sessionKey("quiz", list); delete state.sessions[key];
+    state.tab = "quiz"; modal = null; save(); render({ top: true });
+  }
+  function switchMode(target) {
+    const from = target === "quiz" ? "study" : "quiz";
+    const src = state[from]; const dst = state[target];
+    dst.filter = src.filter; dst.module = src.module; dst.type = src.type;
+    dst.scope = JSON.parse(JSON.stringify(src.scope || { kind: "filter" }));
+    state.tab = target; modal = null; save(); render({ top: true });
+  }
+
+  document.addEventListener("click", function (e) {
+    const el = e.target.closest("[data-action]");
+    if (!el) return;
+    if (el.classList.contains("modal-backdrop") && e.target !== el) return;
+    const action = el.dataset.action;
+    const mode = (state.tab === "study" || state.tab === "quiz") ? state.tab : "quiz";
+
+    if (action === "tab") { goTab(el.dataset.tab); return; }
+    if (action === "practice") { enterPractice(el.dataset.mode, el.dataset.reset === "1"); return; }
+    if (action === "filter") {
+      const st = state[mode]; st.filter = el.dataset.filter; st.module = "all"; st.type = "all"; st.scope = { kind: "filter" };
+      save(); render({ top: true }); return;
+    }
+    if (action === "open-filter") {
+      const st = state[mode];
+      modal = { type: "filter", sel: { module: st.module, type: st.type, mode: mode } }; renderModal(); return;
+    }
+    if (action === "modal-module") { if (modal && modal.sel) { modal.sel.module = el.dataset.val; renderModal(); } return; }
+    if (action === "modal-type") { if (modal && modal.sel) { modal.sel.type = el.dataset.val; renderModal(); } return; }
+    if (action === "clear-filter-modal") { if (modal && modal.sel) { modal.sel.module = "all"; modal.sel.type = "all"; renderModal(); } return; }
+    if (action === "apply-filter") {
+      if (modal && modal.sel) {
+        const m = modal.sel.mode || mode; const st = state[m];
+        st.module = modal.sel.module; st.type = modal.sel.type; st.scope = { kind: "filter" };
+        modal = null; save(); render({ top: true });
+      }
+      return;
+    }
+    if (action === "close-modal") { modal = null; renderModal(); return; }
+    if (action === "reset-filters") { const st = state[mode]; st.module = "all"; st.type = "all"; save(); render({ top: true }); return; }
+    if (action === "exit-paper") { const st = state[mode]; st.filter = "all"; st.module = "all"; st.type = "all"; st.scope = { kind: "filter" }; save(); render({ top: true }); return; }
+    if (action === "go-papers") { goTab("papers"); return; }
+    if (action === "open-paper") { goTab("papers"); return; }
+    if (action === "start-paper") { openPaper(el.dataset.paper, el.dataset.mode); return; }
+
+    if (action === "restart") {
+      if (state.tab === "study" || state.tab === "quiz") { resetCurrentSession(); render({ top: true }); showToast("本轮已重新开始"); }
+      return;
+    }
+    if (action === "prev") {
+      if (state.tab !== "study" && state.tab !== "quiz") return;
+      const info = sessionInfo(state.tab);
+      if (info.s.idx > 0) { info.s.idx--; info.s.updatedAt = Date.now(); save(); render({ top: true }); }
+      return;
+    }
+    if (action === "next") {
+      if (state.tab !== "study" && state.tab !== "quiz") return;
+      const m = state.tab; const info = sessionInfo(m); const list = info.list, s = info.s;
+      if (!list.length || s.finished) return;
+      const q = list[s.idx];
+      if (m === "quiz" && !isAnswered(q, s, "quiz")) return;
+      if (m === "study" && !s.actions[q.id]) return;
+      if (s.idx >= list.length - 1) { s.finished = true; save(); render({ top: true }); }
+      else { s.idx++; s.updatedAt = Date.now(); save(); render({ top: true }); }
+      return;
+    }
+    if (action === "show-answer") {
+      if (state.tab !== "study") return; const info = sessionInfo("study"); info.s.masked = false; info.s.updatedAt = Date.now(); save(); render(); return;
+    }
+    if (action === "pick") {
+      if (state.tab !== "quiz") return;
+      const info = sessionInfo("quiz"); const list = info.list, s = info.s; if (!list.length || s.finished) return;
+      const q = list[s.idx]; if (q.type !== "choice" && q.type !== "judge") return; if (s.picks[q.id]) return;
+      const choice = el.dataset.opt; const correct = choice === q.answer;
+      s.picks[q.id] = { choice: choice, correct: correct }; s.updatedAt = Date.now();
+      recordQuiz(q, correct); save(); render();
+      return;
+    }
+    if (action === "reveal") {
+      if (state.tab !== "quiz") return;
+      const info = sessionInfo("quiz"); const list = info.list, s = info.s; if (!list.length || s.finished) return;
+      const q = list[s.idx]; if (q.type === "choice" || q.type === "judge") return;
+      s.reveals[q.id] = true; s.updatedAt = Date.now(); save(); render(); return;
+    }
+    if (action === "self") {
+      if (state.tab !== "quiz") return;
+      const info = sessionInfo("quiz"); const list = info.list, s = info.s; if (!list.length || s.finished) return;
+      const q = list[s.idx]; if (q.type === "choice" || q.type === "judge") return; if (!s.reveals[q.id] || s.self[q.id]) return;
+      const val = el.dataset.val === "yes"; s.self[q.id] = val ? "yes" : "no"; s.updatedAt = Date.now();
+      recordQuiz(q, val); save(); render(); return;
+    }
+    if (action === "study-mark") {
+      if (state.tab !== "study") return;
+      const info = sessionInfo("study"); const list = info.list, s = info.s; if (!list.length || s.finished) return;
+      const q = list[s.idx]; if (s.actions[q.id]) return;
+      const val = el.dataset.val === "known" ? "known" : "unknown";
+      s.actions[q.id] = val; s.stats = s.stats || { known: 0, unknown: 0 }; s.stats[val === "known" ? "known" : "unknown"]++;
+      s.updatedAt = Date.now(); recordStudy(q, val === "known"); save();
+      if (s.idx >= list.length - 1) { s.finished = true; save(); render({ top: true }); }
+      else { s.idx++; save(); render({ top: true }); if (val === "unknown") showToast("没记住，已加入错题本"); }
+      return;
+    }
+    if (action === "toggle-mask") {
+      if (state.tab !== "study") return; const info = sessionInfo("study"); info.s.masked = !info.s.masked; save(); render({ top: true }); return;
+    }
+    if (action === "switch-mode") { switchMode(el.dataset.target === "quiz" ? "quiz" : "study"); return; }
+
+    if (action === "go-wrong") { goTab("wrong"); return; }
+    if (action === "start-wrong-all") { startWrongAll(); return; }
+    if (action === "start-wrong-one") { startWrongOne(el.dataset.id); return; }
+    if (action === "remove-wrong") {
+      const id = el.dataset.id; if (state.rec[id]) state.rec[id].inWrong = false; save(); render(); showToast("已移出错题本"); return;
+    }
+    if (action === "clear-wrong") { modal = { type: "clearWrong" }; renderModal(); return; }
+    if (action === "confirm-clear-wrong") {
+      Object.keys(state.rec).forEach(id => { state.rec[id].inWrong = false; }); modal = null; save(); render({ top: true }); showToast("错题本已清空"); return;
+    }
+    if (action === "reset-all") { modal = { type: "resetAll" }; renderModal(); return; }
+    if (action === "confirm-reset") {
+      try { localStorage.removeItem(KEY); } catch (err) {}
+      state = defaultState(); modal = null; save(); render({ top: true }); showToast("学习记录已清空"); return;
+    }
+
+    if (action === "open-course") { goTab("course"); return; }
+    if (action === "toggle-course") {
+      const p = el.dataset.part; state.courseDone[p] = !state.courseDone[p]; save(); render(); return;
+    }
+  });
+
+  document.addEventListener("input", function (e) {
+    const ta = e.target.closest ? e.target.closest("[data-draft]") : null;
+    if (!ta) return;
+    if (state.tab !== "quiz") return;
+    const info = sessionInfo("quiz");
+    if (!info.s.drafts) info.s.drafts = {};
+    info.s.drafts[ta.dataset.draft] = ta.value;
+    info.s.updatedAt = Date.now(); save();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && modal) { modal = null; renderModal(); }
+  });
+
+  render({ top: true });
+})();
+
+  </script>
+</body>
+</html>
